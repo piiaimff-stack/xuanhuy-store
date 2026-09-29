@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xuanhuy Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F4; --ink:#1F2421; --paper:#FFFFFF; --line:#E7E1D6;
+  --gold:#C08A2E; --teal:#2F5F58; --muted:#8A8374; --danger:#B4472C;
+  --ok:#2F6F52;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161613; --ink:#EDE9E0; --paper:#1F1F1B; --line:#33322C; --muted:#A39C8B;
+  }
+}
+:root[data-theme="dark"]{ --bg:#161613; --ink:#EDE9E0; --paper:#1F1F1B; --line:#33322C; --muted:#A39C8B; }
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100%;}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0;font-weight:700;}
+a{color:inherit;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+header{border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:10;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+.brand{font-size:22px;}
+.brand span{color:var(--gold);}
+nav.tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px;}
+nav.tabs button{border:none;background:transparent;padding:8px 16px;border-radius:8px;font-family:'Inter';font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;}
+nav.tabs button.active{background:var(--ink);color:var(--bg);}
+.wallet{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px;}
+.wallet b{color:var(--ink);}
+.btn{display:inline-block;border-radius:8px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg);}
+.btn.ghost{background:transparent;color:var(--ink);}
+main{padding:28px 0 60px;}
+section{margin-bottom:36px;}
+section h2{font-size:20px;margin-bottom:14px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
+.card .thumb{aspect-ratio:1/1;background:linear-gradient(135deg,var(--teal),var(--ink));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces';font-size:15px;text-align:center;padding:10px;}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.card .name{font-size:14px;font-weight:600;}
+.status{font-size:12px;font-weight:600;}
+.status.ready{color:var(--ok);} .status.out{color:var(--muted);}
+.price{font-size:14px;color:var(--gold);font-weight:600;margin-top:auto;}
+.card .buy{margin-top:8px;}
+.hero{padding:36px 0 8px;}
+.hero h1{font-size:34px;line-height:1.15;max-width:520px;}
+.hero p{color:var(--muted);margin-top:10px;max-width:440px;font-size:15px;}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em;}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px;}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;}
+.stat .num{font-family:'Fraunces';font-size:26px;}
+.stat .label{color:var(--muted);font-size:13px;margin-top:4px;}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px;overflow-x:auto;}
+.panel h3{font-size:16px;margin-bottom:12px;}
+.pill{padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;}
+.pill.ready{background:rgba(47,111,82,.12);color:var(--ok);}
+.pill.out{background:rgba(138,131,116,.15);color:var(--muted);}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+input,select{font-family:'Inter';padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:14px;}
+.hidden{display:none !important;}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px;}
+.icon-btn{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:8px;width:32px;height:32px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.notif-wrap{position:relative;}
+.notif-badge{position:absolute;top:-5px;right:-5px;background:var(--danger);color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:1px 5px;min-width:16px;text-align:center;}
+.notif-dropdown{position:absolute;top:calc(100% + 8px);right:0;width:300px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:30;overflow:hidden;}
+.notif-header{padding:12px 14px;font-weight:700;font-size:14px;border-bottom:1px solid var(--line);}
+#notifList{max-height:280px;overflow-y:auto;}
+.notif-item{padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;}
+.notif-item b{display:block;font-size:13px;}
+.notif-item span{color:var(--muted);font-size:12px;}
+.notif-empty{padding:20px 14px;color:var(--muted);font-size:13px;text-align:center;}
+@media(max-width:600px){.hero h1{font-size:26px;}}
+
+/* Quick-nav strip */
+.quicknav-wrap{background:#14141F;overflow-x:auto;scrollbar-width:none;}
+.quicknav-wrap::-webkit-scrollbar{display:none;}
+.quicknav{display:flex;gap:6px;padding:10px 20px;width:max-content;min-width:100%;}
+.qn-item{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;color:#EDEBF7;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:transparent;}
+.qn-item:hover{background:rgba(255,255,255,.06);}
+.qn-icon{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.qn-icon svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;}
+
+/* Admin access gate */
+#adminGate{position:fixed;inset:0;z-index:99999;background:rgba(10,10,18,.98);display:flex;align-items:center;justify-content:center;padding:20px;}
+#adminGate.hidden{display:none;}
+.admin-gate-card{width:min(420px,100%);background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+.admin-gate-card h2{margin:0 0 8px;}
+.admin-gate-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px;}
+.admin-gate-card input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line,#ddd);border-radius:10px;margin-bottom:10px;background:var(--bg,#fff);color:var(--ink,#111);}
+#adminGateError{display:none;color:#d33;font-size:13px;margin:8px 0;}
+</style>
+</head>
+<body>
+<div id="adminGate">
+  <div class="admin-gate-card">
+    <h2>🔐 Xuanhuy.Store Admin</h2>
+    <p>Khu vực dành riêng cho CHR. Khách hàng chỉ sử dụng trang Shop.</p>
+    <input id="adminPassword" type="password" placeholder="Mật khẩu Admin" autocomplete="current-password">
+    <div id="adminGateError">Mật khẩu không đúng.</div>
+    <button class="btn" id="adminLoginBtn" style="width:100%;">Đăng nhập Admin</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap topbar">
+    <div class="brand">Xuanhuy<span>.</span>Store <span style="font-size:12px;color:var(--muted);font-family:'Inter';font-weight:600;">— Admin</span></div>
+    <div class="wallet">
+      <div class="notif-wrap">
+        <button class="icon-btn" id="notifBtn">🔔<span class="notif-badge hidden" id="notifBadge">0</span></button>
+        <div class="notif-dropdown hidden" id="notifDropdown">
+          <div class="notif-header">Thông báo</div>
+          <div id="notifList"><div class="notif-empty">Không có yêu cầu nào đang chờ.</div></div>
+        </div>
+      </div>
+      <span id="adminName">Đăng nhập: admin</span><button class="btn ghost" id="logoutBtn">Đăng xuất</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div id="view-admin">
+  <div class="hero" style="padding-top:24px;">
+    <h1 style="font-size:26px;">Bảng quản trị</h1>
+  </div>
+
+  <div class="admin-grid">
+    <div class="stat"><div class="num" id="stat-revenue">0 ₫</div><div class="label">Doanh thu hôm nay</div></div>
+    <div class="stat"><div class="num" id="stat-orders">0</div><div class="label">Đơn hàng</div></div>
+    <div class="stat"><div class="num" id="stat-customers">0</div><div class="label">Khách hàng</div></div>
+    <div class="stat"><div class="num" id="stat-products">0</div><div class="label">Sản phẩm</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>Quản lý sản phẩm</h3>
+    <div class="form-row">
+      <input id="newProdName" placeholder="Tên sản phẩm">
+      <input id="newProdCategory" placeholder="Danh mục (VD: Sản phẩm số)">
+      <input id="newProdPrice" placeholder="Giá (₫)" type="number">
+      <input id="newProdImage" placeholder="Link ảnh sản phẩm (URL, không bắt buộc)" style="min-width:220px;">
+      <input id="newProdFeatures" placeholder="Đặc điểm nổi bật, cách nhau dấu phẩy" style="min-width:260px;">
+      <input id="newProdDelivery" placeholder="Nội dung giao hàng (mã kích hoạt, link tải...)" style="min-width:260px;">
+      <input id="newProdFeatures2" placeholder="Đặc điểm nổi bật, cách nhau bằng dấu phẩy" style="min-width:260px;">
+      <select id="newProdStatus"><option value="ready">Sẵn Sàng</option><option value="out">Hết Hàng</option></select>
+      <button class="btn" id="addProdBtn">+ Thêm sản phẩm</button>
+      <button class="btn ghost" id="seedSamplesBtn" title="Thêm nhanh 6 sản phẩm mẫu để bạn sửa lại">+ Thêm 6 sản phẩm mẫu</button>
+    </div>
+    <table>
+      <thead><tr><th>Tên</th><th>Danh mục</th><th>Giá</th><th>Trạng thái</th><th>Ảnh (URL)</th><th>Nội dung giao hàng</th><th>Đặc điểm nổi bật</th><th></th></tr></thead>
+      <tbody id="prodTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3>Đơn hàng gần đây</h3>
+    <table>
+      <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Số tiền</th><th>Trạng thái</th><th>Nội dung giao hàng</th><th></th></tr></thead>
+      <tbody id="orderTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3>Yêu Cầu Nạp Tiền (Bank / Thẻ Cào)</h3>
+    <p style="font-size:12px;color:var(--muted);margin-top:-6px;">Đồng bộ trực tiếp từ trang Shop — bấm Duyệt/Từ chối để xử lý.</p>
+    <table>
+      <thead><tr><th>Loại</th><th>Khách</th><th>Chi tiết</th><th>Số tiền</th><th>Ảnh</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr></thead>
+      <tbody id="depositReqBody"><tr><td colspan="8" style="color:var(--muted);">Đang tải...</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3>Cài Đặt Trang</h3>
+    <p style="font-size:12px;color:var(--muted);margin-top:-6px;">Sửa xong bấm Lưu — Shop cập nhật ngay lập tức.</p>
+    <div class="form-row">
+      <input id="setBrandName" placeholder="Tên thương hiệu">
+      <input id="setFeaturedHeading" placeholder="Tiêu đề mục Sản phẩm nổi bật">
+      <input id="setAllHeading" placeholder="Tiêu đề mục Toàn bộ sản phẩm">
+      <button class="btn" id="saveSettingsBtn">Lưu Cài Đặt</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Cài Đặt Ngân Hàng Nhận Tiền</h3>
+    <p style="font-size:12px;color:var(--muted);margin-top:-6px;">Thông tin này hiển thị ở tab "Ngân Hàng" trong mục Nạp Tiền bên Shop.</p>
+    <div class="form-row">
+      <input id="setBankName" placeholder="Tên ngân hàng (VD: Vietcombank)">
+      <input id="setBankAccNum" placeholder="Số tài khoản">
+      <input id="setBankAccHolder" placeholder="Tên chủ tài khoản (viết hoa, không dấu)">
+      <input id="setBankQr" placeholder="Link ảnh QR (URL, không bắt buộc)" style="min-width:260px;">
+      <button class="btn" id="saveBankSettingsBtn">Lưu Ngân Hàng</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Quản Lý Tài Khoản Khách</h3>
+    <p style="font-size:12px;color:var(--muted);margin-top:-6px;">Danh sách tài khoản thật đã đăng ký trên Shop.</p>
+    <table>
+      <thead><tr><th>Tên đăng nhập</th><th>Email</th><th>Số dư</th><th>Đã nạp</th><th>Ngày tạo</th><th></th></tr></thead>
+      <tbody id="custTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer class="wrap">© 2026 Xuanhuy.Store — bản demo giao diện, không kết nối thanh toán thật.</footer>
+
+<script>
+const money = n => n.toLocaleString('vi-VN') + ' ₫';
+
+// Admin access gate. Change this password before publishing the admin file.
+const ADMIN_PASSWORD = 'XHadmin2026!';
+const ADMIN_SESSION_KEY = 'xh_admin_session';
+const adminGate = document.getElementById('adminGate');
+const adminPassword = document.getElementById('adminPassword');
+const adminGateError = document.getElementById('adminGateError');
+function unlockAdmin(){
+  adminGate.classList.add('hidden');
+}
+function tryAdminLogin(){
+  if(adminPassword.value === ADMIN_PASSWORD){
+    localStorage.setItem(ADMIN_SESSION_KEY,'1');
+    adminGateError.style.display='none';
+    unlockAdmin();
+  }else{
+    adminGateError.style.display='block';
+    adminPassword.select();
+  }
+}
+if(localStorage.getItem(ADMIN_SESSION_KEY)==='1') unlockAdmin();
+document.getElementById('adminLoginBtn').addEventListener('click',tryAdminLogin);
+adminPassword.addEventListener('keydown',e=>{if(e.key==='Enter') tryAdminLogin();});
+
+
+let products = [];
+let sharedDb = null;
+
+let orders = [];
+
+let realCustomers = [];
+
+function renderAdmin(){
+  document.getElementById('stat-revenue').textContent = money(orders.reduce((s,o)=>s+o.amount,0));
+  document.getElementById('stat-orders').textContent = orders.length;
+  document.getElementById('stat-customers').textContent = realCustomers.length;
+  document.getElementById('stat-products').textContent = products.length;
+
+  document.getElementById('prodTableBody').innerHTML = products.map(p=>`
+    <tr>
+      <td><input value="${p.name}" data-field="name" data-id="${p.id}" style="width:120px;"></td>
+      <td><input value="${p.category||''}" data-field="category" data-id="${p.id}" placeholder="Danh mục" style="width:110px;"></td>
+      <td><input type="number" value="${p.price}" data-field="price" data-id="${p.id}" style="width:100px;"></td>
+      <td><select data-field="status" data-id="${p.id}">
+            <option value="ready" ${p.status==='ready'?'selected':''}>Sẵn Sàng</option>
+            <option value="out" ${p.status==='out'?'selected':''}>Hết Hàng</option>
+          </select></td>
+      <td><input value="${p.image||''}" data-field="image" data-id="${p.id}" placeholder="Link ảnh (URL)" style="width:160px;"></td>
+      <td><input value="${p.deliveryContent||''}" data-field="delivery" data-id="${p.id}" placeholder="Nội dung giao hàng" style="width:180px;"></td>
+      <td><input value="${p.features||''}" data-field="features" data-id="${p.id}" placeholder="Đặc điểm, cách nhau dấu phẩy" style="width:180px;"></td>
+      <td>
+        <button class="btn ghost" style="padding:5px 10px;font-size:12px;" onclick="saveProduct('${p.id}')">Lưu</button>
+        <button class="btn ghost" style="padding:5px 10px;font-size:12px;" onclick="removeProduct('${p.id}')">Xóa</button>
+      </td>
+    </tr>`).join('');
+
+  document.getElementById('orderTableBody').innerHTML = orders.map(o=>`
+    <tr><td>${o.id}</td><td>${o.customer}</td><td>${o.product}</td><td>${money(o.amount)}</td><td>${o.status}</td>
+      <td><input value="${(o.deliveryContent||'').replace(/"/g,'&quot;')}" data-order="${o.docId}" placeholder="Mã kích hoạt / link..." style="width:200px;"></td>
+      <td><button class="btn ghost" style="padding:4px 8px;font-size:12px;" onclick="saveOrderContent('${o.docId}')">Lưu</button></td>
+    </tr>`).join('');
+
+  document.getElementById('custTableBody').innerHTML = realCustomers.map(c=>`
+    <tr><td>${c.username}</td><td>${c.email}</td><td>${money(c.balance||0)}</td><td>${money(c.totalDeposited||0)}</td><td>${c.created||''}</td>
+    <td>
+      <button class="btn ghost" style="padding:4px 8px;font-size:12px;" onclick="adjustBalance('${c.id}','${c.username}',${c.balance||0})">Điều chỉnh tiền</button>
+      <button class="btn ghost" style="padding:4px 8px;font-size:12px;" onclick="deleteCustomer('${c.id}')">Xóa</button>
+    </td></tr>`).join('');
+
+  async function adjustBalance(id, username, current){
+    const input = prompt(`Nhập số tiền muốn cộng vào tài khoản "${username}" (gõ số âm để trừ). Số dư hiện tại: ${money(current)}`, '0');
+    if(input===null) return;
+    const delta = parseInt(input,10);
+    if(isNaN(delta) || delta===0) return;
+    const newBalance = Math.max(0, current + delta);
+    await sharedDb.doc(`users/${id}`).update({ balance: newBalance });
+    alert(`Đã cập nhật số dư của ${username} thành ${money(newBalance)}.`);
+  }
+  window.adjustBalance = adjustBalance;
+}
+
+function deleteCustomer(id){
+  if(sharedDb && confirm('Xóa tài khoản này?')) sharedDb.doc(`users/${id}`).delete();
+}
+window.deleteCustomer = deleteCustomer;
+
+function removeProduct(id){
+  if(sharedDb) sharedDb.doc(`products/${id}`).delete();
+}
+
+function saveProduct(id){
+  const row = document.querySelector(`[data-id="${id}"]`).closest('tr');
+  const name = row.querySelector('[data-field="name"]').value.trim();
+  const price = parseInt(row.querySelector('[data-field="price"]').value,10);
+  const status = row.querySelector('[data-field="status"]').value;
+  const image = row.querySelector('[data-field="image"]').value.trim();
+  const features = row.querySelector('[data-field="features"]').value.trim();
+  const category = row.querySelector('[data-field="category"]').value.trim();
+  const deliveryContent = row.querySelector('[data-field="delivery"]').value.trim();
+  if(!name || !price) { alert('Vui lòng nhập đủ tên và giá.'); return; }
+  if(sharedDb) sharedDb.doc(`products/${id}`).update({ name, price, status, image, features, category, deliveryContent });
+}
+window.removeProduct = removeProduct;
+window.saveProduct = saveProduct;
+
+function saveOrderContent(docId){
+  if(!sharedDb || !docId) return;
+  const input = document.querySelector(`[data-order="${docId}"]`);
+  sharedDb.doc(`orders/${docId}`).update({ deliveryContent: input.value.trim() });
+  alert('Đã cập nhật nội dung giao hàng cho đơn này.');
+}
+window.saveOrderContent = saveOrderContent;
+
+document.getElementById('addProdBtn').addEventListener('click', async ()=>{
+  const name = document.getElementById('newProdName').value.trim();
+  const price = parseInt(document.getElementById('newProdPrice').value,10);
+  const status = document.getElementById('newProdStatus').value;
+  const image = document.getElementById('newProdImage').value.trim();
+  const features = (document.getElementById('newProdFeatures').value.trim() + (document.getElementById('newProdFeatures2')?.value.trim() ? ', ' + document.getElementById('newProdFeatures2').value.trim() : '')).trim();
+  const category = document.getElementById('newProdCategory').value.trim();
+  const deliveryContent = document.getElementById('newProdDelivery').value.trim();
+  if(!name || !price) return;
+  if(sharedDb) await sharedDb.collection('products').add({ name, price, status, image, features, category, deliveryContent });
+  document.getElementById('newProdName').value='';
+  document.getElementById('newProdPrice').value='';
+  document.getElementById('newProdImage').value='';
+  document.getElementById('newProdFeatures').value='';
+  if(document.getElementById('newProdFeatures2')) document.getElementById('newProdFeatures2').value='';
+  document.getElementById('newProdCategory').value='';
+  document.getElementById('newProdDelivery').value='';
+});
+
+const sampleProducts = [
+  {name:'Mã kích hoạt phần mềm', deliveryContent:'Mã kích hoạt: DEMO-XXXX-XXXX-XXXX (thay bằng mã thật)', category:'Sản phẩm số', price:199000, status:'ready', features:'Bản quyền chính hãng, Kích hoạt ngay sau khi mua, Hỗ trợ cài đặt, Bảo hành 12 tháng'},
+  {name:'Ebook hướng dẫn kinh doanh', deliveryContent:'Link tải: https://vidu.com/ebook.pdf (thay bằng link thật)', category:'Sản phẩm số', price:79000, status:'ready', features:'File PDF tải ngay, Cập nhật miễn phí, Đọc trên mọi thiết bị'},
+  {name:'Bộ template thiết kế', deliveryContent:'Link tải: https://vidu.com/template.zip (thay bằng link thật)', category:'Sản phẩm số', price:129000, status:'ready', features:'Hơn 50 mẫu chỉnh sửa được, Định dạng PSD và Canva, Dùng thương mại'},
+  {name:'Khóa học online cơ bản', deliveryContent:'Link khóa học: https://vidu.com/khoahoc (thay bằng link thật)', category:'Sản phẩm số', price:349000, status:'ready', features:'Học trọn đời, 30 bài giảng video, Có nhóm hỗ trợ, Cấp chứng nhận'},
+  {name:'Gói tư vấn 1 giờ', category:'Dịch vụ', price:250000, status:'ready', features:'Tư vấn 1-1 qua video, Đặt lịch linh hoạt, Có ghi chú sau buổi tư vấn'},
+  {name:'Thẻ quà tặng 100K', category:'Thẻ quà tặng', price:100000, status:'out', features:'Tặng người thân dễ dàng, Không giới hạn thời gian, Dùng cho mọi sản phẩm'},
+];
+document.getElementById('seedSamplesBtn').addEventListener('click', async ()=>{
+  if(!sharedDb) return;
+  const existing = new Set(products.map(p=>p.name));
+  const toAdd = sampleProducts.filter(p=>!existing.has(p.name));
+  if(toAdd.length===0){ alert('Các sản phẩm mẫu đã có sẵn rồi.'); return; }
+  for(const p of toAdd){ await sharedDb.collection('products').add({...p, image:''}); }
+  alert(`Đã thêm ${toAdd.length} sản phẩm mẫu. Bạn sửa tên, giá, ảnh ngay trong bảng nhé.`);
+});
+
+document.getElementById('logoutBtn').addEventListener('click', ()=>{
+  localStorage.removeItem(ADMIN_SESSION_KEY);
+  adminPassword.value='';
+  adminGateError.style.display='none';
+  adminGate.classList.remove('hidden');
+});
+
+document.getElementById('notifBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  document.getElementById('notifDropdown').classList.toggle('hidden');
+});
+document.addEventListener('click', ()=> document.getElementById('notifDropdown').classList.add('hidden'));
+
+// Live sync of products with the Shop page
+const defaultProducts = [
+  {name:'Sản phẩm A', price:150000, status:'ready'},
+  {name:'Sản phẩm B', price:220000, status:'ready'},
+  {name:'Sản phẩm C', price:99000, status:'out'},
+  {name:'Sản phẩm D', price:340000, status:'ready'},
+  {name:'Sản phẩm E', price:180000, status:'out'},
+  {name:'Sản phẩm F', price:275000, status:'ready'},
+];
+(async ()=>{
+  sharedDb = await claude.use('db');
+  if(!sharedDb) return;
+  const col = sharedDb.collection('products');
+  const snap = await col.get();
+  if((snap.docs||[]).length===0){
+    for(const p of defaultProducts){ await col.add(p); }
+  }
+  col.orderBy('name').onSnapshot(s=>{
+    products = (s.docs||[]).map(d=>({id:d.id, ...d.data()}));
+    renderAdmin();
+  });
+})();
+
+// Live sync of real orders placed on the shop
+(async ()=>{
+  const db = sharedDb || await claude.use('db');
+  if(!db) return;
+  db.collection('orders').orderBy('createdAt','desc').limit(100).onSnapshot(s=>{
+    orders = (s.docs||[]).map(d=>{ const o=d.data(); return {docId:d.id, id:o.code, customer:o.username, product:o.product, amount:o.amount||0, status:o.status||'', deliveryContent:o.deliveryContent||''}; });
+    renderAdmin();
+  });
+})();
+
+// Live sync of registered customer accounts
+(async ()=>{
+  const db = sharedDb || await claude.use('db');
+  if(!db) return;
+  db.collection('users').orderBy('created','desc').onSnapshot(s=>{
+    realCustomers = (s.docs||[]).map(d=>({id:d.id, ...d.data()}));
+    renderAdmin();
+  });
+})();
+
+// Live sync of deposit requests submitted from the shop page
+(async ()=>{
+  const db = await claude.use('db');
+  if(!db){ document.getElementById('depositReqBody').innerHTML = '<tr><td colspan="8" style="color:var(--muted);">Không kết nối được dữ liệu chia sẻ.</td></tr>'; return; }
+  db.collection('pending_deposits').orderBy('createdAt','desc').limit(50).onSnapshot(snap=>{
+    const rows = snap.docs || [];
+    const body = document.getElementById('depositReqBody');
+    if(rows.length===0){
+      body.innerHTML = '<tr><td colspan="8" style="color:var(--muted);">Chưa có yêu cầu nào.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(d=>{
+      const r = d.data();
+      const detail = r.type==='bank' ? `Nội dung: ${r.memo||''}` : `${r.network||''} - serial ${r.serial||'••••'}`;
+      const pillClass = r.status==='Đã duyệt' ? 'ready' : (r.status==='Từ chối' ? 'out' : '');
+      const proofCell = r.proofImage ? `<a href="${r.proofImage}" target="_blank" rel="noopener"><img src="${r.proofImage}" style="width:36px;height:36px;object-fit:cover;border-radius:6px;border:1px solid var(--line);"></a>` : '—';
+      return `<tr>
+        <td>${r.type==='bank'?'Ngân hàng':'Thẻ cào'}</td>
+        <td>${r.username||'—'}</td>
+        <td>${detail}</td>
+        <td>${money(r.amount||0)}</td>
+        <td>${proofCell}</td>
+        <td>${r.time||''}</td>
+        <td><span class="pill ${pillClass}">${r.status||'Chờ duyệt'}</span></td>
+        <td>
+          <button class="btn ghost" style="padding:4px 8px;font-size:12px;" onclick="approveDeposit('${d.id}')">Duyệt</button>
+          <button class="btn ghost" style="padding:4px 8px;font-size:12px;" onclick="rejectDeposit('${d.id}')">Từ chối</button>
+        </td>
+      </tr>`;
+    }).join('');
+
+    const pending = rows.filter(d=>!d.data().status || d.data().status==='Chờ duyệt');
+    const badge = document.getElementById('notifBadge');
+    if(pending.length>0){
+      badge.textContent = pending.length;
+      badge.classList.remove('hidden');
+      document.getElementById('notifList').innerHTML = pending.map(d=>{
+        const r = d.data();
+        const detail = r.type==='bank' ? `Nội dung: ${r.memo||''}` : `${r.network||''} thẻ`;
+        return `<div class="notif-item"><b>${r.type==='bank'?'Nạp ngân hàng':'Nạp thẻ cào'} — ${money(r.amount||0)}</b><span>${r.username||'—'} · ${detail} · ${r.time||''}</span></div>`;
+      }).join('');
+    } else {
+      badge.classList.add('hidden');
+      document.getElementById('notifList').innerHTML = '<div class="notif-empty">Không có yêu cầu nào đang chờ.</div>';
+    }
+  }, err=>{
+    document.getElementById('depositReqBody').innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Lỗi tải dữ liệu.</td></tr>';
+  });
+
+  window.approveDeposit = async (id)=>{
+    const docSnap = await db.doc(`pending_deposits/${id}`).get();
+    if(!docSnap || !docSnap.exists) return;
+    const r = docSnap.data();
+    if(r.status==='Đã duyệt'){ alert('Yêu cầu này đã được duyệt trước đó.'); return; }
+    const found = await db.collection('users').where('username','==',r.username).get();
+    const userDoc = (found.docs||[])[0];
+    if(!userDoc){ alert('Không tìm thấy tài khoản khách để cộng tiền.'); return; }
+    const u = userDoc.data();
+    await db.doc(`users/${userDoc.id}`).update({
+      balance: (u.balance||0) + (r.amount||0),
+      totalDeposited: (u.totalDeposited||0) + (r.amount||0)
+    });
+    await db.doc(`pending_deposits/${id}`).update({status:'Đã duyệt'});
+    alert(`Đã cộng ${money(r.amount||0)} vào tài khoản ${r.username}.`);
+  };
+  window.rejectDeposit = (id)=> db.doc(`pending_deposits/${id}`).update({status:'Từ chối'});
+})();
+
+// Site settings (brand name + section headings)
+(async ()=>{
+  const db = sharedDb || await claude.use('db');
+  if(!db) return;
+  const settingsDoc = db.doc('site_settings/main');
+  settingsDoc.onSnapshot(s=>{
+    if(!s || !s.exists) return;
+    const d = s.data();
+    document.getElementById('setBrandName').value = d.brandName || '';
+    document.getElementById('setFeaturedHeading').value = d.featuredHeading || '';
+    document.getElementById('setAllHeading').value = d.allHeading || '';
+    document.getElementById('setBankName').value = d.bankName || '';
+    document.getElementById('setBankAccNum').value = d.bankAccountNumber || '';
+    document.getElementById('setBankAccHolder').value = d.bankAccountHolder || '';
+    document.getElementById('setBankQr').value = d.bankQrImage || '';
+  });
+  document.getElementById('saveSettingsBtn').addEventListener('click', ()=>{
+    settingsDoc.update({
+      brandName: document.getElementById('setBrandName').value.trim(),
+      featuredHeading: document.getElementById('setFeaturedHeading').value.trim(),
+      allHeading: document.getElementById('setAllHeading').value.trim(),
+    });
+    alert('Đã lưu cài đặt trang.');
+  });
+  document.getElementById('saveBankSettingsBtn').addEventListener('click', ()=>{
+    settingsDoc.update({
+      bankName: document.getElementById('setBankName').value.trim(),
+      bankAccountNumber: document.getElementById('setBankAccNum').value.trim(),
+      bankAccountHolder: document.getElementById('setBankAccHolder').value.trim(),
+      bankQrImage: document.getElementById('setBankQr').value.trim(),
+    });
+    alert('Đã lưu thông tin ngân hàng.');
+  });
+})();
+
+renderAdmin();
+</script>
+</body>
+</html>
