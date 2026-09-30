@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Xuanhuy Store</title>
@@ -88,28 +92,10 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 .qn-item:hover{background:rgba(255,255,255,.06);}
 .qn-icon{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .qn-icon svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;}
-
-/* Admin access gate */
-#adminGate{position:fixed;inset:0;z-index:99999;background:rgba(10,10,18,.98);display:flex;align-items:center;justify-content:center;padding:20px;}
-#adminGate.hidden{display:none;}
-.admin-gate-card{width:min(420px,100%);background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.25);}
-.admin-gate-card h2{margin:0 0 8px;}
-.admin-gate-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px;}
-.admin-gate-card input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line,#ddd);border-radius:10px;margin-bottom:10px;background:var(--bg,#fff);color:var(--ink,#111);}
-#adminGateError{display:none;color:#d33;font-size:13px;margin:8px 0;}
-</style>
+.admin-lock{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}.admin-lock-box{width:min(420px,100%);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}.admin-lock-box input{width:100%;margin:6px 0}.admin-lock-box button{width:100%;margin-top:10px}.admin-lock-msg{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px}</style>
 </head>
 <body>
-<div id="adminGate">
-  <div class="admin-gate-card">
-    <h2>🔐 Xuanhuy.Store Admin</h2>
-    <p>Khu vực dành riêng cho CHR. Khách hàng chỉ sử dụng trang Shop.</p>
-    <input id="adminPassword" type="password" placeholder="Mật khẩu Admin" autocomplete="current-password">
-    <div id="adminGateError">Mật khẩu không đúng.</div>
-    <button class="btn" id="adminLoginBtn" style="width:100%;">Đăng nhập Admin</button>
-  </div>
-</div>
-
+<div class="admin-lock" id="adminLock"><div class="admin-lock-box"><h2>CHR / Admin</h2><p style="color:var(--muted);font-size:13px;">Đăng nhập tài khoản có quyền admin để mở bảng quản trị.</p><input id="adminEmail" type="email" placeholder="Email Admin"><input id="adminPassword" type="password" placeholder="Mật khẩu"><button class="btn" id="adminLoginBtn">Đăng nhập Admin</button><div class="admin-lock-msg" id="adminLockMsg"></div></div></div>
 <header>
   <div class="wrap topbar">
     <div class="brand">Xuanhuy<span>.</span>Store <span style="font-size:12px;color:var(--muted);font-family:'Inter';font-weight:600;">— Admin</span></div>
@@ -149,7 +135,6 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
       <input id="newProdImage" placeholder="Link ảnh sản phẩm (URL, không bắt buộc)" style="min-width:220px;">
       <input id="newProdFeatures" placeholder="Đặc điểm nổi bật, cách nhau dấu phẩy" style="min-width:260px;">
       <input id="newProdDelivery" placeholder="Nội dung giao hàng (mã kích hoạt, link tải...)" style="min-width:260px;">
-      <input id="newProdFeatures2" placeholder="Đặc điểm nổi bật, cách nhau bằng dấu phẩy" style="min-width:260px;">
       <select id="newProdStatus"><option value="ready">Sẵn Sàng</option><option value="out">Hết Hàng</option></select>
       <button class="btn" id="addProdBtn">+ Thêm sản phẩm</button>
       <button class="btn ghost" id="seedSamplesBtn" title="Thêm nhanh 6 sản phẩm mẫu để bạn sửa lại">+ Thêm 6 sản phẩm mẫu</button>
@@ -217,32 +202,24 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <script>
 const money = n => n.toLocaleString('vi-VN') + ' ₫';
 
-// Admin access gate. Change this password before publishing the admin file.
-const ADMIN_PASSWORD = 'XHadmin2026!';
-const ADMIN_SESSION_KEY = 'xh_admin_session';
-const adminGate = document.getElementById('adminGate');
-const adminPassword = document.getElementById('adminPassword');
-const adminGateError = document.getElementById('adminGateError');
-function unlockAdmin(){
-  adminGate.classList.add('hidden');
-}
-function tryAdminLogin(){
-  if(adminPassword.value === ADMIN_PASSWORD){
-    localStorage.setItem(ADMIN_SESSION_KEY,'1');
-    adminGateError.style.display='none';
-    unlockAdmin();
-  }else{
-    adminGateError.style.display='block';
-    adminPassword.select();
-  }
-}
-if(localStorage.getItem(ADMIN_SESSION_KEY)==='1') unlockAdmin();
-document.getElementById('adminLoginBtn').addEventListener('click',tryAdminLogin);
-adminPassword.addEventListener('keydown',e=>{if(e.key==='Enter') tryAdminLogin();});
-
+firebase.initializeApp(FIREBASE_CONFIG);
+const firebaseAuth = firebase.auth();
+const sharedDb = firebase.firestore();
+let adminReadyResolve;
+const adminReady = new Promise(resolve=>{ adminReadyResolve=resolve; });
+firebaseAuth.onAuthStateChanged(async user=>{
+  if(!user){ return; }
+  try{
+    const s=await sharedDb.doc(`users/${user.uid}`).get();
+    const ok=s.exists && s.data().role==='admin';
+    if(ok){ document.getElementById('adminLock').classList.add('hidden'); document.getElementById('adminName').textContent='Admin: '+(user.email||''); }
+    else { await firebaseAuth.signOut(); document.getElementById('adminLockMsg').textContent='Tài khoản này không có quyền Admin.'; }
+    adminReadyResolve(ok);
+  }catch(e){ adminReadyResolve(false); document.getElementById('adminLockMsg').textContent='Không kiểm tra được quyền Admin.'; }
+});
 
 let products = [];
-let sharedDb = null;
+
 
 let orders = [];
 
@@ -334,7 +311,7 @@ document.getElementById('addProdBtn').addEventListener('click', async ()=>{
   const price = parseInt(document.getElementById('newProdPrice').value,10);
   const status = document.getElementById('newProdStatus').value;
   const image = document.getElementById('newProdImage').value.trim();
-  const features = (document.getElementById('newProdFeatures').value.trim() + (document.getElementById('newProdFeatures2')?.value.trim() ? ', ' + document.getElementById('newProdFeatures2').value.trim() : '')).trim();
+  const features = document.getElementById('newProdFeatures').value.trim();
   const category = document.getElementById('newProdCategory').value.trim();
   const deliveryContent = document.getElementById('newProdDelivery').value.trim();
   if(!name || !price) return;
@@ -343,7 +320,6 @@ document.getElementById('addProdBtn').addEventListener('click', async ()=>{
   document.getElementById('newProdPrice').value='';
   document.getElementById('newProdImage').value='';
   document.getElementById('newProdFeatures').value='';
-  if(document.getElementById('newProdFeatures2')) document.getElementById('newProdFeatures2').value='';
   document.getElementById('newProdCategory').value='';
   document.getElementById('newProdDelivery').value='';
 });
@@ -366,10 +342,7 @@ document.getElementById('seedSamplesBtn').addEventListener('click', async ()=>{
 });
 
 document.getElementById('logoutBtn').addEventListener('click', ()=>{
-  localStorage.removeItem(ADMIN_SESSION_KEY);
-  adminPassword.value='';
-  adminGateError.style.display='none';
-  adminGate.classList.remove('hidden');
+  firebaseAuth.signOut(); document.getElementById('adminLock').classList.remove('hidden');
 });
 
 document.getElementById('notifBtn').addEventListener('click', (e)=>{
@@ -388,7 +361,8 @@ const defaultProducts = [
   {name:'Sản phẩm F', price:275000, status:'ready'},
 ];
 (async ()=>{
-  sharedDb = await claude.use('db');
+  if(!(await adminReady)) return;
+  sharedDb = sharedDb || firebase.firestore();
   if(!sharedDb) return;
   const col = sharedDb.collection('products');
   const snap = await col.get();
@@ -403,7 +377,8 @@ const defaultProducts = [
 
 // Live sync of real orders placed on the shop
 (async ()=>{
-  const db = sharedDb || await claude.use('db');
+  if(!(await adminReady)) return;
+  const db = sharedDb || firebase.firestore();
   if(!db) return;
   db.collection('orders').orderBy('createdAt','desc').limit(100).onSnapshot(s=>{
     orders = (s.docs||[]).map(d=>{ const o=d.data(); return {docId:d.id, id:o.code, customer:o.username, product:o.product, amount:o.amount||0, status:o.status||'', deliveryContent:o.deliveryContent||''}; });
@@ -413,7 +388,8 @@ const defaultProducts = [
 
 // Live sync of registered customer accounts
 (async ()=>{
-  const db = sharedDb || await claude.use('db');
+  if(!(await adminReady)) return;
+  const db = sharedDb || firebase.firestore();
   if(!db) return;
   db.collection('users').orderBy('created','desc').onSnapshot(s=>{
     realCustomers = (s.docs||[]).map(d=>({id:d.id, ...d.data()}));
@@ -423,7 +399,8 @@ const defaultProducts = [
 
 // Live sync of deposit requests submitted from the shop page
 (async ()=>{
-  const db = await claude.use('db');
+  if(!(await adminReady)) return;
+  const db = sharedDb || firebase.firestore();
   if(!db){ document.getElementById('depositReqBody').innerHTML = '<tr><td colspan="8" style="color:var(--muted);">Không kết nối được dữ liệu chia sẻ.</td></tr>'; return; }
   db.collection('pending_deposits').orderBy('createdAt','desc').limit(50).onSnapshot(snap=>{
     const rows = snap.docs || [];
@@ -491,7 +468,8 @@ const defaultProducts = [
 
 // Site settings (brand name + section headings)
 (async ()=>{
-  const db = sharedDb || await claude.use('db');
+  if(!(await adminReady)) return;
+  const db = sharedDb || firebase.firestore();
   if(!db) return;
   const settingsDoc = db.doc('site_settings/main');
   settingsDoc.onSnapshot(s=>{
@@ -523,6 +501,13 @@ const defaultProducts = [
     alert('Đã lưu thông tin ngân hàng.');
   });
 })();
+
+document.getElementById('adminLoginBtn').addEventListener('click',async()=>{
+  const email=document.getElementById('adminEmail').value.trim();
+  const password=document.getElementById('adminPassword').value;
+  if(!email||!password){ document.getElementById('adminLockMsg').textContent='Nhập email và mật khẩu.'; return; }
+  try{ await firebaseAuth.signInWithEmailAndPassword(email,password); }catch(e){ document.getElementById('adminLockMsg').textContent='Đăng nhập thất bại: '+(e.message||e); }
+});
 
 renderAdmin();
 </script>

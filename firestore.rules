@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() {
+      return signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role == 'customer';
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      allow update: if signedIn() && (admin() || (request.auth.uid == uid && request.resource.data.role == resource.data.role));
+      allow delete: if admin();
+    }
+
+    match /products/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /orders/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && (request.auth.uid == resource.data.uid || admin());
+      allow update, delete: if admin();
+    }
+
+    match /pending_deposits/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && (request.auth.uid == resource.data.uid || admin());
+      allow update, delete: if admin();
+    }
+
+    match /site_settings/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+  }
+}
