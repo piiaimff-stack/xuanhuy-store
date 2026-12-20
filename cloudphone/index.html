@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Phone & Fix Lag FF - Thuê Máy Ảo, Dịch Vụ Fix Lag Free Fire</title>
+<style>
+:root {
+  --bg:#f0f4f8;--white:#fff;--primary:#3b82f6;--primary-dark:#2563eb;--primary-light:#eff6ff;
+  --text:#0f172a;--text-muted:#64748b;--border:#e2e8f0;--card:#fff;
+  --sidebar:#fff;--sidebar-w:230px;--green:#22c55e;--red:#ef4444;
+  --shadow:0 1px 4px rgba(0,0,0,.08);--shadow-md:0 4px 16px rgba(0,0,0,.10);
+}
+[data-theme="dark"]{
+  --bg:#0f172a;--white:#1e293b;--text:#f1f5f9;--text-muted:#94a3b8;
+  --border:#334155;--card:#1e293b;--sidebar:#1e293b;--primary-light:#1e3a5f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+/* OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center}
+.overlay.active{display:flex}
+.modal{background:var(--white);border-radius:16px;padding:32px;width:100%;max-width:420px;position:relative;box-shadow:var(--shadow-md)}
+.modal h2{font-size:1.4rem;font-weight:700;margin-bottom:6px}
+.modal .sub{color:var(--text-muted);font-size:.9rem;margin-bottom:24px}
+.modal .close-btn{position:absolute;top:16px;right:16px;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted)}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.form-group input{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;background:var(--bg);color:var(--text);outline:none;transition:border-color .2s}
+.form-group input:focus{border-color:var(--primary)}
+.btn-primary{width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:background .2s}
+.btn-primary:hover{background:var(--primary-dark)}
+.modal-switch{text-align:center;margin-top:18px;font-size:.88rem;color:var(--text-muted)}
+.modal-switch a{color:var(--primary);cursor:pointer;font-weight:600}
+.msg{font-size:.85rem;padding:10px 12px;border-radius:8px;margin-bottom:14px;display:none}
+.msg.error{background:#fef2f2;color:var(--red);border:1px solid #fecaca;display:block}
+.msg.success{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;display:block}
+
+/* LAYOUT */
+.app{display:flex;flex:1;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:40;overflow-y:auto}
+.sidebar-logo{padding:18px 18px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.logo-text .top{font-size:.8rem;font-weight:700;color:var(--primary);letter-spacing:1px}
+.logo-text .bot{font-size:.75rem;color:var(--text-muted)}
+.sidebar-nav{padding:12px 10px;flex:1}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:500;color:var(--text-muted);transition:all .15s;margin-bottom:2px;text-decoration:none}
+.nav-item:hover{background:var(--primary-light);color:var(--primary)}
+.nav-item.active{background:var(--primary-light);color:var(--primary);font-weight:600}
+.nav-item .ni{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.nav-badge{background:var(--primary);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:999px;margin-left:auto;font-weight:700}
+.nav-ext{margin-left:auto;font-size:.8rem;color:var(--text-muted)}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:30}
+.breadcrumb{font-size:.85rem;color:var(--text-muted);display:flex;align-items:center;gap:6px}
+.breadcrumb span{color:var(--text);font-weight:600}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.balance-pill{display:flex;align-items:center;gap:6px;background:var(--primary-light);border:1.5px solid var(--primary);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:700;color:var(--primary);white-space:nowrap}
+.btn-nap{display:flex;align-items:center;gap:5px;background:var(--primary);color:#fff;border:none;border-radius:999px;padding:7px 16px;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn-nap:hover{background:var(--primary-dark)}
+.btn-icon{background:none;border:1.5px solid var(--border);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:.95rem;color:var(--text-muted);display:flex;align-items:center;justify-content:center}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;font-size:.9rem;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;transition:box-shadow .2s}
+.avatar:hover{box-shadow:0 0 0 3px rgba(59,130,246,.3)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar-guest{width:36px;height:36px;border-radius:50%;background:var(--white);border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:box-shadow .2s;overflow:hidden}
+.avatar-guest:hover{box-shadow:0 0 0 3px rgba(59,130,246,.3)}
+
+/* PAGE CONTENT */
+.page{display:none;padding:28px 28px 60px;flex:1}
+.page.active{display:block}
+.page-header{margin-bottom:24px}
+.page-title{font-size:1.5rem;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.page-sub{color:var(--text-muted);font-size:.88rem;margin-top:5px}
+.status-badge{display:inline-flex;align-items:center;gap:5px;background:#fef3c7;border:1px solid #fde68a;color:#b45309;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:600}
+
+/* SHOP */
+.tabs-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{display:flex;align-items:center;gap:5px;padding:7px 16px;border-radius:999px;border:1.5px solid var(--border);background:var(--white);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text-muted);transition:all .15s}
+.tab .cnt{background:var(--border);color:var(--text-muted);border-radius:999px;padding:1px 8px;font-size:.78rem}
+.tab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.tab.active .cnt{background:rgba(255,255,255,.25);color:#fff}
+.search-box{margin-left:auto;position:relative}
+.search-box input{padding:8px 14px 8px 36px;border:1.5px solid var(--border);border-radius:999px;font-size:.85rem;width:220px;background:var(--white);color:var(--text);outline:none}
+.search-box input:focus{border-color:var(--primary)}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.9rem}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border-radius:14px;border:1.5px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .15s}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.card-img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:var(--bg);display:block}
+.img-ph-svg{width:64px;height:64px;opacity:.9}
+.card-img-ph span{font-size:1.1rem;font-weight:800;color:var(--primary);letter-spacing:2px}
+.card-img-ph{flex-direction:column;gap:8px;font-size:.8rem;font-weight:800;color:var(--primary);letter-spacing:1px}
+img.emoji{height:1.1em;width:1.1em;margin:0 .06em;vertical-align:-.2em;display:inline-block}
+.card-img-ph{width:100%;height:150px;border-radius:10px;background:linear-gradient(135deg,var(--primary-light),var(--bg));display:flex;align-items:center;justify-content:center;font-size:3.4rem}
+.img-prev{width:100%;height:140px;object-fit:cover;border-radius:10px;border:1.5px dashed var(--border);background:var(--bg);display:none;margin-top:8px}
+.img-prev.show{display:block}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag-kvip{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe}
+.tag-svip{background:#f3e8ff;color:#7e22ce;border:1px solid #e9d5ff}
+.tag-vip{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+.tag-pop{background:#dcfce7;color:#15803d;font-size:.68rem}
+.tag-high{background:#fce7f3;color:#9d174d;font-size:.68rem}
+.card-loc{font-size:.8rem;color:var(--text-muted);font-weight:600}
+.card-id{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:5px}
+.card-meta{font-size:.78rem;color:var(--text-muted);display:flex;align-items:center;gap:5px}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+.card-specs{background:var(--bg);border-radius:8px;padding:9px 12px;font-size:.82rem;color:var(--text-muted)}
+.pricing-label{font-size:.74rem;font-weight:700;color:var(--text-muted);letter-spacing:.5px;display:flex;justify-content:space-between;margin-bottom:7px}
+.pricing-label span{color:var(--primary)}
+.pricing-pills{display:flex;gap:6px;flex-wrap:wrap}
+.ppill{background:var(--primary-light);color:var(--primary);border:1px solid #bfdbfe;border-radius:6px;padding:4px 10px;font-size:.78rem;font-weight:600;cursor:pointer;transition:background .15s}
+.ppill:hover,.ppill.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-rent{width:100%;padding:11px;background:var(--primary);color:#fff;border:none;border-radius:9px;font-size:.92rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s;margin-top:2px}
+.btn-rent:hover{background:var(--primary-dark)}
+
+/* WALLET PAGE */
+.wallet-balance-card{background:linear-gradient(135deg,#1e3a8a,#3b82f6);border-radius:16px;padding:28px 28px 24px;color:#fff;margin-bottom:24px}
+.wallet-balance-card .label{font-size:.8rem;font-weight:600;letter-spacing:1px;opacity:.8;margin-bottom:8px}
+.wallet-balance-card .amount{font-size:2.4rem;font-weight:900;letter-spacing:-1px}
+.wallet-balance-card .sub{font-size:.82rem;opacity:.75;margin-top:6px}
+.wallet-balance-card .refresh-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:6px 14px;font-size:.82rem;cursor:pointer;font-weight:600;float:right;margin-top:-10px}
+.section-card{background:var(--card);border-radius:14px;border:1.5px solid var(--border);padding:22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.section-card h3{font-size:1rem;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.section-card .sec-sub{font-size:.82rem;color:var(--text-muted);margin-bottom:18px}
+.bank-options{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bank-opt{border:2px solid var(--border);border-radius:12px;padding:12px 18px;cursor:pointer;min-width:160px;transition:border-color .15s}
+.bank-opt.sel{border-color:var(--primary);background:var(--primary-light)}
+.bank-opt .bname{font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:6px}
+.bank-opt .bdot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.bank-opt .bfull{color:var(--text-muted);font-size:.78rem;margin-top:3px}
+.bank-opt .bstk{color:var(--text-muted);font-size:.75rem;margin-top:2px}
+.amount-opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.amt-btn{padding:9px 18px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);color:var(--text);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .15s}
+.amt-btn:hover,.amt-btn.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
+.amt-input-wrap{position:relative;margin-bottom:6px}
+.amt-input{width:100%;padding:11px 60px 11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.95rem;background:var(--bg);color:var(--text);outline:none}
+.amt-input:focus{border-color:var(--primary)}
+.amt-unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:.82rem;color:var(--text-muted);font-weight:600}
+.amt-note{font-size:.78rem;color:var(--text-muted);margin-bottom:16px}
+.amt-note strong{color:var(--text)}
+.btn-create-qr{display:flex;align-items:center;gap:8px;background:var(--primary);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s}
+.btn-create-qr:hover{background:var(--primary-dark)}
+.qr-result{margin-top:20px;padding:20px;background:var(--bg);border-radius:12px;border:1.5px solid var(--border);text-align:center;display:none}
+.qr-result.show{display:block}
+.qr-box{width:160px;height:160px;background:#fff;border-radius:12px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:3rem;border:2px solid var(--border)}
+.qr-info{font-size:.85rem;color:var(--text-muted);line-height:1.6}
+.qr-info strong{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+thead th{text-align:left;padding:10px 8px;color:var(--text-muted);font-weight:600;font-size:.78rem;border-bottom:1px solid var(--border)}
+tbody td{padding:11px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+.inv-link{color:var(--primary);font-weight:600;cursor:pointer}
+.badge-ok{background:#dcfce7;color:#15803d;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700}
+.badge-pend{background:#fef3c7;color:#b45309;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700}
+.tx-plus{color:#16a34a;font-weight:700}
+.tx-minus{color:var(--red);font-weight:700}
+.section-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-top h3{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.section-top .sec-sub{font-size:.8rem;color:var(--text-muted)}
+.view-all{font-size:.82rem;color:var(--primary);cursor:pointer;font-weight:600;background:none;border:none}
+.tx-type-in{color:#16a34a}
+.tx-type-out{color:var(--red)}
+
+/* FLOWERS */
+.flower-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.flower{position:absolute;top:-40px;font-size:1.4rem;animation:flowerFall linear infinite;opacity:.85;user-select:none}
+@keyframes flowerFall{0%{transform:translateY(-40px) rotate(0deg) translateX(0)}25%{transform:translateY(25vh) rotate(90deg) translateX(30px)}50%{transform:translateY(50vh) rotate(180deg) translateX(-20px)}75%{transform:translateY(75vh) rotate(270deg) translateX(25px)}100%{transform:translateY(110vh) rotate(360deg) translateX(0);opacity:0}}
+.flower-toggle{position:fixed;bottom:24px;left:24px;z-index:10000;width:44px;height:44px;border-radius:50%;background:var(--white);border:2px solid var(--border);box-shadow:var(--shadow-md);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:all .2s}
+.flower-toggle:hover{transform:scale(1.1)}
+.flower-toggle.off{opacity:.5;filter:grayscale(1)}
+
+/* ADMIN */
+.admin-bar{background:#1e293b;color:#94a3b8;font-size:.78rem;padding:5px 20px 5px var(--sidebar-w);display:flex;align-items:center;gap:10px;border-bottom:1px solid #334155}
+.admin-bar span{color:#60a5fa;font-weight:600}
+.admin-bar button{background:#3b82f6;color:#fff;border:none;border-radius:5px;padding:3px 10px;font-size:.75rem;cursor:pointer;font-weight:600}
+
+/* ORDERS */
+.orders-hero{background:linear-gradient(135deg,#1e3a8a 0%,#4f46e5 60%,#7c3aed 100%);border-radius:16px;padding:28px 28px 24px;color:#fff;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.orders-hero-left .oh-label{font-size:.75rem;font-weight:700;letter-spacing:1px;opacity:.8;background:rgba(255,255,255,.15);border-radius:999px;padding:3px 12px;display:inline-block;margin-bottom:12px}
+.orders-hero-left h2{font-size:1.6rem;font-weight:900;line-height:1.2;margin-bottom:8px}
+.orders-hero-left p{font-size:.82rem;opacity:.8;max-width:400px;line-height:1.5}
+.orders-stats{display:flex;gap:12px;flex-shrink:0;flex-wrap:wrap}
+.ostat{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px 20px;text-align:center;min-width:100px}
+.ostat .os-label{font-size:.72rem;font-weight:600;opacity:.8;margin-bottom:6px}
+.ostat .os-val{font-size:1.4rem;font-weight:900}
+.ostat .os-val.orange{color:#fbbf24}
+.ostat .os-val.cyan{color:#67e8f9}
+.orders-tabs-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.otab{display:flex;align-items:center;gap:5px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--border);background:var(--white);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text-muted);transition:all .15s}
+.otab .ocnt{background:var(--primary);color:#fff;border-radius:999px;padding:1px 8px;font-size:.75rem}
+.otab.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.otab.active .ocnt{background:rgba(255,255,255,.25)}
+.otab-plain{display:flex;align-items:center;gap:5px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--border);background:var(--white);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text-muted)}
+.otab-plain .opcnt{background:var(--border);color:var(--text-muted);border-radius:999px;padding:1px 8px;font-size:.75rem}
+.orders-actions{margin-left:auto;display:flex;gap:8px}
+.btn-refresh{display:flex;align-items:center;gap:5px;padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);color:var(--text-muted);font-size:.82rem;font-weight:600;cursor:pointer}
+.btn-nap-more{display:flex;align-items:center;gap:5px;padding:8px 14px;border:1.5px solid var(--green);border-radius:8px;background:#f0fdf4;color:#15803d;font-size:.82rem;font-weight:600;cursor:pointer}
+.orders-filter-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-search{position:relative;flex:1;min-width:200px}
+.filter-search input{width:100%;padding:9px 14px 9px 36px;border:1.5px solid var(--border);border-radius:8px;font-size:.85rem;background:var(--white);color:var(--text);outline:none}
+.filter-search input:focus{border-color:var(--primary)}
+.filter-search .fi{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+.filter-tags{display:flex;gap:6px}
+.ftag{padding:7px 12px;border:1.5px solid var(--border);border-radius:7px;background:var(--white);color:var(--text-muted);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .15s}
+.ftag.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.filter-select{padding:8px 12px;border:1.5px solid var(--border);border-radius:7px;background:var(--white);color:var(--text);font-size:.82rem;outline:none;cursor:pointer}
+.orders-table-wrap{background:var(--card);border-radius:14px;border:1.5px solid var(--border);overflow:hidden;box-shadow:var(--shadow)}
+.orders-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.orders-table thead th{text-align:left;padding:11px 12px;color:var(--text-muted);font-weight:700;font-size:.74rem;letter-spacing:.3px;border-bottom:1px solid var(--border);background:var(--bg)}
+.orders-table tbody td{padding:12px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.orders-table tbody tr:last-child td{border-bottom:none}
+.orders-table tbody tr:hover{background:var(--primary-light)}
+.ord-id{font-weight:700;color:var(--text);font-size:.82rem;display:flex;align-items:center;gap:5px}
+.ord-copy{background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:.8rem}
+.ord-vm{color:var(--primary);font-weight:700;display:flex;align-items:center;gap:4px}
+.ord-price{color:var(--red);font-weight:700}
+.ord-status-ok{display:flex;align-items:center;gap:5px;color:var(--green);font-weight:600;font-size:.82rem}
+.ord-manage{color:var(--primary);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;font-size:.82rem;white-space:nowrap}
+
+/* DEVICES */
+.dev-active-card{background:var(--card);border-radius:14px;border:1.5px solid var(--border);padding:22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.dev-active-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.dev-active-title{font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:10px}
+.dev-active-sub{font-size:.82rem;color:var(--text-muted);margin-top:4px}
+.dev-active-actions{display:flex;gap:8px;flex-shrink:0}
+.btn-outline{display:flex;align-items:center;gap:5px;padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer}
+.dev-item{border:2px solid var(--primary);border-radius:10px;padding:14px 16px;display:inline-flex;flex-direction:column;gap:4px;min-width:200px;background:var(--primary-light)}
+.dev-item-row{display:flex;align-items:center;gap:8px}
+.dev-status-dot{display:flex;align-items:center;gap:5px;color:var(--green);font-weight:700;font-size:.82rem}
+.dev-remain{display:flex;align-items:center;gap:5px;color:var(--primary);font-size:.8rem;font-weight:600}
+.emulator-banner{background:var(--primary-light);border:1.5px solid #bfdbfe;border-radius:14px;padding:22px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.emulator-banner .eb-left .eb-label{color:var(--primary);font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.emulator-banner .eb-left h3{font-size:1rem;font-weight:800;margin-bottom:5px}
+.emulator-banner .eb-left p{font-size:.82rem;color:var(--text-muted);max-width:480px;line-height:1.5}
+.btn-emulator{display:flex;align-items:center;gap:7px;background:var(--primary);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:.88rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.manage-card{background:var(--card);border-radius:14px;border:1.5px solid var(--border);padding:22px;box-shadow:var(--shadow)}
+.manage-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.manage-search{display:flex;gap:8px}
+.manage-search input{padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.85rem;background:var(--bg);color:var(--text);outline:none;width:220px}
+.manage-search input:focus{border-color:var(--primary)}
+.btn-load{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:.85rem;font-weight:600;cursor:pointer}
+.dev-list-items{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.dev-mini{border:1.5px solid var(--primary);border-radius:9px;padding:10px 14px;cursor:pointer;background:var(--primary-light);min-width:170px}
+.dev-mini .dm-id{color:var(--primary);font-weight:700;font-size:.85rem}
+.dev-mini .dm-sub{color:var(--text-muted);font-size:.75rem;margin-top:2px}
+.dev-detail{border:1.5px solid var(--border);border-radius:12px;padding:20px}
+.dev-detail-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.dev-detail-id{font-size:1rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:7px}
+.copy-btn{background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:.9rem}
+.copy-btn:hover{color:var(--primary)}
+.dev-tags-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--text-muted)}
+.dev-tags-row strong{color:var(--text)}
+.countdown-section{background:var(--bg);border-radius:10px;padding:16px;margin:14px 0}
+.countdown-label{font-size:.8rem;font-weight:600;color:var(--text-muted);margin-bottom:12px;display:flex;justify-content:space-between}
+.countdown-boxes{display:flex;gap:12px}
+.cbox{background:var(--white);border:1.5px solid var(--border);border-radius:9px;padding:12px 18px;text-align:center;min-width:70px}
+.cbox .cv{font-size:1.6rem;font-weight:900;color:var(--text)}
+.cbox.sec .cv{color:var(--primary)}
+.cbox .cl{font-size:.68rem;font-weight:700;color:var(--text-muted);letter-spacing:.5px;margin-top:2px}
+.dev-meta-row{font-size:.78rem;color:var(--text-muted);display:flex;gap:16px;flex-wrap:wrap}
+.dev-meta-row span strong{color:var(--text)}
+
+/* ADMIN PANEL */
+.admin-tabs{display:flex;gap:6px;margin-bottom:20px;border-bottom:2px solid var(--border);padding-bottom:0}
+.admin-tab{padding:10px 20px;border:none;background:none;font-size:.88rem;font-weight:600;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s}
+.admin-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.admin-tab:hover{color:var(--primary)}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-stat-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.admin-stat{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:16px 22px;flex:1;min-width:140px;box-shadow:var(--shadow)}
+.admin-stat .as-label{font-size:.75rem;font-weight:600;color:var(--text-muted);letter-spacing:.5px;margin-bottom:6px}
+.admin-stat .as-val{font-size:1.6rem;font-weight:900;color:var(--text)}
+.admin-stat .as-val.blue{color:var(--primary)}
+.admin-stat .as-val.green{color:#16a34a}
+.admin-stat .as-val.orange{color:#d97706}
+.user-table-wrap{background:var(--card);border-radius:14px;border:1.5px solid var(--border);overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}
+.user-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.user-table thead th{text-align:left;padding:11px 14px;color:var(--text-muted);font-weight:700;font-size:.74rem;letter-spacing:.3px;border-bottom:1px solid var(--border);background:var(--bg)}
+.user-table tbody td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.user-table tbody tr:last-child td{border-bottom:none}
+.user-table tbody tr:hover{background:var(--primary-light)}
+.admin-action-btn{background:var(--primary);color:#fff;border:none;border-radius:7px;padding:5px 12px;font-size:.78rem;font-weight:600;cursor:pointer;margin-right:4px}
+.admin-action-btn.red{background:var(--red)}
+.admin-action-btn.green{background:#16a34a}
+.admin-action-btn.orange{background:#d97706}
+.price-editor{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.price-editor h4{font-size:.95rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.price-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.price-row label{font-size:.8rem;font-weight:600;min-width:80px;color:var(--text-muted)}
+.price-row input{padding:7px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:.85rem;width:120px;background:var(--bg);color:var(--text);outline:none}
+.price-row input:focus{border-color:var(--primary)}
+.price-save-btn{padding:7px 18px;background:var(--primary);color:#fff;border:none;border-radius:7px;font-size:.83rem;font-weight:700;cursor:pointer}
+.modal-overlay-admin{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center}
+.modal-overlay-admin.active{display:flex}
+.admin-modal{background:var(--white);border-radius:16px;padding:28px;width:100%;max-width:400px;position:relative;box-shadow:var(--shadow-md)}
+.admin-modal h3{font-size:1.1rem;font-weight:800;margin-bottom:16px}
+.admin-modal .form-group{margin-bottom:14px}
+.admin-modal input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:.9rem;background:var(--bg);color:var(--text);outline:none}
+.admin-modal input:focus{border-color:var(--primary)}
+.admin-modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.btn-cancel{padding:9px 18px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);color:var(--text);font-size:.88rem;font-weight:600;cursor:pointer}
+.admin-search-bar{display:flex;gap:8px;margin-bottom:16px}
+.admin-search-bar input{flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.85rem;background:var(--white);color:var(--text);outline:none}
+.admin-search-bar input:focus{border-color:var(--primary)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#0f172a;color:#fff;padding:12px 20px;border-radius:10px;font-size:.88rem;font-weight:600;z-index:300;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.empty-state .ei{font-size:3rem;margin-bottom:12px}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .search-box{display:none}
+  .cards-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN MODAL -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('loginOverlay')">✕</button>
+    <h2>Đăng nhập</h2>
+    <p class="sub">Chào mừng trở lại</p>
+    <div class="msg" id="loginMsg"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="email@example.com"></div>
+    <div class="form-group"><label>Mật khẩu</label><input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn-primary" onclick="doLogin()">Đăng nhập</button>
+    <div class="modal-switch">Chưa có tài khoản? <a onclick="switchModal('loginOverlay','registerOverlay')">Tạo tài khoản</a></div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="overlay" id="registerOverlay">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('registerOverlay')">✕</button>
+    <h2>Tạo tài khoản</h2>
+    <p class="sub">Đăng ký miễn phí, thuê máy ảo & mua fix lag ngay hôm nay</p>
+    <div class="msg" id="registerMsg"></div>
+    <div class="form-group"><label>Họ tên</label><input type="text" id="regName" placeholder="Nguyễn Văn A"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="email@example.com"></div>
+    <div class="form-group"><label>Mật khẩu</label><input type="password" id="regPass" placeholder="Ít nhất 6 ký tự"></div>
+    <div class="form-group"><label>Xác nhận mật khẩu</label><input type="password" id="regPass2" placeholder="Nhập lại mật khẩu" onkeydown="if(event.key==='Enter')doRegister()"></div>
+    <button class="btn-primary" onclick="doRegister()">Tạo tài khoản</button>
+    <div class="modal-switch">Đã có tài khoản? <a onclick="switchModal('registerOverlay','loginOverlay')">Đăng nhập</a></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL: Cộng/Trừ tiền -->
+<div class="modal-overlay-admin" id="adminMoneyModal">
+  <div class="admin-modal">
+    <h3 id="adminMoneyTitle">💰 Cộng Tiền</h3>
+    <div class="form-group"><label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:6px">Tài khoản</label><input type="text" id="adminMoneyEmail" readonly style="color:var(--text-muted)"></div>
+    <div class="form-group"><label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:6px">Số tiền (VNĐ)</label><input type="number" id="adminMoneyAmt" placeholder="Nhập số tiền..." min="1"></div>
+    <div class="form-group"><label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:6px">Ghi chú</label><input type="text" id="adminMoneyNote" placeholder="Lý do cộng/trừ..."></div>
+    <div class="admin-modal-btns">
+      <button class="btn-cancel" onclick="closeAdminModal('adminMoneyModal')">Hủy</button>
+      <button class="btn-primary" id="adminMoneyBtn" onclick="doAdminMoney()" style="width:auto;padding:9px 22px">Xác Nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Thanh toán đơn hàng -->
+<div class="overlay" id="checkoutModal">
+  <div class="modal" style="max-width:440px">
+    <button class="close-btn" onclick="closeModal('checkoutModal')">✕</button>
+    <h2 style="font-size:1.15rem;margin-bottom:4px">🛒 Xác nhận đơn hàng</h2>
+    <img id="checkoutImg" class="img-prev" style="margin:0 0 12px;height:120px;border-style:solid">
+    <div class="sub" id="checkoutProductName" style="font-size:.9rem;font-weight:600;color:var(--primary);margin-bottom:18px"></div>
+
+    <div class="form-group">
+      <label>Số lượng cần mua</label>
+      <input type="number" id="checkoutQty" value="1" min="1" max="99" placeholder="Nhập số lượng cần mua" oninput="updateCheckoutTotal()">
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+      <input type="text" id="checkoutVoucher" placeholder="Nhập mã giảm giá..." style="flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:.88rem;background:var(--bg);color:var(--text);outline:none" oninput="onVoucherInput()">
+      <button onclick="applyVoucher()" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:.82rem;font-weight:600;white-space:nowrap">Nhập mã giảm giá</button>
+    </div>
+    <div id="voucherMsg" style="font-size:.8rem;margin:-10px 0 10px;display:none"></div>
+
+    <div style="background:var(--primary-light);border-radius:10px;padding:12px 16px;margin-bottom:18px;text-align:center">
+      <span style="font-size:.88rem;color:var(--text-muted)">Tổng tiền cần thanh toán: </span>
+      <strong id="checkoutTotal" style="color:var(--red);font-size:1.15rem">0</strong>
+    </div>
+
+    <div id="checkoutBalanceWarn" style="display:none;background:#fef2f2;color:#ef4444;border:1px solid #fecaca;border-radius:8px;padding:9px 12px;font-size:.83rem;margin-bottom:14px">
+      ⚠️ Số dư không đủ! Bạn cần nạp thêm tiền trước khi mua.
+    </div>
+
+    <button class="btn-primary" onclick="confirmRent()" id="checkoutBtn">
+      💳 Thanh toán
+    </button>
+    <button onclick="closeModal('checkoutModal');showPage('wallet')" style="width:100%;margin-top:8px;padding:10px;background:none;border:1.5px solid var(--primary);color:var(--primary);border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer">
+      + Nạp tiền ngay
+    </button>
+  </div>
+</div>
+
+<!-- ADMIN MODAL: Chỉnh giá VM -->
+<div class="modal-overlay-admin" id="adminPriceModal">
+  <div class="admin-modal" style="max-width:500px">
+    <h3>✏️ Chỉnh Giá: <span id="adminPriceVmId"></span></h3>
+    <div id="adminPriceRows"></div>
+    <div class="admin-modal-btns">
+      <button class="btn-cancel" onclick="closeAdminModal('adminPriceModal')">Hủy</button>
+      <button class="btn-primary" onclick="saveAdminPrices()" style="width:auto;padding:9px 22px">💾 Lưu Giá</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL: Thêm VM -->
+<div class="modal-overlay-admin" id="adminAddVmModal">
+  <div class="admin-modal" style="max-width:520px">
+    <h3>➕ Thêm VM Mới</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Mã VM</label><input type="text" id="newVmId" placeholder="VM01****1234"></div>
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Tier</label>
+        <select id="newVmTier" style="width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">
+          <option value="vip">VIP</option><option value="kvip" selected>KVIP</option><option value="svip">SVIP</option><option value="fixlag">Fix Lag FF</option>
+        </select>
+      </div>
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Vị trí</label><input type="text" id="newVmLoc" placeholder="Thái Lan"></div>
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Flag emoji</label><input type="text" id="newVmFlag" placeholder="🇹🇭"></div>
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Android</label><input type="text" id="newVmAndroid" placeholder="Android 12.0"></div>
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">RAM</label><input type="text" id="newVmRam" placeholder="6GB"></div>
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Chip</label><input type="text" id="newVmChip" placeholder="RK3588"></div>
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Plan</label><input type="text" id="newVmPlan" placeholder="Gói KVIP (VIP-25)"></div>
+    </div>
+    <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">🖼️ Ảnh sản phẩm</label>
+      <input type="file" accept="image/*" onchange="onNewImgFile(this)" style="padding:7px">
+      <input type="text" id="newVmImgUrl" placeholder="hoặc dán bất kỳ link ảnh (Drive, Imgur, Dropbox, ...)" oninput="onNewImgUrl(this.value)" style="margin-top:6px">
+      <img id="newVmImgPrev" class="img-prev"></div>
+    <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Giá (định dạng: 1N:7000,3N:15000,7N:30000)</label><input type="text" id="newVmPrices" placeholder="1N:7000,3N:15000,7N:30000"></div>
+    <div class="admin-modal-btns">
+      <button class="btn-cancel" onclick="closeAdminModal('adminAddVmModal')">Hủy</button>
+      <button class="btn-primary" onclick="doAddVm()" style="width:auto;padding:9px 22px">➕ Thêm VM</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="flower-canvas" id="flowerCanvas"></div>
+<button class="flower-toggle" id="flowerToggle" onclick="toggleFlowers()" title="Bật/tắt hoa rơi">🌸</button>
+
+<!-- ADMIN BAR -->
+<div class="admin-bar" id="adminBar" style="display:none">
+  🛡️ Chế độ Admin: <span id="adminName"></span>
+  <button onclick="showPage('admin')">⚙️ Quản Trị</button>
+  <button onclick="logoutAdmin()" style="background:#ef4444">Thoát Admin</button>
+</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🔴</div>
+      <div class="logo-text">
+        <div class="top">Cloud Phone <span style="background:var(--primary);color:#fff;padding:1px 7px;border-radius:4px;font-size:.65rem">SHOP</span></div>
+        <div class="bot">Cloud Phone & Fix Lag FF</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" onclick="showPage('shop',this)"><span class="ni">🛒</span> Cửa Hàng Cloud</a>
+      <a class="nav-item" onclick="showPage('wallet',this)"><span class="ni">💳</span> Nạp Tiền & Ví</a>
+      <a class="nav-item" onclick="showPage('devices',this)"><span class="ni">📱</span> Thiết Bị Của Tôi</a>
+      <a class="nav-item" onclick="showPage('orders',this)"><span class="ni">🧾</span> Lịch Sử Đơn Hàng</a>
+      <a class="nav-item" onclick="showPage('api',this)"><span class="ni">🧑‍💻</span> Nhà Phát Triển (API) <span class="nav-badge">RESELLER</span></a>
+      <a class="nav-item" onclick="showPage('emulator',this)"><span class="ni">↗</span> Mở CloudEmulator <span class="nav-ext">↗</span></a>
+      <a class="nav-item" id="adminNavItem" style="display:none" onclick="showPage('admin',this)"><span class="ni">🛡️</span> Quản Trị Admin</a>
+    </nav>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="breadcrumb" id="breadcrumb">Trang Chủ / <span>Cửa Hàng Cloud Phone & Fix Lag FF</span></div>
+      <div class="topbar-actions" id="topbarActions">
+        <button class="btn-icon" onclick="toggleTheme()">🌙</button>
+        <!-- Bell thông báo user -->
+        <div style="position:relative;display:none" id="notifBellBtn">
+          <button class="btn-icon" onclick="toggleNotifDropdown()" title="Thông báo">🔔</button>
+          <span id="notifBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:50%;width:17px;height:17px;font-size:.65rem;font-weight:700;align-items:center;justify-content:center;z-index:1"></span>
+          <div id="notifDropdown" style="display:none;position:absolute;right:0;top:38px;width:300px;max-height:360px;overflow-y:auto;background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-md);z-index:999"></div>
+        </div>
+        <button class="btn-nap" onclick="requireAuth(()=>showPage('wallet'))">+ Nạp Tiền</button>
+        <button class="avatar-guest" onclick="openModal('loginOverlay')" id="authBtn" title="Đăng nhập / Đăng ký"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="4" fill="#f4a261" stroke="#222" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" fill="#3b82f6" stroke="#222" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+
+    <!-- SHOP PAGE -->
+    <div class="page active" id="page-shop">
+      <img id="shopBanner" alt="banner" style="display:none;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-bottom:16px">
+      <div class="page-header">
+        <div class="page-title">Cửa Hàng Cloud Phone & Fix Lag FF <span class="status-badge">Online • Sẵn Sàng</span></div>
+        <div class="page-sub">Thuê máy ảo Cloud Phone chạy 24/7 và mua dịch vụ Fix Lag Free Fire — tối ưu FPS, giảm giật lag. Xác nhận đơn nhanh, giá tốt.</div>
+      </div>
+      <div class="tabs-row">
+        <button class="tab active" onclick="filterTab('all',this)">Tất Cả <span class="cnt">0</span></button>
+        <button class="tab" onclick="filterTab('vip',this)">Gói VIP <span class="cnt">0</span></button>
+        <button class="tab" onclick="filterTab('kvip',this)">Gói KVIP <span class="cnt">0</span></button>
+        <button class="tab" onclick="filterTab('svip',this)">Gói SVIP <span class="cnt">0</span></button>
+        <button class="tab" onclick="filterTab('fixlag',this)">🔧 Fix Lag FF <span class="cnt">0</span></button>
+        <div class="search-box"><span class="search-icon">🔍</span><input type="text" placeholder="Tìm theo khu vực, Android, tên gói..." oninput="searchCards(this.value)"></div>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+
+    <!-- WALLET PAGE -->
+    <div class="page" id="page-wallet">
+      <div class="page-header">
+        <div class="page-title">💳 Nạp Tiền ACB & Ví Dư</div>
+      </div>
+
+      <div class="wallet-balance-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="label">💳 SỐ DƯ TÀI KHOẢN</div>
+            <div class="amount" id="walletAmount">0đ</div>
+            <div class="sub">Tài khoản: <span id="walletEmail">—</span> • Tự động cộng tiền 24/7</div>
+          </div>
+          <button class="refresh-btn" onclick="showToast('Đã làm mới số dư ✓')">↻ Làm Mới Số Dư</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>⊕ Tạo Hóa Đơn Nạp Tiền Vào Ví</h3>
+        <div class="sec-sub">Chọn ngân hàng và số tiền bạn muốn nạp để tạo hóa đơn và mã QR VietQR tự động.</div>
+        <div style="font-size:.8rem;font-weight:700;color:var(--text-muted);letter-spacing:.5px;margin-bottom:10px">1. CHỌN NGÂN HÀNG NẠP TIỀN:</div>
+        <div class="bank-options">
+          <div class="bank-opt sel" id="bank-mb" onclick="selectBank('mb')">
+            <div class="bname"><span class="bdot"></span> MBBANK</div>
+            <div class="bfull">MBBank – Ngân Hàng Quân Đội</div>
+            <div class="bstk">STK: 1000100609</div>
+          </div>
+          <div class="bank-opt" id="bank-acb" onclick="selectBank('acb')">
+            <div class="bname"><span class="bdot"></span> ACB</div>
+            <div class="bfull">ACB – Ngân Hàng Á Châu</div>
+            <div class="bstk">STK: 2098123456</div>
+          </div>
+        </div>
+        <div style="font-size:.8rem;font-weight:700;color:var(--text-muted);letter-spacing:.5px;margin-bottom:10px">2. CHỌN HOẶC NHẬP SỐ TIỀN CẦN NẠP:</div>
+        <div class="amount-opts">
+          <button class="amt-btn" onclick="selectAmt(20000,this)">20.000đ</button>
+          <button class="amt-btn sel" onclick="selectAmt(50000,this)">50.000đ</button>
+          <button class="amt-btn" onclick="selectAmt(100000,this)">100.000đ</button>
+          <button class="amt-btn" onclick="selectAmt(200000,this)">200.000đ</button>
+          <button class="amt-btn" onclick="selectAmt(500000,this)">500.000đ</button>
+          <button class="amt-btn" onclick="selectAmt(1000000,this)">1.000.000đ</button>
+        </div>
+        <div class="amt-input-wrap">
+          <input class="amt-input" type="number" id="amtInput" value="50000" oninput="amtChanged(this.value)">
+          <span class="amt-unit">VND</span>
+        </div>
+        <div class="amt-note" id="amtNote">Số tiền bằng chữ: <strong>50.000 VNĐ</strong> (Nạp tối thiểu 10.000đ, tối đa 50.000.000đ)</div>
+        <button class="btn-create-qr" onclick="createQR()">⬛ Tạo Hóa Đơn & Lấy Mã VietQR</button>
+
+        <div class="qr-result" id="qrResult">
+          <div class="qr-box" id="qrImgWrap"><img id="qrImg" src="" alt="QR Code" style="width:150px;height:150px;border-radius:8px" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'"><div id="qrFallback" style="display:none;font-size:2.5rem">⬛</div></div>
+          <div class="qr-info" id="qrInfo"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-top">
+          <div><h3>💵 Lịch Sử Hóa Đơn Nạp Tiền</h3><div class="sec-sub">3 hóa đơn gần nhất</div></div>
+        </div>
+        <table>
+          <thead><tr><th>Mã Hóa Đơn</th><th>Ngân Hàng</th><th>Số Tiền</th><th>Trạng Thái</th><th>Thời Gian</th></tr></thead>
+          <tbody id="invoiceTable"></tbody>
+        </table>
+      </div>
+
+      <div class="section-card">
+        <div class="section-top">
+          <div><h3>✦ Biến Động Số Dư Ví</h3><div class="sec-sub">Ghi nhận toàn bộ giao dịch nạp tiền, thuê máy ảo, mua dịch vụ, hoàn tiền vào tài khoản</div></div>
+          <div style="display:flex;align-items:center;gap:10px"><button class="view-all">Xem Đơn Thuê Máy ↗</button><span style="font-size:.8rem;color:var(--text-muted)">6 giao dịch</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Thời Gian</th><th>Loại Giao Dịch</th><th>Số Tiền</th><th>Số Dư Trước</th><th>Số Dư Sau</th><th>Ghi Chú</th></tr></thead>
+          <tbody id="txTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DEVICES PAGE -->
+    <div class="page" id="page-devices">
+      <div class="page-header"><div class="page-title">📱 Thiết Bị Của Tôi</div></div>
+      <div id="devicesContent"></div>
+    </div>
+
+    <!-- ORDERS PAGE -->
+    <div class="page" id="page-orders">
+      <div id="ordersContent"></div>
+    </div>
+
+    <!-- API PAGE -->
+    <div class="page" id="page-api">
+      <div id="apiContent"></div>
+    </div>
+
+    <!-- ADMIN PAGE -->
+    <div class="page" id="page-admin">
+      <div class="page-header">
+        <div class="page-title">🛡️ Quản Trị Shop</div>
+        <div class="page-sub">Quản lý toàn bộ hệ thống: tài khoản, số dư, thiết bị, bảng giá.</div>
+      </div>
+      <div id="adminContent"></div>
+    </div>
+
+    <!-- EMULATOR PAGE -->
+    <div class="page" id="page-emulator">
+      <div class="page-header"><div class="page-title">↗ CloudEmulator</div></div>
+      <div class="empty-state"><div class="ei">🖥️</div><div>Đang chuyển hướng đến CloudEmulator...</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// DATA (sẽ được thay bằng devicesData ở dưới)
+
+// invoices & tx are per-user, stored in localStorage
+function getUserInvoices(){
+  if(!curUser)return[];
+  try{return JSON.parse(localStorage.getItem('rf_inv_'+curUser.email)||'[]')}catch(e){return[]}
+}
+function getUserTx(){
+  if(!curUser)return[];
+  try{return JSON.parse(localStorage.getItem('rf_tx_'+curUser.email)||'[]')}catch(e){return[]}
+}
+function saveUserInvoices(arr){
+  if(!curUser)return;
+  try{localStorage.setItem('rf_inv_'+curUser.email,JSON.stringify(arr))}catch(e){}
+}
+function saveUserTx(arr){
+  if(!curUser)return;
+  try{localStorage.setItem('rf_tx_'+curUser.email,JSON.stringify(arr))}catch(e){}
+}
+
+// STATE
+let selPrices={},curTab='all',srch='',curUser=null,dark=false,selBank='mb',selAmt=50000;
+let users=[];
+try{users=JSON.parse(localStorage.getItem('rf_users')||'[]')}catch(e){}
+
+// ADMIN ACCOUNT — đổi pass ở đây
+const ADMIN_EMAIL='admin@redfinger.vn';
+const ADMIN_PASS='CptiTkynkEIPap!';
+
+// Inject admin vào users nếu chưa có (không lưu localStorage, chỉ runtime)
+function getAdminUser(){return{name:'Admin',email:ADMIN_EMAIL,pass:ADMIN_PASS,balance:0,isAdmin:true};}
+function getAllUsers(){
+  const u=[...users];
+  if(!u.find(x=>x.email===ADMIN_EMAIL))u.unshift(getAdminUser());
+  return u;
+}
+
+// Lưu devices vào localStorage để admin có thể chỉnh giá
+let devicesData=[];
+try{devicesData=JSON.parse(localStorage.getItem('rf_devices')||'null')}catch(e){}
+if(localStorage.getItem('rf_devices_ver')!=='cp-ff-1'){devicesData=null;}
+if(!devicesData||!devicesData.length){
+  devicesData=[
+    {id:'VM01****0246',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Thái Lan',flag:'🇹🇭',android:'Android 12.0',plan:'Gói KVIP (VIP-25)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'},{l:'15N',p:'55.000đ'}]},
+    {id:'VM01****5116',tier:'svip',tl:'SVIP',badge:'HIỆU NĂNG CAO',loc:'Đài Loan',flag:'🇹🇼',android:'Android 10.0',plan:'Gói SVIP (12983624)',ram:'8GB',chip:'Exynos',prices:[{l:'1N',p:'8.000đ'},{l:'3N',p:'18.000đ'},{l:'7N',p:'38.000đ'}]},
+    {id:'VM01****3047',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Thái Lan',flag:'🇹🇭',android:'Android 10.0',plan:'Gói KVIP (VIP-35)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'},{l:'15N',p:'55.000đ'}]},
+    {id:'VM03****6214',tier:'svip',tl:'SVIP',badge:'HIỆU NĂNG CAO',loc:'Hồng Kông',flag:'🇭🇰',android:'Android 10.0',plan:'Gói SVIP (6628816)',ram:'8GB',chip:'Exynos',prices:[{l:'1N',p:'8.000đ'},{l:'3N',p:'18.000đ'},{l:'7N',p:'38.000đ'}]},
+    {id:'VM01****1120',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Singapore',flag:'🇸🇬',android:'Android 11.0',plan:'Gói KVIP (VIP-12)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'}]},
+    {id:'VM01****4455',tier:'vip',tl:'VIP',badge:'CƠ BẢN',loc:'Việt Nam',flag:'🇻🇳',android:'Android 9.0',plan:'Gói VIP (VIP-05)',ram:'4GB',chip:'MT6762',prices:[{l:'1N',p:'5.000đ'},{l:'3N',p:'12.000đ'},{l:'7N',p:'25.000đ'}]},
+    {id:'FIXLAG-FF-BASIC',tier:'fixlag',tl:'Fix Lag',badge:'GIÁ RẺ',loc:'Free Fire',flag:'🔥',android:'Android / iOS',plan:'Fix Lag FF – Cơ Bản',ram:'Giảm giật lag',chip:'Tối ưu FPS cơ bản',prices:[{l:'1 lần',p:'15.000đ'},{l:'7N',p:'49.000đ'},{l:'30N',p:'149.000đ'}]},
+    {id:'FIXLAG-FF-PRO',tier:'fixlag',tl:'Fix Lag',badge:'BÁN CHẠY',loc:'Free Fire',flag:'🔥',android:'Android / iOS',plan:'Fix Lag FF – Pro',ram:'FPS ổn định + giảm ping',chip:'Tối ưu sâu + hỗ trợ từ xa',prices:[{l:'1 lần',p:'30.000đ'},{l:'7N',p:'89.000đ'},{l:'30N',p:'249.000đ'}]},
+    {id:'FIXLAG-FF-VIP',tier:'fixlag',tl:'Fix Lag',badge:'CAO CẤP',loc:'Free Fire',flag:'🔥',android:'Android / iOS',plan:'Fix Lag FF – VIP',ram:'Tối ưu toàn diện',chip:'Hỗ trợ 24/7 + bảo hành',prices:[{l:'1 lần',p:'50.000đ'},{l:'7N',p:'149.000đ'},{l:'30N',p:'399.000đ'}]}
+  ];
+  localStorage.setItem('rf_devices',JSON.stringify(devicesData));
+  localStorage.setItem('rf_devices_ver','cp-ff-1');
+}
+const devices=devicesData;
+
+// AUTH
+function openModal(id){document.getElementById(id).classList.add('active')}
+function closeModal(id){document.getElementById(id).classList.remove('active');clearMsgs()}
+function switchModal(a,b){closeModal(a);openModal(b)}
+function clearMsgs(){['loginMsg','registerMsg'].forEach(id=>{const e=document.getElementById(id);if(e){e.className='msg';e.textContent=''}})}
+function showMsg(id,type,text){const e=document.getElementById(id);e.className='msg '+type;e.textContent=text}
+
+function doLogin(){
+  const em=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPass').value;
+  if(!em||!pw)return showMsg('loginMsg','error','Vui lòng điền đầy đủ thông tin.');
+  // Kiểm tra admin trước
+  if(em===ADMIN_EMAIL&&pw===ADMIN_PASS){
+    curUser=getAdminUser();
+    closeModal('loginOverlay');
+    updateNav();updateWallet();
+    document.getElementById('adminBar').style.display='flex';
+    document.getElementById('adminName').textContent=curUser.name;
+    document.getElementById('adminNavItem').style.display='flex';
+    showToast('🛡️ Đăng nhập Admin thành công!');
+    showPage('admin');
+    return;
+  }
+  const u=users.find(x=>x.email===em&&x.pass===pw);
+  if(!u)return showMsg('loginMsg','error','Email hoặc mật khẩu không đúng.');
+  curUser=u;closeModal('loginOverlay');updateNav();updateWallet();showToast('Chào '+u.name+' 👋');
+}
+
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const em=document.getElementById('regEmail').value.trim().toLowerCase();
+  const pw=document.getElementById('regPass').value;
+  const pw2=document.getElementById('regPass2').value;
+  if(!name||!em||!pw||!pw2)return showMsg('registerMsg','error','Vui lòng điền đầy đủ thông tin.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return showMsg('registerMsg','error','Email không hợp lệ.');
+  if(pw.length<6)return showMsg('registerMsg','error','Mật khẩu ít nhất 6 ký tự.');
+  if(pw!==pw2)return showMsg('registerMsg','error','Mật khẩu xác nhận không khớp.');
+  if(em===ADMIN_EMAIL)return showMsg('registerMsg','error','Email này không được phép đăng ký.');
+  if(users.find(x=>x.email===em))return showMsg('registerMsg','error','Email này đã được đăng ký.');
+  const u={name,email:em,pass:pw,balance:0,createdAt:new Date().toLocaleString('vi-VN')};
+  users.push(u);
+  try{localStorage.setItem('rf_users',JSON.stringify(users))}catch(e){return showMsg('registerMsg','error','Lỗi lưu dữ liệu. Thử lại.');}
+  curUser=u;
+  closeModal('registerOverlay');
+  updateNav();updateWallet();
+  showToast('🎉 Tạo tài khoản thành công! Chào '+name);
+  // Gửi thông báo chào mừng
+  pushNotifToUser(em,'🎉','Chào mừng bạn đến với Cloud Phone & Fix Lag FF!','Tài khoản của bạn đã được tạo thành công. Hãy nạp tiền để thuê máy hoặc mua fix lag ngay!');
+}
+
+function logout(){
+  curUser=null;
+  document.getElementById('adminBar').style.display='none';
+  document.getElementById('adminNavItem').style.display='none';
+  showPage('shop');
+  updateNav();updateWallet();
+  showToast('Đã đăng xuất.');
+}
+function logoutAdmin(){logout();}
+
+function requireAuth(cb){
+  if(!curUser){openModal('loginOverlay');return}
+  if(cb)cb();
+}
+
+function updateNav(){
+  const a=document.getElementById('topbarActions');
+  const bellWrap=document.getElementById('notifBellBtn');
+  if(curUser&&!curUser.isAdmin){
+    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()">🌙</button>
+    <div style="position:relative">
+      <button class="btn-icon" onclick="toggleNotifDropdown()" title="Thông báo">🔔</button>
+      <span id="notifBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:50%;width:17px;height:17px;font-size:.65rem;font-weight:700;align-items:center;justify-content:center;z-index:1"></span>
+      <div id="notifDropdown" style="display:none;position:absolute;right:0;top:38px;width:300px;max-height:360px;overflow-y:auto;background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-md);z-index:999"></div>
+    </div>
+    <div class="balance-pill">💳 ${curUser.balance.toLocaleString('vi-VN')}đ</div>
+    <button class="btn-nap" onclick="showPage('wallet')">+ Nạp Tiền</button>
+    <div class="avatar" onclick="logout()" title="Đăng xuất (${curUser.name})">${curUser.name[0].toUpperCase()}</div>`;
+    setTimeout(updateNotifBell,0);
+  } else if(curUser&&curUser.isAdmin){
+    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()">🌙</button>
+    <button class="btn-nap" onclick="showPage('admin')">🛡️ Admin</button>
+    <div class="avatar" onclick="logout()" title="Đăng xuất Admin">A</div>`;
+  } else {
+    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()">🌙</button>
+    <button class="btn-nap" onclick="requireAuth(()=>showPage('wallet'))">+ Nạp Tiền</button>
+    <button class="avatar-guest" onclick="openModal('loginOverlay')" id="authBtn" title="Đăng nhập / Đăng ký"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#f4a261" stroke="#222" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" fill="#3b82f6" stroke="#222" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
+  }
+}
+
+function updateWallet(){
+  if(curUser){
+    document.getElementById('walletAmount').textContent=curUser.balance.toLocaleString('vi-VN')+'đ';
+    document.getElementById('walletEmail').textContent=curUser.email;
+  } else {
+    document.getElementById('walletAmount').textContent='0đ';
+    document.getElementById('walletEmail').textContent='—';
+  }
+}
+
+// PAGES
+const pageNames={shop:'Cửa Hàng Cloud Phone & Fix Lag FF',wallet:'Nạp Tiền & Ví Dư',devices:'Thiết Bị Của Tôi',orders:'Lịch Sử Đơn Hàng',api:'Nhà Phát Triển (API)',emulator:'CloudEmulator',admin:'Quản Trị Shop'};
+
+function showPage(name, navEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const p=document.getElementById('page-'+name);
+  if(p)p.classList.add('active');
+  // auto-highlight nav nếu không truyền navEl
+  if(navEl){navEl.classList.add('active');}
+  else{
+    document.querySelectorAll('.nav-item').forEach(n=>{
+      if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+name+"'"))n.classList.add('active');
+    });
+  }
+  document.getElementById('breadcrumb').innerHTML=`Trang Chủ / <span>${pageNames[name]||name}</span>`;
+  if(name==='admin'){
+    if(!curUser||!curUser.isAdmin){showToast('Bạn không có quyền truy cập.');showPage('shop');return}
+    renderAdminPage();
+  }
+  if(name==='wallet'){
+    if(!curUser){openModal('loginOverlay');showPage('shop');return}
+    updateWallet();renderInvoices();renderTx();
+  }
+  if(name==='devices'){
+    if(!curUser){openModal('loginOverlay');showPage('shop');return}
+    renderDevicesPage();
+  }
+  if(name==='orders'){
+    if(!curUser){openModal('loginOverlay');showPage('shop');return}
+    ordersTab='rent';ordersFilter='ALL';
+    renderOrdersPage();
+  }
+}
+
+// SHOP
+function tierTag(t){return{kvip:'tag-kvip',svip:'tag-svip',vip:'tag-vip'}[t]||'tag-vip'}
+
+function filterTab(t,el){
+  curTab=t;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  renderCards();
+}
+function searchCards(v){srch=v.toLowerCase();renderCards()}
+
+function updateTabCounts(){
+  document.querySelectorAll('.tabs-row .tab').forEach(b=>{
+    const m=(b.getAttribute('onclick')||'').match(/filterTab\('(\w+)'/);if(!m)return;
+    const c=m[1]==='all'?devices.length:devices.filter(d=>d.tier===m[1]).length;
+    const s=b.querySelector('.cnt');if(s)s.textContent=c;
+  });
+}
+function renderCards(){
+  updateTabCounts();
+  const g=document.getElementById('cardsGrid');
+  const list=devices.filter(d=>{
+    if(curTab!=='all'&&d.tier!==curTab)return false;
+    if(srch&&!(d.id.toLowerCase().includes(srch)||d.android.toLowerCase().includes(srch)||d.chip.toLowerCase().includes(srch)||d.tl.toLowerCase().includes(srch)))return false;
+    return true;
+  });
+  if(!list.length){g.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="ei">📭</div><div>Không tìm thấy sản phẩm</div></div>`;return}
+  g.innerHTML=list.map(d=>{
+    const si=selPrices[d.id]??0;
+    const pills=d.prices.map((p,i)=>`<button class="ppill ${i===si?'sel':''}" onclick="selP('${d.id}',${i})">${p.l}: ${p.p}</button>`).join('');
+    const imgHtml=d.img?`<img class="card-img" referrerpolicy="no-referrer" data-tl="${d.tl}" data-tier="${d.tier}" src="${d.img}" alt="${d.plan}" onerror="imgErr(this)">`:phHtml(d);
+    return`<div class="card">
+      ${imgHtml}
+      <div class="card-header">
+        <div class="card-tags"><span class="tag ${tierTag(d.tier)}">[${d.tl}]</span><span class="tag ${d.tier==='svip'?'tag-high':'tag-pop'}">${d.badge}</span></div>
+        <div class="card-loc">${d.loc}</div>
+      </div>
+      <div>
+        <div class="card-id">🔒 ${d.id}</div>
+        <div class="card-meta"><span class="sdot"></span> ${d.plan} • ${d.android}</div>
+      </div>
+      <div class="card-specs">⚙️ ${d.ram} • ${d.chip}</div>
+      <div>
+        <div class="pricing-label">${d.tier==='fixlag'?'GÓI DỊCH VỤ':'GÓI THUÊ'} CÓ SẴN: <span>${d.prices.length} gói</span></div>
+        <div class="pricing-pills">${pills}</div>
+      </div>
+      <button class="btn-rent" onclick="rentDevice('${d.id}')">${d.tier==='fixlag'?'🛒 Mua Ngay':'⚡ Thuê Ngay'}</button>
+    </div>`;
+  }).join('');
+}
+
+function selP(id,i){selPrices[id]=i;renderCards()}
+
+// Lưu tạm thông tin đơn thuê chờ xác nhận
+let _pendingRent=null;
+let _voucherDiscount=0;
+
+function rentDevice(id){
+  if(!curUser){openModal('loginOverlay');return}
+  const d=devices.find(x=>x.id===id);
+  if(!d)return;
+  const i=selPrices[id]??0;
+  const p=d.prices[i];
+  const cost=parseInt(p.p.replace(/\./g,'').replace('đ',''))||0;
+  _pendingRent={id,devIdx:i};
+  _voucherDiscount=0;_appliedVoucher=null;
+  const _ci=document.getElementById('checkoutImg');
+  _ci.style.display='';delete _ci.dataset.tried;_ci.referrerPolicy='no-referrer';_ci.onerror=function(){imgErr(this)};if(d.img){_ci.src=d.img;_ci.classList.add('show')}else{_ci.removeAttribute('src');_ci.classList.remove('show')}
+  document.getElementById('checkoutProductName').textContent=`[${d.tl}] ${d.plan} – ${p.l}`;
+  document.getElementById('checkoutQty').value=1;
+  document.getElementById('checkoutVoucher').value='';
+  document.getElementById('voucherMsg').style.display='none';
+  updateCheckoutTotal();
+  openModal('checkoutModal');
+}
+
+function updateCheckoutTotal(){
+  if(!_pendingRent)return;
+  const d=devices.find(x=>x.id===_pendingRent.id);
+  if(!d)return;
+  const i=_pendingRent.devIdx;
+  const p=d.prices[i];
+  const unitCost=parseInt(p.p.replace(/\./g,'').replace('đ',''))||0;
+  const qty=Math.max(1,parseInt(document.getElementById('checkoutQty').value)||1);
+  const sub=unitCost*qty;
+  _voucherDiscount=calcDiscount(sub);
+  const disc=Math.min(_voucherDiscount,sub);
+  const total=sub-disc;
+  document.getElementById('checkoutTotal').textContent=total.toLocaleString('vi-VN')+'đ';
+  const warn=document.getElementById('checkoutBalanceWarn');
+  const btn=document.getElementById('checkoutBtn');
+  if(curUser&&curUser.balance<total){
+    warn.style.display='block';
+    btn.style.opacity='.6';
+  } else {
+    warn.style.display='none';
+    btn.style.opacity='1';
+  }
+  _pendingRent._total=total;
+  _pendingRent._qty=qty;
+}
+
+// ===== VOUCHERS (admin quản lý) =====
+const DEFAULT_VOUCHERS=[
+  {code:'WELCOME10',type:'pct',value:10,limit:0,used:0,active:true},
+  {code:'RF20',type:'pct',value:20,limit:0,used:0,active:true},
+  {code:'VIP50K',type:'flat',value:50000,limit:0,used:0,active:true}
+];
+function getVouchers(){
+  let v=null;
+  try{v=JSON.parse(localStorage.getItem('rf_vouchers')||'null')}catch(e){}
+  if(!Array.isArray(v)){v=DEFAULT_VOUCHERS.map(x=>({...x}));localStorage.setItem('rf_vouchers',JSON.stringify(v));}
+  return v;
+}
+function saveVouchers(v){localStorage.setItem('rf_vouchers',JSON.stringify(v))}
+function voucherLabel(v){return v.type==='pct'?`Giảm ${v.value}%`:`Giảm ${Number(v.value).toLocaleString('vi-VN')}đ`}
+let _appliedVoucher=null;
+function calcDiscount(sub){
+  if(!_appliedVoucher)return 0;
+  const v=getVouchers().find(x=>x.code===_appliedVoucher);
+  if(!v||!v.active)return 0;
+  return v.type==='pct'?Math.floor(sub*v.value/100):Number(v.value)||0;
+}
+function onVoucherInput(){
+  const code=document.getElementById('checkoutVoucher').value.trim().toUpperCase();
+  if(_appliedVoucher&&code!==_appliedVoucher){
+    _appliedVoucher=null;
+    document.getElementById('voucherMsg').style.display='none';
+  }
+  updateCheckoutTotal();
+}
+function applyVoucher(){
+  const code=document.getElementById('checkoutVoucher').value.trim().toUpperCase();
+  const msg=document.getElementById('voucherMsg');
+  msg.style.display='block';
+  if(!code){msg.style.color='#ef4444';msg.textContent='Vui lòng nhập mã giảm giá.';return}
+  const v=getVouchers().find(x=>x.code===code);
+  if(!v||!v.active){msg.style.color='#ef4444';msg.textContent='Mã giảm giá không hợp lệ hoặc đã bị tắt.';return}
+  if(v.limit>0&&v.used>=v.limit){msg.style.color='#ef4444';msg.textContent='Mã giảm giá đã hết lượt sử dụng.';return}
+  _appliedVoucher=code;
+  updateCheckoutTotal();
+  msg.style.color='#16a34a';
+  msg.textContent=`✅ Áp dụng thành công: ${voucherLabel(v)} (−${_voucherDiscount.toLocaleString('vi-VN')}đ)`;
+}
+
+function confirmRent(){
+  if(!_pendingRent||!curUser)return;
+  const total=_pendingRent._total||0;
+  const qty=_pendingRent._qty||1;
+  if(curUser.balance<total){showToast('Số dư không đủ, vui lòng nạp tiền 💳');return}
+  const d=devices.find(x=>x.id===_pendingRent.id);
+  if(!d)return;
+  const p=d.prices[_pendingRent.devIdx];
+  const days=parseInt(p.l.replace(/\D/g,''))||1;
+  if(_appliedVoucher){const vs=getVouchers();const vv=vs.find(x=>x.code===_appliedVoucher);if(vv){vv.used=(vv.used||0)+1;saveVouchers(vs);}}
+  const before=curUser.balance;
+  curUser.balance-=total;
+  const idx=users.findIndex(u=>u.email===curUser.email);
+  if(idx>-1){users[idx].balance=curUser.balance;try{localStorage.setItem('rf_users',JSON.stringify(users))}catch(e){}}
+  const now=new Date();
+  const timeStr=now.toISOString().replace('T',' ').slice(0,19);
+  const txs=getUserTx();
+  txs.unshift({time:timeStr,type:'out',label:'Thuê / Mua dịch vụ',amount:'-'+total.toLocaleString('vi-VN')+'đ',before:before.toLocaleString('vi-VN')+'đ',after:curUser.balance.toLocaleString('vi-VN')+'đ',note:`Mua ${qty}x ${d.tl} [${d.id}]`});
+  saveUserTx(txs);
+  const expireDate=new Date(now.getTime()+days*qty*86400000);
+  const rentedDevs=getUserRentedDevices();
+  const existing=rentedDevs.findIndex(x=>x.id===d.id);
+  const devEntry={id:d.id,tier:d.tl,plan:d.plan.match(/VIP-\d+/)?.[0]||d.plan,android:d.android,node:d.loc,rfAccount:Math.floor(10000000+Math.random()*90000000).toString(),activatedAt:timeStr,expireAt:expireDate.toISOString()};
+  if(existing>-1)rentedDevs[existing]=devEntry;
+  else rentedDevs.unshift(devEntry);
+  saveUserRentedDevices(rentedDevs);
+  const ords=getUserOrders();
+  ords.unshift({id:'ORD'+Math.random().toString(36).slice(2,12).toUpperCase(),type:'rent',tier:d.tl,vmId:d.id,qty,days,cost:total.toLocaleString('vi-VN')+'đ',costRaw:total,rfAccount:devEntry.rfAccount,time:timeStr});
+  saveUserOrders(ords);
+  // Thông báo cho user
+  pushNotifToUser(curUser.email,'📦','Đơn hàng thành công!',`Bạn vừa đặt ${qty}x ${d.tl} [${d.id}] (${p.l}). Tổng tiền: ${total.toLocaleString('vi-VN')}đ. Vào "Máy Ảo Của Tôi" để xem thông tin.`);
+  closeModal('checkoutModal');
+  updateNav();
+  showToast(`✅ Đặt thành công ${qty}x ${d.id} — ${total.toLocaleString('vi-VN')}đ`);
+  setTimeout(()=>showPage('devices'),800);
+}
+
+// WALLET
+function selectBank(b){
+  selBank=b;
+  document.querySelectorAll('.bank-opt').forEach(x=>x.classList.remove('sel'));
+  document.getElementById('bank-'+b).classList.add('sel');
+}
+
+function selectAmt(v,el){
+  selAmt=v;
+  document.querySelectorAll('.amt-btn').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('amtInput').value=v;
+  updateAmtNote(v);
+}
+
+function amtChanged(v){
+  selAmt=parseInt(v)||0;
+  document.querySelectorAll('.amt-btn').forEach(x=>x.classList.remove('sel'));
+  updateAmtNote(selAmt);
+}
+
+function updateAmtNote(v){
+  const formatted=v?v.toLocaleString('vi-VN')+' VNĐ':'0 VNĐ';
+  document.getElementById('amtNote').innerHTML=`Số tiền bằng chữ: <strong>${formatted}</strong> (Nạp tối thiểu 10.000đ, tối đa 50.000.000đ)`;
+}
+
+function createQR(){
+  if(!curUser){openModal('loginOverlay');return}
+  if(selAmt<10000){showToast('Số tiền tối thiểu là 10.000đ');return}
+  const r=document.getElementById('qrResult');
+  const info=document.getElementById('qrInfo');
+  const bankCfgLabel=JSON.parse(localStorage.getItem('rf_bank_config')||'{"mb":"1000100609","acb":"2098123456"}');
+  const bankName=selBank==='mb'?('MBBank – '+(bankCfgLabel.mb||'1000100609')):('ACB – '+(bankCfgLabel.acb||'2098123456'));
+  const bankLabel=selBank==='mb'?'MBBANK':'ACB';
+
+  // generate invoice id
+  const invId='NAP'+Math.floor(100000+Math.random()*900000);
+  const now=new Date();
+  const timeStr=now.toISOString().replace('T',' ').slice(0,19);
+  const amtDisplay=selAmt.toLocaleString('vi-VN')+'đ';
+
+  // save invoice
+  const invs=getUserInvoices();
+  invs.unshift({id:invId,bank:bankLabel,amount:amtDisplay,status:'pending',time:timeStr});
+  saveUserInvoices(invs);
+
+  // Tạo QR thật qua VietQR API — dùng STK từ localStorage (admin có thể chỉnh)
+  const bankCfg=JSON.parse(localStorage.getItem('rf_bank_config')||'{"mb":"1000100609","acb":"2098123456"}');
+  const bankBin=selBank==='mb'?'970422':'970416';
+  const bankAccNo=selBank==='mb'?(bankCfg.mb||'1000100609'):(bankCfg.acb||'2098123456');
+  const content=encodeURIComponent(invId+' '+curUser.email);
+  const shopName=localStorage.getItem('rf_shop_name')||'CLOUD PHONE SHOP';
+  const qrUrl=`https://img.vietqr.io/image/${bankBin}-${bankAccNo}-compact2.png?amount=${selAmt}&addInfo=${content}&accountName=${encodeURIComponent(shopName)}`;
+  const qrImg=document.getElementById('qrImg');
+  const qrFallback=document.getElementById('qrFallback');
+  if(qrImg){qrImg.src=qrUrl;qrImg.style.display='block';if(qrFallback)qrFallback.style.display='none';}
+
+  info.innerHTML=`<strong>Chuyển khoản đến:</strong> ${bankName}<br>
+  <strong>Số tiền:</strong> ${amtDisplay}<br>
+  <strong>Nội dung:</strong> <span style="color:var(--primary);font-weight:700">${invId} ${curUser.email}</span><br>
+  <div style="margin-top:12px;background:#fffbeb;border:1.5px solid #fbbf24;border-radius:10px;padding:11px 14px;font-size:.84rem;line-height:1.6">
+    ⚠️ <strong>Lưu ý:</strong> Nếu bạn đã chuyển khoản, vui lòng liên hệ Admin để được cộng tiền nhanh nhất:<br>
+    <a href="https://www.facebook.com/profile.php?id=61596250979075" target="_blank" rel="noopener" style="color:#1877f2;font-weight:700;display:inline-flex;align-items:center;gap:5px;margin-top:6px;text-decoration:none;font-size:.88rem">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+      Facebook Admin – Cloud Phone SHOP
+    </a>
+  </div>`;
+  r.classList.add('show');
+  renderInvoices();
+  showToast('Đã tạo hóa đơn '+invId+' ✅');
+}
+
+function renderInvoices(){
+  const invs=getUserInvoices();
+  const tbody=document.getElementById('invoiceTable');
+  if(!invs.length){
+    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted);font-size:.85rem">Chưa có hóa đơn nào.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML=invs.map(i=>`
+    <tr>
+      <td><span class="inv-link">${i.id}</span></td>
+      <td>${i.bank}</td>
+      <td><strong>${i.amount}</strong></td>
+      <td><span class="${i.status==='ok'?'badge-ok':'badge-pend'}">${i.status==='ok'?'THÀNH CÔNG':'CHỜ XỬ LÝ'}</span></td>
+      <td style="color:var(--text-muted);font-size:.8rem">${i.time}</td>
+    </tr>`).join('');
+}
+
+function renderTx(){
+  const txs=getUserTx();
+  const tbody=document.getElementById('txTable');
+  if(!txs.length){
+    tbody.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);font-size:.85rem">Chưa có giao dịch nào.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML=txs.map(t=>`
+    <tr>
+      <td style="color:var(--text-muted);font-size:.78rem;white-space:nowrap">${t.time}</td>
+      <td><span class="${t.type==='in'?'tx-type-in':'tx-type-out'}" style="font-size:.82rem;font-weight:600">${t.type==='in'?'↙':'↗'} ${t.label}</span></td>
+      <td class="${t.type==='in'?'tx-plus':'tx-minus'}">${t.amount}</td>
+      <td style="color:var(--text-muted);font-size:.82rem">${t.before}</td>
+      <td style="font-weight:600;font-size:.82rem">${t.after}</td>
+      <td style="color:var(--text-muted);font-size:.78rem;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.note}</td>
+    </tr>`).join('');
+}
+
+// DEVICES PAGE
+let countdownInterval=null;
+
+function renderDevicesPage(){
+  const container=document.getElementById('devicesContent');
+  const rentedDevices=getUserRentedDevices();
+
+  if(!rentedDevices.length){
+    container.innerHTML=`<div class="empty-state"><div class="ei">📭</div><div>Bạn chưa thuê thiết bị nào. <a onclick="showPage('shop')" style="color:var(--primary);cursor:pointer;font-weight:600">Thuê ngay →</a></div></div>`;
+    return;
+  }
+
+  const d=rentedDevices[0];
+  const expireDate=new Date(d.expireAt);
+
+  container.innerHTML=`
+    <div class="dev-active-card">
+      <div class="dev-active-header">
+        <div>
+          <div class="dev-active-title">📱 Thiết Bị Cloud Phone Đang Hoạt Động (${rentedDevices.length})</div>
+          <div class="dev-active-sub">Quản lý, điều khiển từ xa, chụp màn hình, đổi IP và khởi động lại các máy ảo bạn đã thuê.</div>
+        </div>
+        <div class="dev-active-actions">
+          <button class="btn-nap" onclick="showPage('shop')">🛒 Thuê Thêm Máy Mới</button>
+          <button class="btn-outline" onclick="renderDevicesPage()">↻ Làm Mới</button>
+        </div>
+      </div>
+      ${rentedDevices.map(dev=>`
+        <div class="dev-item" style="margin-bottom:8px">
+          <div class="dev-item-row">
+            <span class="tag tag-kvip">${dev.tier}</span>
+            <span style="font-weight:700;font-size:.9rem;color:var(--primary)">${dev.id}</span>
+            <span class="dev-status-dot">● Đang Hoạt Động</span>
+          </div>
+          <div style="font-size:.78rem;color:var(--text-muted);margin-top:3px">Gói ${dev.tier} • ${dev.plan} • ${dev.android}</div>
+          <div class="dev-remain">⏱ Còn lại: <span id="remain-${dev.id}">...</span></div>
+        </div>`).join('')}
+    </div>
+
+    <div class="emulator-banner">
+      <div class="eb-left">
+        <div class="eb-label">🌐 Màn Hình Máy Ảo & Thao Tác Trực Tiếp</div>
+        <h3>Muốn sử dụng và điều khiển màn hình máy ảo?</h3>
+        <p>Đăng nhập vào Web Client của hãng CloudEmulator bằng tài khoản bạn vừa nhận quyền để xem trực tiếp màn hình, cài game, chạy bot và điều khiển cảm ứng.</p>
+      </div>
+      <button class="btn-emulator" onclick="showToast('Đang mở CloudEmulator...')">↗ Truy Cập Web CloudEmulator (cloudemulator.net)</button>
+    </div>
+
+    <div class="manage-card">
+      <div class="manage-header">
+        <div>
+          <h3 style="font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px">📱 Quản Lý Thiết Bị Của Bạn</h3>
+          <div style="font-size:.82rem;color:var(--text-muted);margin-top:3px">Tra cứu theo mã VM để xem hạn dùng thực tế từng giây, khởi động lại, đặt lại dữ liệu gốc hoặc đổi máy</div>
+        </div>
+        <div class="manage-search">
+          <input type="text" id="vmSearch" placeholder="${rentedDevices[0].id}" value="${rentedDevices[0].id}">
+          <button class="btn-load" onclick="renderDevicesPage()">Nạp VM</button>
+        </div>
+      </div>
+
+      <div style="font-size:.75rem;font-weight:700;color:var(--text-muted);letter-spacing:.5px;margin-bottom:10px">DANH SÁCH THIẾT BỊ ĐANG SỞ HỮU (${rentedDevices.length} MÁY):</div>
+      <div class="dev-list-items">
+        ${rentedDevices.map(dev=>`
+          <div class="dev-mini">
+            <div class="dev-item-row" style="gap:5px"><span class="tag tag-kvip" style="font-size:.65rem">${dev.tier}</span><span class="dm-id">${dev.id}</span></div>
+            <div class="dm-sub">Gói ${dev.tier} (${dev.plan}) • ${dev.android}</div>
+          </div>`).join('')}
+      </div>
+
+      <div class="dev-detail">
+        <div class="dev-detail-row">
+          <div>
+            <div style="font-size:.75rem;color:var(--text-muted);font-weight:600;margin-bottom:4px">Mã Máy Ảo VM:</div>
+            <div class="dev-detail-id">${d.id} <button class="copy-btn" onclick="navigator.clipboard.writeText('${d.id}');showToast('Đã copy mã VM ✓')">📋</button></div>
+          </div>
+          <div class="dev-status-dot" style="font-size:.88rem">● Đang Hoạt Động</div>
+        </div>
+        <div class="dev-tags-row" style="margin-bottom:14px">
+          Gói bản quyền: <span class="tag tag-kvip">${d.tier}</span>
+          • Nhãn VM: <strong>${d.plan}</strong>
+          • Hệ điều hành: <strong>${d.android}</strong>
+          • Node máy chủ: <strong>${d.node}</strong>
+        </div>
+
+        <div class="countdown-section">
+          <div class="countdown-label">
+            <span>⏱ Thời Gian Bản Quyền Còn Lại (Đếm Ngược Thời Gian Thực):</span>
+            <span>Hết hạn: ${expireDate.toLocaleString('vi-VN')}</span>
+          </div>
+          <div class="countdown-boxes">
+            <div class="cbox"><div class="cv" id="cd-day">--</div><div class="cl">NGÀY</div></div>
+            <div class="cbox"><div class="cv" id="cd-hour">--</div><div class="cl">GIỜ</div></div>
+            <div class="cbox"><div class="cv" id="cd-min">--</div><div class="cl">PHÚT</div></div>
+            <div class="cbox sec"><div class="cv" id="cd-sec">--</div><div class="cl">GIÂY</div></div>
+          </div>
+        </div>
+
+        <div class="dev-meta-row">
+          <span>Kích hoạt lúc: <strong>${d.activatedAt}</strong></span>
+          <span>Tài khoản nhận: <strong>${d.rfAccount}</strong></span>
+          <span>Lượt đổi hôm nay: <strong style="color:var(--primary)">0/5 lần</strong></span>
+        </div>
+      </div>
+    </div>`;
+
+  // start countdown
+  if(countdownInterval)clearInterval(countdownInterval);
+  function updateCountdown(){
+    const now=new Date();
+    const diff=expireDate-now;
+    if(diff<=0){
+      document.getElementById('cd-day').textContent='00';
+      document.getElementById('cd-hour').textContent='00';
+      document.getElementById('cd-min').textContent='00';
+      document.getElementById('cd-sec').textContent='00';
+      clearInterval(countdownInterval);
+      return;
+    }
+    const days=Math.floor(diff/86400000);
+    const hours=Math.floor((diff%86400000)/3600000);
+    const mins=Math.floor((diff%3600000)/60000);
+    const secs=Math.floor((diff%60000)/1000);
+    if(document.getElementById('cd-day')){
+      document.getElementById('cd-day').textContent=String(days).padStart(2,'0');
+      document.getElementById('cd-hour').textContent=String(hours).padStart(2,'0');
+      document.getElementById('cd-min').textContent=String(mins).padStart(2,'0');
+      document.getElementById('cd-sec').textContent=String(secs).padStart(2,'0');
+    }
+    // update "còn lại" text
+    rentedDevices.forEach(dev=>{
+      const el=document.getElementById('remain-'+dev.id);
+      if(el)el.textContent=`${days} ngày ${hours} giờ`;
+    });
+  }
+  updateCountdown();
+  countdownInterval=setInterval(updateCountdown,1000);
+}
+
+// ORDERS PAGE
+function getUserOrders(){
+  if(!curUser)return[];
+  try{return JSON.parse(localStorage.getItem('rf_orders_'+curUser.email)||'[]')}catch(e){return[]}
+}
+function saveUserOrders(arr){
+  if(!curUser)return;
+  try{localStorage.setItem('rf_orders_'+curUser.email,JSON.stringify(arr))}catch(e){}
+}
+
+let ordersTab='rent',ordersFilter='ALL';
+
+function renderOrdersPage(){
+  const container=document.getElementById('ordersContent');
+  const orders=getUserOrders();
+  const txs=getUserTx();
+  const rentOrders=orders.filter(o=>o.type==='rent');
+  const totalSpent=rentOrders.reduce((s,o)=>s+o.costRaw,0);
+
+  container.innerHTML=`
+    <div class="orders-hero">
+      <div class="orders-hero-left">
+        <div class="oh-label">📅 TRUNG TÂM LỊCH SỬ & GIAO DỊCH</div>
+        <h2>Quản Lý Lịch Sử Đơn Thuê & Biến Động Ví</h2>
+        <p>Minh bạch 100% giữa lịch sử đơn thuê máy ảo Cloud Phone và toàn bộ biến động cộng/trừ số dư nạp tiền.</p>
+      </div>
+      <div class="orders-stats">
+        <div class="ostat"><div class="os-label">Đơn Thuê Máy</div><div class="os-val">${rentOrders.length}</div></div>
+        <div class="ostat"><div class="os-label">Tổng Đã Thuê</div><div class="os-val orange">${totalSpent?totalSpent.toLocaleString('vi-VN')+'đ':'0đ'}</div></div>
+        <div class="ostat"><div class="os-label">Số Dư Hiện Tại</div><div class="os-val cyan">${curUser.balance.toLocaleString('vi-VN')}đ</div></div>
+      </div>
+    </div>
+
+    <div class="orders-tabs-row">
+      <button class="otab ${ordersTab==='rent'?'active':''}" onclick="switchOrderTab('rent')">📱 Đơn Thuê Máy Ảo <span class="ocnt">${rentOrders.length}</span></button>
+      <button class="otab-plain ${ordersTab==='tx'?'active':''}" onclick="switchOrderTab('tx')" style="${ordersTab==='tx'?'background:var(--primary);border-color:var(--primary);color:#fff':''}">💵 Biến Động Số Dư & Nạp Tiền <span class="opcnt" style="${ordersTab==='tx'?'background:rgba(255,255,255,.25);color:#fff':''}">${txs.length}</span></button>
+      <div class="orders-actions">
+        <button class="btn-refresh" onclick="renderOrdersPage()">↻ Làm mới</button>
+        <button class="btn-nap-more" onclick="showPage('wallet')">💳 Nạp Thêm Tiền</button>
+      </div>
+    </div>
+
+    <div id="ordersTabContent"></div>`;
+
+  renderOrdersTabContent();
+}
+
+function switchOrderTab(tab){
+  ordersTab=tab;
+  renderOrdersPage();
+}
+
+function renderOrdersTabContent(){
+  const el=document.getElementById('ordersTabContent');
+  if(!el)return;
+  const orders=getUserOrders();
+  const txs=getUserTx();
+
+  if(ordersTab==='rent'){
+    const rentOrders=orders.filter(o=>o.type==='rent');
+    const filtered=ordersFilter==='ALL'?rentOrders:rentOrders.filter(o=>o.tier===ordersFilter);
+
+    el.innerHTML=`
+      <div class="orders-filter-row">
+        <div class="filter-search"><span class="fi">🔍</span><input type="text" placeholder="Tìm mã đơn, mã VM, email/ID tài khoản nhận..." oninput="filterOrders(this.value)"></div>
+        <div class="filter-tags">
+          ${['ALL','VIP','KVIP','SVIP','XVIP'].map(t=>`<button class="ftag ${ordersFilter===t?'active':''}" onclick="setOrderFilter('${t}')">${t}</button>`).join('')}
+        </div>
+        <select class="filter-select"><option>Tất cả trạng thái</option><option>Thành Công</option></select>
+      </div>
+      <div class="orders-table-wrap">
+        <table class="orders-table">
+          <thead><tr>
+            <th>MÃ ĐƠN HÀNG</th><th>DÒNG MÁY</th><th>MÃ THIẾT BỊ (VM)</th>
+            <th>THỜI HẠN</th><th>GIÁ THANH TOÁN</th><th>TÀI KHOẢN NHẬN</th>
+            <th>TRẠNG THÁI</th><th>NGÀY MUA</th><th>THAO TÁC</th>
+          </tr></thead>
+          <tbody>
+            ${filtered.length?filtered.map(o=>`<tr>
+              <td><div class="ord-id">${o.id}<button class="ord-copy" onclick="navigator.clipboard.writeText('${o.id}');showToast('Đã copy ✓')">📋</button></div></td>
+              <td><span class="tag ${o.tier==='KVIP'?'tag-kvip':o.tier==='SVIP'?'tag-svip':'tag-vip'}">${o.tier}</span></td>
+              <td><div class="ord-vm">${o.vmId}<button class="ord-copy" onclick="navigator.clipboard.writeText('${o.vmId}');showToast('Đã copy ✓')">📋</button></div></td>
+              <td>${o.days} Ngày</td>
+              <td class="ord-price">${o.cost}</td>
+              <td style="color:var(--text-muted)">${o.rfAccount}</td>
+              <td><div class="ord-status-ok">✅ Thành Công</div></td>
+              <td style="color:var(--text-muted);font-size:.78rem;white-space:nowrap">${o.time}</td>
+              <td><div class="ord-manage" onclick="showPage('devices')">📱 Quản Lý Máy</div></td>
+            </tr>`).join(''):`<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--text-muted)">Chưa có đơn thuê nào.</td></tr>`}
+          </tbody>
+        </table>
+      </div>`;
+  } else {
+    el.innerHTML=`
+      <div class="orders-table-wrap">
+        <table class="orders-table">
+          <thead><tr>
+            <th>THỜI GIAN</th><th>LOẠI GIAO DỊCH</th><th>SỐ TIỀN</th>
+            <th>SỐ DƯ TRƯỚC</th><th>SỐ DƯ SAU</th><th>GHI CHÚ</th>
+          </tr></thead>
+          <tbody>
+            ${txs.length?txs.map(t=>`<tr>
+              <td style="color:var(--text-muted);font-size:.78rem;white-space:nowrap">${t.time}</td>
+              <td><span class="${t.type==='in'?'tx-type-in':'tx-type-out'}" style="font-weight:600">${t.type==='in'?'↙':'↗'} ${t.label}</span></td>
+              <td class="${t.type==='in'?'tx-plus':'tx-minus'}">${t.amount}</td>
+              <td style="color:var(--text-muted)">${t.before}</td>
+              <td style="font-weight:600">${t.after}</td>
+              <td style="color:var(--text-muted);font-size:.78rem;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.note}</td>
+            </tr>`).join(''):`<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-muted)">Chưa có giao dịch nào.</td></tr>`}
+          </tbody>
+        </table>
+      </div>`;
+  }
+}
+
+function setOrderFilter(f){ordersFilter=f;renderOrdersPage()}
+function filterOrders(v){/* realtime search can be added */}
+
+function getUserRentedDevices(){
+  if(!curUser)return[];
+  try{return JSON.parse(localStorage.getItem('rf_dev_'+curUser.email)||'[]')}catch(e){return[]}
+}
+function saveUserRentedDevices(arr){
+  if(!curUser)return;
+  try{localStorage.setItem('rf_dev_'+curUser.email,JSON.stringify(arr))}catch(e){}
+}
+
+// THEME
+function toggleTheme(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+}
+
+// TOAST
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// OVERLAY CLOSE
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('active')}));
+
+// ===== ADMIN SYSTEM =====
+let adminTab='users';
+let adminMoneyMode='add';
+let adminTargetEmail='';
+
+function renderAdminPage(){
+  const container=document.getElementById('adminContent');
+  if(!container)return;
+  const totalBalance=users.reduce((s,u)=>s+u.balance,0);
+  const totalOrders=users.reduce((s,u)=>{try{return s+JSON.parse(localStorage.getItem('rf_orders_'+u.email)||'[]').length}catch(e){return s}},0);
+  const unreadNotifs=JSON.parse(localStorage.getItem('rf_notif_log')||'[]').length;
+
+  container.innerHTML=`
+    <div class="admin-stat-row">
+      <div class="admin-stat"><div class="as-label">👤 THÀNH VIÊN</div><div class="as-val blue">${users.length}</div></div>
+      <div class="admin-stat"><div class="as-label">💰 TỔNG SỐ DƯ</div><div class="as-val green">${totalBalance.toLocaleString('vi-VN')}đ</div></div>
+      <div class="admin-stat"><div class="as-label">📦 TỔNG ĐƠN HÀNG</div><div class="as-val orange">${totalOrders}</div></div>
+      <div class="admin-stat"><div class="as-label">🖥️ VM HỆ THỐNG</div><div class="as-val">${devicesData.length}</div></div>
+      <div class="admin-stat"><div class="as-label">🔔 THÔNG BÁO ĐÃ GỬI</div><div class="as-val">${unreadNotifs}</div></div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab ${adminTab==='users'?'active':''}" onclick="switchAdminTab('users')">👤 Tài Khoản</button>
+      <button class="admin-tab ${adminTab==='devices'?'active':''}" onclick="switchAdminTab('devices')">📦 Sản Phẩm & Giá</button>
+      <button class="admin-tab ${adminTab==='vouchers'?'active':''}" onclick="switchAdminTab('vouchers')">🎟️ Mã Giảm Giá</button>
+      <button class="admin-tab ${adminTab==='notif'?'active':''}" onclick="switchAdminTab('notif')">🔔 Thông Báo</button>
+      <button class="admin-tab ${adminTab==='settings'?'active':''}" onclick="switchAdminTab('settings')">⚙️ Cài Đặt</button>
+    </div>
+    <div id="adminTabContent"></div>`;
+  renderAdminTabContent();
+}
+
+function renderAdminTabContent(){
+  const el=document.getElementById('adminTabContent');
+  if(!el)return;
+  if(adminTab==='users') el.innerHTML=renderAdminUsers();
+  else if(adminTab==='devices') el.innerHTML=renderAdminDevices();
+  else if(adminTab==='vouchers') el.innerHTML=renderAdminVouchers();
+  else if(adminTab==='notif') el.innerHTML=renderAdminNotif();
+  else if(adminTab==='settings') el.innerHTML=renderAdminSettings();
+}
+
+// ---- TAB USERS ----
+function renderAdminUsers(){
+  return`
+  <div class="admin-search-bar" style="margin-top:4px">
+    <input type="text" placeholder="🔍 Tìm email, tên..." oninput="adminFilterUsers(this.value)" id="adminUserSearch">
+    <button class="price-save-btn" onclick="openAddUserModal()" style="white-space:nowrap;background:#16a34a">➕ Thêm Tài Khoản</button>
+    <button class="price-save-btn" onclick="renderAdminPage()" style="white-space:nowrap">↻ Làm Mới</button>
+  </div>
+  <div class="user-table-wrap">
+    <table class="user-table">
+      <thead><tr><th>#</th><th>HỌ TÊN</th><th>EMAIL</th><th>SỐ DƯ</th><th>ĐƠN THUÊ</th><th>THAO TÁC</th></tr></thead>
+      <tbody id="adminUserTbody">${renderUserRows(users)}</tbody>
+    </table>
+  </div>`;
+}
+
+function renderUserRows(list){
+  if(!list.length)return`<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text-muted)">Chưa có tài khoản nào.</td></tr>`;
+  return list.map((u,i)=>{
+    const ords=JSON.parse(localStorage.getItem('rf_orders_'+u.email)||'[]');
+    return`<tr>
+      <td style="color:var(--text-muted);font-size:.78rem">${i+1}</td>
+      <td style="font-weight:600">${u.name}</td>
+      <td style="color:var(--text-muted);font-size:.82rem">${u.email}</td>
+      <td><strong style="color:var(--primary)">${u.balance.toLocaleString('vi-VN')}đ</strong></td>
+      <td style="color:var(--text-muted)">${ords.length} đơn</td>
+      <td style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="admin-action-btn green" onclick="openAdminMoney('${u.email}','add')">💰 Cộng</button>
+        <button class="admin-action-btn orange" onclick="openAdminMoney('${u.email}','sub')">💸 Trừ</button>
+        <button class="admin-action-btn" onclick="viewUserDetail('${u.email}')">👁 Chi Tiết</button>
+        <button class="admin-action-btn" style="background:#7c3aed" onclick="openSendNotifToUser('${u.email}')">🔔 Thông Báo</button>
+        <button class="admin-action-btn red" onclick="deleteUser('${u.email}')">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ---- TAB MÃ GIẢM GIÁ ----
+function renderAdminVouchers(){
+  const vs=getVouchers();
+  const inp='padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none;width:100%';
+  return`
+  <div class="price-editor" style="margin-top:4px">
+    <h4>➕ Tạo Mã Giảm Giá Mới</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">
+      <div><label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:4px">Mã (VD: SALE30)</label><input id="vcCode" style="${inp};text-transform:uppercase" placeholder="SALE30"></div>
+      <div><label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:4px">Loại giảm</label>
+        <select id="vcType" style="${inp}"><option value="pct">Giảm theo %</option><option value="flat">Giảm số tiền (đ)</option></select></div>
+      <div><label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:4px">Giá trị</label><input id="vcValue" type="number" min="1" style="${inp}" placeholder="10 hoặc 50000"></div>
+      <div><label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:4px">Giới hạn lượt (0 = vô hạn)</label><input id="vcLimit" type="number" min="0" value="0" style="${inp}"></div>
+    </div>
+    <button class="price-save-btn" style="background:#16a34a" onclick="addVoucher()">➕ Thêm Mã</button>
+  </div>
+  <div class="price-editor">
+    <h4>🎟️ Danh Sách Mã (${vs.length})</h4>
+    ${!vs.length?'<div style="color:var(--text-muted);text-align:center;padding:18px;font-size:.85rem">Chưa có mã nào.</div>':`
+    <div class="user-table-wrap" style="margin-top:0"><table class="user-table">
+      <thead><tr><th>MÃ</th><th>GIẢM</th><th>ĐÃ DÙNG</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead>
+      <tbody>${vs.map((v,i)=>`<tr>
+        <td><strong style="font-family:monospace;color:var(--primary)">${v.code}</strong></td>
+        <td>${voucherLabel(v)}</td>
+        <td>${v.used||0}${v.limit>0?' / '+v.limit:' / ∞'}</td>
+        <td><span style="color:${v.active?'#16a34a':'#ef4444'};font-weight:600">${v.active?'● Đang bật':'○ Đã tắt'}</span></td>
+        <td style="display:flex;gap:4px;flex-wrap:wrap">
+          <button class="admin-action-btn ${v.active?'orange':'green'}" onclick="toggleVoucher(${i})">${v.active?'⏸ Tắt':'▶ Bật'}</button>
+          <button class="admin-action-btn" onclick="editVoucher(${i})">✏️ Sửa</button>
+          <button class="admin-action-btn red" onclick="deleteVoucher(${i})">🗑</button>
+        </td></tr>`).join('')}</tbody></table></div>`}
+  </div>`;
+}
+function addVoucher(){
+  const code=document.getElementById('vcCode').value.trim().toUpperCase().replace(/\s+/g,'');
+  const type=document.getElementById('vcType').value;
+  const value=parseInt(document.getElementById('vcValue').value)||0;
+  const limit=Math.max(0,parseInt(document.getElementById('vcLimit').value)||0);
+  if(!code){showToast('Nhập mã giảm giá');return}
+  if(value<=0){showToast('Giá trị giảm phải lớn hơn 0');return}
+  if(type==='pct'&&value>100){showToast('Giảm % tối đa 100');return}
+  const vs=getVouchers();
+  if(vs.find(v=>v.code===code)){showToast('Mã này đã tồn tại');return}
+  vs.unshift({code,type,value,limit,used:0,active:true});
+  saveVouchers(vs);
+  showToast('✅ Đã thêm mã '+code);
+  renderAdminTabContent();
+}
+function toggleVoucher(i){const vs=getVouchers();if(!vs[i])return;vs[i].active=!vs[i].active;saveVouchers(vs);renderAdminTabContent();}
+function deleteVoucher(i){
+  const vs=getVouchers();if(!vs[i])return;
+  if(!confirm('Xóa mã '+vs[i].code+'?'))return;
+  vs.splice(i,1);saveVouchers(vs);showToast('Đã xóa mã');renderAdminTabContent();
+}
+function editVoucher(i){
+  const vs=getVouchers();const v=vs[i];if(!v)return;
+  const nv=prompt(`Giá trị giảm mới cho ${v.code} (${v.type==='pct'?'%':'đ'}):`,v.value);
+  if(nv===null)return;
+  const n=parseInt(nv)||0;
+  if(n<=0||(v.type==='pct'&&n>100)){showToast('Giá trị không hợp lệ');return}
+  const nl=prompt('Giới hạn lượt dùng (0 = vô hạn):',v.limit||0);
+  if(nl===null)return;
+  v.value=n;v.limit=Math.max(0,parseInt(nl)||0);
+  saveVouchers(vs);showToast('✅ Đã cập nhật '+v.code);renderAdminTabContent();
+}
+
+// ---- TAB DEVICES ----
+function renderAdminDevices(){
+  return`
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;margin-top:4px">
+    <div style="font-size:.9rem;font-weight:700">Danh sách <strong>${devicesData.length}</strong> VM trong hệ thống</div>
+    <button class="price-save-btn" onclick="openAddVmModal()" style="background:#16a34a">➕ Thêm VM Mới</button>
+  </div>
+  ${devicesData.map((d,idx)=>`
+    <div class="price-editor" id="vmcard_${idx}">
+      <h4>
+        ${d.img?`<img src="${d.img}" referrerpolicy="no-referrer" onerror="imgErr(this)" style="width:38px;height:38px;border-radius:8px;object-fit:cover">`:`<span style="width:38px;height:38px;border-radius:8px;background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem">${d.flag}</span>`}
+        <span class="tag ${d.tier==='svip'?'tag-svip':d.tier==='kvip'?'tag-kvip':'tag-vip'}">${d.tl}</span>
+        <span style="font-size:.88rem">${d.id}</span>
+        <span style="font-size:.78rem;font-weight:400;color:var(--text-muted)">${d.flag} ${d.android} • ${d.chip}</span>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="admin-action-btn" style="background:#7c3aed" onclick="openImgModal(${idx})">🖼️ Ảnh</button>
+          <button class="admin-action-btn" onclick="openEditVmModal(${idx})">✏️ Sửa Info</button>
+          <button class="admin-action-btn red" onclick="deleteVm('${d.id}')">🗑 Xóa</button>
+        </div>
+      </h4>
+      <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:12px">Chip: <b>${d.chip}</b> • RAM: <b>${d.ram}</b> • ${d.plan} • Badge: <b>${d.badge}</b></div>
+      <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);letter-spacing:.5px;margin-bottom:8px">BẢNG GIÁ THUÊ:</div>
+      <div id="priceRows_${idx}">
+        ${d.prices.map((p,pi)=>`
+          <div class="price-row" id="pricerow_${idx}_${pi}">
+            <input type="text" id="pl_${idx}_${pi}" value="${p.l}" placeholder="Nhãn (1N)" style="width:70px">
+            <input type="number" id="pv_${idx}_${pi}" value="${parseInt(p.p.replace(/\./g,'').replace('đ',''))}" placeholder="Giá VNĐ">
+            <span style="font-size:.8rem;color:var(--text-muted)">VNĐ</span>
+            <button onclick="removePriceRow(${idx},${pi})" style="background:var(--red);color:#fff;border:none;border-radius:6px;padding:4px 9px;cursor:pointer;font-size:.78rem">✕</button>
+          </div>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="admin-action-btn" style="background:#16a34a" onclick="addPriceRow(${idx})">+ Thêm Gói Giá</button>
+        <button class="price-save-btn" onclick="savePricesInline(${idx})">💾 Lưu Giá VM Này</button>
+      </div>
+    </div>`).join('')}`;
+}
+
+function addPriceRow(devIdx){
+  // Lưu giá hiện tại trước
+  _collectPrices(devIdx);
+  devicesData[devIdx].prices.push({l:'',p:'0đ'});
+  localStorage.setItem('rf_devices',JSON.stringify(devicesData));
+  adminTab='devices';
+  renderAdminTabContent();
+  renderCards();
+}
+
+function removePriceRow(devIdx,pi){
+  _collectPrices(devIdx);
+  if(devicesData[devIdx].prices.length<=1){showToast('Phải có ít nhất 1 gói giá');return}
+  devicesData[devIdx].prices.splice(pi,1);
+  localStorage.setItem('rf_devices',JSON.stringify(devicesData));
+  adminTab='devices';
+  renderAdminTabContent();
+  renderCards();
+}
+
+function _collectPrices(devIdx){
+  const d=devicesData[devIdx];
+  d.prices=d.prices.map((p,pi)=>{
+    const lEl=document.getElementById(`pl_${devIdx}_${pi}`);
+    const vEl=document.getElementById(`pv_${devIdx}_${pi}`);
+    const lv=lEl?lEl.value.trim():p.l;
+    const vv=vEl?parseInt(vEl.value)||0:0;
+    return{l:lv||p.l,p:vv.toLocaleString('vi-VN')+'đ'};
+  });
+  devicesData[devIdx]=d;
+}
+
+// ---- TAB THÔNG BÁO ----
+function renderAdminNotif(){
+  const log=JSON.parse(localStorage.getItem('rf_notif_log')||'[]');
+  const userOpts=users.map(u=>`<option value="${u.email}">${u.name} (${u.email})</option>`).join('');
+  return`
+  <div class="price-editor" style="margin-top:4px">
+    <h4>📢 Gửi Thông Báo Cho Khách</h4>
+    <div class="form-group" style="margin-bottom:12px">
+      <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:5px">Đối tượng nhận</label>
+      <select id="notifTarget" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none" onchange="toggleNotifUserSelect(this.value)">
+        <option value="all">📢 Tất Cả Thành Viên (${users.length} người)</option>
+        <option value="one">👤 Chọn Từng User</option>
+      </select>
+    </div>
+    <div id="notifUserWrap" style="display:none;margin-bottom:12px">
+      <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:5px">Chọn user</label>
+      <select id="notifUser" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">${userOpts}</select>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:5px">Loại thông báo</label>
+      <select id="notifType" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">
+        <option value="📢">📢 Thông báo chung</option>
+        <option value="💰">💰 Nạp tiền / Số dư</option>
+        <option value="🎉">🎉 Chúc mừng</option>
+        <option value="⚠️">⚠️ Cảnh báo</option>
+        <option value="🔧">🔧 Bảo trì hệ thống</option>
+      </select>
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:5px">Tiêu đề</label>
+      <input type="text" id="notifTitle" placeholder="VD: Nạp tiền thành công, Hệ thống bảo trì..." style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">
+    </div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:5px">Nội dung</label>
+      <textarea id="notifContent" rows="3" placeholder="Nội dung thông báo..." style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none;resize:vertical;font-family:inherit"></textarea>
+    </div>
+    <button class="price-save-btn" style="font-size:.92rem;padding:10px 24px" onclick="sendAdminNotif()">📤 Gửi Thông Báo</button>
+  </div>
+
+  <div class="price-editor">
+    <h4>📋 Lịch Sử Thông Báo Đã Gửi (${log.length})</h4>
+    ${!log.length?`<div style="color:var(--text-muted);font-size:.85rem;text-align:center;padding:20px">Chưa có thông báo nào.</div>`:`
+    <div class="user-table-wrap" style="margin-top:0">
+      <table class="user-table">
+        <thead><tr><th>THỜI GIAN</th><th>LOẠI</th><th>TIÊU ĐỀ</th><th>NỘI DUNG</th><th>GỬI CHO</th></tr></thead>
+        <tbody>${log.slice(0,20).map(n=>`<tr>
+          <td style="font-size:.75rem;color:var(--text-muted);white-space:nowrap">${n.time}</td>
+          <td>${n.type}</td>
+          <td style="font-weight:600">${n.title}</td>
+          <td style="font-size:.8rem;color:var(--text-muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n.content}</td>
+          <td style="font-size:.78rem;color:var(--primary)">${n.to==='all'?'Tất cả':n.to}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>`}
+  </div>`;
+}
+
+// ---- TAB SETTINGS ----
+function renderAdminSettings(){
+  const bankCfg=JSON.parse(localStorage.getItem('rf_bank_config')||'{"mb":"1000100609","acb":"2098123456"}');
+  const shopName=localStorage.getItem('rf_shop_name')||'Redfinger SHOP';
+  return`
+  <div class="price-editor" style="margin-top:4px">
+    <h4>🔑 Thông Tin Tài Khoản Admin</h4>
+    <div style="background:var(--bg);border-radius:8px;padding:12px 16px;font-family:monospace;font-size:.82rem;margin-bottom:0">
+      Email: <strong>${ADMIN_EMAIL}</strong><br>Pass: <strong>${ADMIN_PASS}</strong><br>
+      <span style="font-size:.75rem;color:var(--text-muted)">Đổi pass: mở file HTML, sửa hằng số ADMIN_PASS</span>
+    </div>
+  </div>
+  <div class="price-editor">
+    <h4>🏪 Tên Shop</h4>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input type="text" id="shopNameInput" value="${shopName}" style="flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.88rem;outline:none">
+      <button class="price-save-btn" onclick="saveShopName()">💾 Lưu</button>
+    </div>
+  </div>
+  <div class="price-editor">
+    <h4>🖼️ Hình Ảnh Shop</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+      <div><div style="font-size:.82rem;font-weight:600;margin-bottom:6px">Banner đầu trang shop</div>
+        <input type="file" accept="image/*" onchange="setShopImage('rf_banner',this)" style="padding:7px;width:100%">
+        <img class="img-prev ${localStorage.getItem('rf_banner')?'show':''}" ${localStorage.getItem('rf_banner')?`src="${localStorage.getItem('rf_banner')}"`:''}>
+        <button class="admin-action-btn red" style="margin-top:6px" onclick="clearShopImage('rf_banner')">🗑 Xóa banner</button></div>
+      <div><div style="font-size:.82rem;font-weight:600;margin-bottom:6px">Logo shop (vuông)</div>
+        <input type="file" accept="image/*" onchange="setShopImage('rf_logo',this)" style="padding:7px;width:100%">
+        <img class="img-prev ${localStorage.getItem('rf_logo')?'show':''}" style="height:90px;object-fit:contain" ${localStorage.getItem('rf_logo')?`src="${localStorage.getItem('rf_logo')}"`:''}>
+        <button class="admin-action-btn red" style="margin-top:6px" onclick="clearShopImage('rf_logo')">🗑 Xóa logo</button></div>
+    </div>
+  </div>
+  <div class="price-editor">
+    <h4>🏦 Số Tài Khoản Ngân Hàng</h4>
+    <div class="price-row">
+      <label style="min-width:80px">MBBank</label>
+      <input type="text" id="bankMb" value="${bankCfg.mb}" placeholder="STK MBBank" style="flex:1;padding:8px 11px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">
+    </div>
+    <div class="price-row" style="margin-top:8px">
+      <label style="min-width:80px">ACB</label>
+      <input type="text" id="bankAcb" value="${bankCfg.acb}" placeholder="STK ACB" style="flex:1;padding:8px 11px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">
+    </div>
+    <button class="price-save-btn" style="margin-top:12px" onclick="saveBankConfig()">💾 Lưu Số Tài Khoản</button>
+  </div>
+  <div class="price-editor">
+    <h4>🗑️ Xóa Dữ Liệu</h4>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="admin-action-btn red" onclick="if(confirm('Xóa TẤT CẢ users?')){localStorage.removeItem('rf_users');users=[];renderAdminPage();showToast('Đã xóa tất cả users');}">🗑 Xóa Tất Cả Users</button>
+      <button class="admin-action-btn orange" onclick="if(confirm('Xóa log thông báo?')){localStorage.removeItem('rf_notif_log');renderAdminPage();showToast('Đã xóa log thông báo');}">🗑 Xóa Log Thông Báo</button>
+      <button class="admin-action-btn" style="background:#475569" onclick="if(confirm('Reset VM về mặc định?')){localStorage.removeItem('rf_devices');location.reload();}">↺ Reset VM Mặc Định</button>
+    </div>
+  </div>`;
+}
+
+function adminFilterUsers(q){
+  const list=users.filter(u=>u.name.toLowerCase().includes(q.toLowerCase())||u.email.toLowerCase().includes(q.toLowerCase()));
+  const tb=document.getElementById('adminUserTbody');
+  if(tb)tb.innerHTML=renderUserRows(list);
+}
+
+function switchAdminTab(tab){
+  adminTab=tab;
+  renderAdminPage();
+}
+
+// CỘNG / TRỪ TIỀN
+function openAdminMoney(email,mode){
+  adminTargetEmail=email;
+  adminMoneyMode=mode;
+  document.getElementById('adminMoneyEmail').value=email;
+  document.getElementById('adminMoneyAmt').value='';
+  document.getElementById('adminMoneyNote').value='';
+  document.getElementById('adminMoneyTitle').textContent=mode==='add'?'💰 Cộng Tiền Cho: '+email:'💸 Trừ Tiền Của: '+email;
+  document.getElementById('adminMoneyBtn').textContent=mode==='add'?'✅ Cộng Tiền':'⚠️ Trừ Tiền';
+  document.getElementById('adminMoneyBtn').style.background=mode==='add'?'#16a34a':'#ef4444';
+  document.getElementById('adminMoneyModal').classList.add('active');
+}
+
+function doAdminMoney(){
+  const amt=parseInt(document.getElementById('adminMoneyAmt').value)||0;
+  const note=document.getElementById('adminMoneyNote').value.trim()||'Admin điều chỉnh số dư';
+  if(amt<=0){showToast('Nhập số tiền hợp lệ');return}
+  const idx=users.findIndex(u=>u.email===adminTargetEmail);
+  if(idx<0){showToast('Không tìm thấy user');return}
+  const u=users[idx];
+  const before=u.balance;
+  if(adminMoneyMode==='add'){
+    u.balance+=amt;
+  } else {
+    if(u.balance<amt){showToast('Số dư không đủ để trừ');return}
+    u.balance-=amt;
+  }
+  users[idx]=u;
+  try{localStorage.setItem('rf_users',JSON.stringify(users))}catch(e){}
+  // ghi tx
+  const timeStr=new Date().toISOString().replace('T',' ').slice(0,19);
+  const txKey='rf_tx_'+adminTargetEmail;
+  const txs=JSON.parse(localStorage.getItem(txKey)||'[]');
+  txs.unshift({
+    time:timeStr,
+    type:adminMoneyMode==='add'?'in':'out',
+    label:adminMoneyMode==='add'?'Admin cộng tiền':'Admin trừ tiền',
+    amount:(adminMoneyMode==='add'?'+':'-')+amt.toLocaleString('vi-VN')+'đ',
+    before:before.toLocaleString('vi-VN')+'đ',
+    after:u.balance.toLocaleString('vi-VN')+'đ',
+    note:note
+  });
+  localStorage.setItem(txKey,JSON.stringify(txs));
+  // Gửi thông báo tự động cho user
+  const notifType=adminMoneyMode==='add'?'💰':'💸';
+  const notifTitle=adminMoneyMode==='add'?'Tài khoản được cộng tiền':'Tài khoản bị trừ tiền';
+  const notifContent=adminMoneyMode==='add'
+    ?`Admin đã cộng ${amt.toLocaleString('vi-VN')}đ vào tài khoản của bạn. Số dư hiện tại: ${u.balance.toLocaleString('vi-VN')}đ. Lý do: ${note}`
+    :`Admin đã trừ ${amt.toLocaleString('vi-VN')}đ khỏi tài khoản của bạn. Số dư hiện tại: ${u.balance.toLocaleString('vi-VN')}đ. Lý do: ${note}`;
+  pushNotifToUser(adminTargetEmail,notifType,notifTitle,notifContent);
+  closeAdminModal('adminMoneyModal');
+  showToast(`✅ Đã ${adminMoneyMode==='add'?'cộng':'trừ'} ${amt.toLocaleString('vi-VN')}đ cho ${adminTargetEmail}`);
+  renderAdminPage();
+}
+
+// XEM CHI TIẾT USER
+function viewUserDetail(email){
+  const u=users.find(x=>x.email===email);
+  if(!u)return;
+  const ords=JSON.parse(localStorage.getItem('rf_orders_'+email)||'[]');
+  const devs=JSON.parse(localStorage.getItem('rf_dev_'+email)||'[]');
+  const txs=JSON.parse(localStorage.getItem('rf_tx_'+email)||'[]');
+  alert(`👤 ${u.name} (${email})\n💰 Số dư: ${u.balance.toLocaleString('vi-VN')}đ\n📦 Đơn thuê: ${ords.length}\n📱 VM đang thuê: ${devs.length}\n💵 Giao dịch: ${txs.length}`);
+}
+
+// XÓA USER
+function deleteUser(email){
+  if(!confirm('Xóa tài khoản '+email+'? Không thể hoàn tác!'))return;
+  const idx=users.findIndex(u=>u.email===email);
+  if(idx<0)return;
+  users.splice(idx,1);
+  try{localStorage.setItem('rf_users',JSON.stringify(users))}catch(e){}
+  showToast('Đã xóa tài khoản '+email);
+  renderAdminPage();
+}
+
+// CHỈNH GIÁ INLINE
+function savePricesInline(devIdx){
+  _collectPrices(devIdx);
+  const d=devicesData[devIdx];
+  localStorage.setItem('rf_devices',JSON.stringify(devicesData));
+  showToast(`✅ Đã lưu giá cho ${d.id}`);
+  renderCards();
+  renderAdminTabContent();
+}
+
+// XÓA VM
+function deleteVm(vmId){
+  if(!confirm('Xóa VM '+vmId+'?'))return;
+  const idx=devicesData.findIndex(d=>d.id===vmId);
+  if(idx<0)return;
+  devicesData.splice(idx,1);
+  localStorage.setItem('rf_devices',JSON.stringify(devicesData));
+  showToast('Đã xóa VM '+vmId);
+  renderAdminPage();
+  renderCards();
+}
+
+// THÊM VM MỚI
+function openAddVmModal(){
+  _newImg='';setImgPreview('newVmImgPrev','');const _u=document.getElementById('newVmImgUrl');if(_u)_u.value='';
+  document.getElementById('adminAddVmModal').classList.add('active');
+}
+
+function doAddVm(){
+  const id=document.getElementById('newVmId').value.trim();
+  const tierVal=document.getElementById('newVmTier').value;
+  const loc=document.getElementById('newVmLoc').value.trim();
+  const flag=document.getElementById('newVmFlag').value.trim();
+  const android=document.getElementById('newVmAndroid').value.trim();
+  const ram=document.getElementById('newVmRam').value.trim();
+  const chip=document.getElementById('newVmChip').value.trim();
+  const plan=document.getElementById('newVmPlan').value.trim();
+  const pricesRaw=document.getElementById('newVmPrices').value.trim();
+  if(!id||!loc||!android||!pricesRaw){showToast('Vui lòng điền đầy đủ thông tin');return}
+  const tierMap={vip:'VIP',kvip:'KVIP',svip:'SVIP',fixlag:'Fix Lag'};
+  const tl=tierMap[tierVal]||'VIP';
+  const prices=pricesRaw.split(',').map(s=>{
+    const [l,val]=s.trim().split(':');
+    return{l:l.trim(),p:parseInt(val||0).toLocaleString('vi-VN')+'đ'};
+  }).filter(p=>p.l&&p.p);
+  if(!prices.length){showToast('Định dạng giá không đúng. VD: 1N:7000,3N:15000');return}
+  const newVm={id,tier:tierVal,tl,badge:tierVal==='svip'?'HIỆU NĂNG CAO':'PHỔ BIẾN',loc,flag:flag||'🏳️',android,plan:plan||`Gói ${tl}`,ram:ram||'4GB',chip:chip||'Unknown',prices};
+  newVm.img=_newImg||'';
+  _newImg='';
+  devicesData.push(newVm);
+  localStorage.setItem('rf_devices',JSON.stringify(devicesData));
+  closeAdminModal('adminAddVmModal');
+  showToast('✅ Đã thêm VM '+id);
+  renderAdminPage();
+  renderCards();
+}
+
+function closeAdminModal(id){
+  document.getElementById(id).classList.remove('active');
+}
+
+// ===== LINK ẢNH: tự chuyển link chia sẻ -> link ảnh trực tiếp + tự thử proxy =====
+function normalizeImgUrl(u){
+  u=(u||'').trim();
+  if(!u||u.startsWith('data:'))return u;
+  if(!/^https?:\/\//i.test(u)){if(/^[\w-]+(\.[\w-]+)+\//.test(u)||/^[\w-]+(\.[\w-]+)+$/.test(u))u='https://'+u;else return u}
+  let m;
+  // Google Drive
+  m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/)||u.match(/docs\.google\.com\/uc\?(?:[^#]*&)?id=([\w-]+)/);
+  if(m)return 'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w900';
+  // Imgur (trang ảnh -> ảnh trực tiếp)
+  m=u.match(/^https?:\/\/(?:www\.|m\.)?imgur\.com\/(?!a\/|gallery\/)(\w{5,8})(?:\.\w+)?(?:[?#].*)?$/i);
+  if(m)return 'https://i.imgur.com/'+m[1]+'.jpg';
+  // Dropbox
+  if(/^https?:\/\/(www\.)?dropbox\.com\//i.test(u))return u.replace(/^https?:\/\/(www\.)?dropbox\.com/i,'https://dl.dropboxusercontent.com').replace(/([?&])dl=\d/,'$1raw=1');
+  // GitHub blob
+  m=u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+  if(m)return 'https://raw.githubusercontent.com/'+m[1]+'/'+m[2]+'/'+m[3];
+  return u;
+}
+function phHtml(d){
+  const fix=(d&&d.tier)==='fixlag';
+  const svg=fix
+   ?'<svg class="img-ph-svg" viewBox="0 0 64 64" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 8a14 14 0 0 0-13 19L10 48a6 6 0 0 0 8 8l21-21a14 14 0 0 0 19-13l-9 9-8-2-2-8z"/></svg>'
+   :'<svg class="img-ph-svg" viewBox="0 0 64 64" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="6" width="28" height="52" rx="6"/><path d="M28 12h8M30 52h4"/></svg>';
+  return '<div class="card-img-ph">'+svg+'<span>'+((d&&d.tl)||'')+'</span></div>';
+}
+function imgProxy(u){return 'https://wsrv.nl/?url='+encodeURIComponent(u)+'&w=900&output=jpg'}
+function imgErr(el){
+  const src=el.getAttribute('src')||'';
+  if(!el.dataset.tried&&src&&!src.startsWith('data:')){el.dataset.tried='1';el.src=imgProxy(src);return}
+  el.onerror=null;
+  if(el.classList.contains('card-img')){el.outerHTML=phHtml({tl:el.dataset.tl,tier:el.dataset.tier})}
+  else el.style.display='none';
+}
+
+// ===== ẢNH SẢN PHẨM =====
+function readImageFile(file,cb){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){showToast('File phải là ảnh');return}
+  const fr=new FileReader();
+  fr.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      const max=520,s=Math.min(1,max/Math.max(im.width,im.height));
+      const c=document.createElement('canvas');
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      cb(c.toDataURL('image/jpeg',0.82));
+    };
+    im.onerror=()=>showToast('Không đọc được ảnh');
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+let _editImg='',_newImg='';
+function setImgPreview(id,src){
+  const el=document.getElementById(id);if(!el)return;
+  el.referrerPolicy='no-referrer';el.onerror=null;delete el.dataset.tried;
+  if(src){
+    el.onerror=()=>{
+      const cur=el.getAttribute('src')||'';
+      if(!el.dataset.tried&&!cur.startsWith('data:')){el.dataset.tried='1';el.src=imgProxy(cur);return}
+      el.onerror=null;el.classList.remove('show');
+      showToast('⚠️ Không lấy được ảnh từ link này (có thể là link trang web, không phải ảnh). Hãy mở ảnh ra, chuột phải > Sao chép địa chỉ hình ảnh, hoặc tải ảnh lên từ máy.');
+    };
+    el.src=src;el.classList.add('show');
+  }else{el.removeAttribute('src');el.classList.remove('show')}
+}
+function onEditImgFile(inp){readImageFile(inp.files[0],d=>{_editImg=d;setImgPreview('evmImgPrev',d)})}
+function onEditImgUrl(v){_editImg=normalizeImgUrl(v);setImgPreview('evmImgPrev',_editImg)}
+function onNewImgFile(inp){readImageFile(inp.files[0],d=>{_newImg=d;setImgPreview('newVmImgPrev',d)})}
+function onNewImgUrl(v){_newImg=normalizeImgUrl(v);setImgPreview('newVmImgPrev',_newImg)}
+
+// ===== ẢNH NHANH + BANNER/LOGO =====
+function openImgModal(devIdx){
+  const d=devicesData[devIdx];_editImg=d.img||'';
+  const old=document.getElementById('adminImgModal');if(old)old.remove();
+  const m=document.createElement('div');m.className='overlay active';m.id='adminImgModal';
+  m.innerHTML=`<div class="modal" style="max-width:420px">
+    <button class="close-btn" onclick="document.getElementById('adminImgModal').remove()">✕</button>
+    <h2 style="font-size:1.1rem">🖼️ Ảnh: ${d.plan}</h2><div class="sub">Thêm, đổi hoặc xóa ảnh sản phẩm</div>
+    <div class="form-group"><label>Chọn ảnh từ máy</label><input type="file" accept="image/*" onchange="onEditImgFile(this)" style="padding:7px"></div>
+    <div class="form-group"><label>Hoặc dán link ảnh</label><input type="text" id="evmImgUrl" placeholder="Dán link ảnh bất kỳ (Drive, Imgur, ...)" value="${d.img&&!d.img.startsWith('data:')?d.img:''}" oninput="onEditImgUrl(this.value)"></div>
+    <img id="evmImgPrev" class="img-prev ${d.img?'show':''}" ${d.img?`src="${d.img}"`:''}>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn-primary" onclick="saveQuickImg(${devIdx})">💾 Lưu ảnh</button>
+      <button class="btn-primary" style="background:var(--red)" onclick="_editImg='';saveQuickImg(${devIdx})">🗑 Xóa ảnh</button>
+    </div></div>`;
+  document.body.appendChild(m);
+}
+function saveQuickImg(devIdx){
+  devicesData[devIdx].img=_editImg||'';
+  try{localStorage.setItem('rf_devices',JSON.stringify(devicesData))}catch(e){showToast('Ảnh quá lớn, thử ảnh nhỏ hơn');return}
+  document.getElementById('adminImgModal').remove();
+  showToast('✅ Đã cập nhật ảnh');renderAdminTabContent();renderCards();
+}
+function setShopImage(key,inp){
+  readImageFile(inp.files[0],d=>{
+    try{localStorage.setItem(key,d)}catch(e){showToast('Ảnh quá lớn');return}
+    applyBranding();renderAdminTabContent();showToast('✅ Đã lưu ảnh');
+  });
+}
+function clearShopImage(key){localStorage.removeItem(key);applyBranding();renderAdminTabContent();showToast('Đã xóa ảnh')}
+function applyBranding(){
+  const b=localStorage.getItem('rf_banner'),l=localStorage.getItem('rf_logo');
+  const be=document.getElementById('shopBanner');
+  if(be){if(b){be.src=b;be.style.display='block'}else{be.removeAttribute('src');be.style.display='none'}}
+  const le=document.querySelector('.logo-icon');
+  if(le){if(!le.dataset.orig)le.dataset.orig=le.innerHTML;le.innerHTML=l?`<img src="${l}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`:le.dataset.orig;le.style.overflow='hidden'}
+}
+
+// SỬA VM
+function openEditVmModal(devIdx){
+  const d=devicesData[devIdx];
+  _editImg=d.img||'';
+  const existing=document.getElementById('adminEditVmModal');
+  if(existing)existing.remove();
+  const m=document.createElement('div');
+  m.className='overlay active';
+  m.id='adminEditVmModal';
+  m.innerHTML=`<div class="modal" style="max-width:480px;max-height:90vh;overflow-y:auto">
+    <button class="close-btn" onclick="document.getElementById('adminEditVmModal').remove()">✕</button>
+    <h2 style="font-size:1.1rem">✏️ Sửa VM: ${d.id}</h2>
+    <div class="sub">Chỉnh thông tin VM</div>
+    <div class="form-group"><label>🖼️ Ảnh sản phẩm</label>
+      <input type="file" id="evmImgFile" accept="image/*" onchange="onEditImgFile(this)" style="padding:7px">
+      <input type="text" id="evmImgUrl" placeholder="hoặc dán bất kỳ link ảnh (Drive, Imgur, Dropbox, ...)" value="${d.img&&!d.img.startsWith('data:')?d.img:''}" oninput="onEditImgUrl(this.value)" style="margin-top:6px">
+      <img id="evmImgPrev" class="img-prev ${d.img?'show':''}" ${d.img?`src="${d.img}"`:''}>
+      <button type="button" onclick="_editImg='';document.getElementById('evmImgUrl').value='';document.getElementById('evmImgFile').value='';setImgPreview('evmImgPrev','')" style="margin-top:6px;background:none;border:none;color:var(--red);cursor:pointer;font-size:.8rem">🗑 Xóa ảnh</button>
+    </div>
+    <div class="form-group"><label>ID / Tên mã</label><input id="evmId" value="${d.id}" placeholder="VD: BF-LEOPARD"></div>
+    <div class="form-group"><label>Tier</label>
+      <select id="evmTier" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.9rem;outline:none">
+        <option value="vip" ${d.tier==='vip'?'selected':''}>VIP</option>
+        <option value="kvip" ${d.tier==='kvip'?'selected':''}>KVIP</option>
+        <option value="svip" ${d.tier==='svip'?'selected':''}>SVIP</option>
+        <option value="fixlag" ${d.tier==='fixlag'?'selected':''}>Fix Lag FF</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Vị Trí</label><input id="evmLoc" value="${d.loc}" placeholder="VD: Việt Nam"></div>
+    <div class="form-group"><label>Cờ Emoji</label><input id="evmFlag" value="${d.flag}" placeholder="VD: 🇻🇳"></div>
+    <div class="form-group"><label>Android</label><input id="evmAndroid" value="${d.android}" placeholder="VD: Android 12"></div>
+    <div class="form-group"><label>RAM</label><input id="evmRam" value="${d.ram}" placeholder="VD: 4GB"></div>
+    <div class="form-group"><label>Chip</label><input id="evmChip" value="${d.chip}" placeholder="VD: Snapdragon 865"></div>
+    <div class="form-group"><label>Badge</label><input id="evmBadge" value="${d.badge}" placeholder="VD: PHỔ BIẾN"></div>
+    <button class="btn-primary" onclick="doEditVm(${devIdx})">💾 Lưu Thay Đổi</button>
+  </div>`;
+  document.body.appendChild(m);
+}
+
+function doEditVm(devIdx){
+  const d=devicesData[devIdx];
+  const tierMap={vip:'VIP',kvip:'KVIP',svip:'SVIP',fixlag:'Fix Lag'};
+  const tierVal=document.getElementById('evmTier').value;
+  d.id=document.getElementById('evmId').value.trim()||d.id;
+  d.tier=tierVal;d.tl=tierMap[tierVal]||'VIP';
+  d.loc=document.getElementById('evmLoc').value.trim()||d.loc;
+  d.flag=document.getElementById('evmFlag').value.trim()||d.flag;
+  d.android=document.getElementById('evmAndroid').value.trim()||d.android;
+  d.ram=document.getElementById('evmRam').value.trim()||d.ram;
+  d.chip=document.getElementById('evmChip').value.trim()||d.chip;
+  d.badge=document.getElementById('evmBadge').value.trim()||d.badge;
+  d.img=_editImg||'';
+  devicesData[devIdx]=d;
+  try{localStorage.setItem('rf_devices',JSON.stringify(devicesData))}catch(e){showToast('⚠️ Bộ nhớ trình duyệt đầy, hãy dùng ảnh nhỏ hơn');return}
+  document.getElementById('adminEditVmModal').remove();
+  showToast('✅ Đã cập nhật VM '+d.id);
+  renderAdminPage();renderCards();
+}
+
+// CÀI ĐẶT SHOP
+function saveShopName(){
+  const v=document.getElementById('shopNameInput').value.trim();
+  if(!v){showToast('Tên shop không được trống');return}
+  localStorage.setItem('rf_shop_name',v);
+  showToast('✅ Đã lưu tên shop: '+v);
+}
+
+function saveBankConfig(){
+  const mb=document.getElementById('bankMb').value.trim();
+  const acb=document.getElementById('bankAcb').value.trim();
+  if(!mb&&!acb){showToast('Vui lòng nhập ít nhất 1 STK');return}
+  const cfg=JSON.parse(localStorage.getItem('rf_bank_config')||'{"mb":"1000100609","acb":"2098123456"}');
+  if(mb)cfg.mb=mb;if(acb)cfg.acb=acb;
+  localStorage.setItem('rf_bank_config',JSON.stringify(cfg));
+  showToast('✅ Đã lưu số tài khoản ngân hàng');
+}
+
+// THÔNG BÁO
+function pushNotifToUser(email,type,title,content){
+  const key='rf_notif_'+email;
+  const list=JSON.parse(localStorage.getItem(key)||'[]');
+  list.unshift({id:Date.now(),type,title,content,time:new Date().toLocaleString('vi-VN'),read:false});
+  localStorage.setItem(key,JSON.stringify(list));
+  // cập nhật bell nếu đang đăng nhập là chính user đó
+  if(curUser&&curUser.email===email)updateNotifBell();
+}
+
+function toggleNotifUserSelect(val){
+  document.getElementById('notifUserWrap').style.display=val==='one'?'block':'none';
+}
+
+function sendAdminNotif(){
+  const target=document.getElementById('notifTarget').value;
+  const type=document.getElementById('notifType').value;
+  const title=document.getElementById('notifTitle').value.trim();
+  const content=document.getElementById('notifContent').value.trim();
+  if(!title||!content){showToast('Vui lòng nhập tiêu đề và nội dung');return}
+  const timeStr=new Date().toLocaleString('vi-VN');
+  if(target==='all'){
+    users.forEach(u=>pushNotifToUser(u.email,type,title,content));
+  } else {
+    const targetEmail=document.getElementById('notifUser').value;
+    if(!targetEmail){showToast('Chọn user để gửi');return}
+    pushNotifToUser(targetEmail,type,title,content);
+  }
+  // lưu log
+  const log=JSON.parse(localStorage.getItem('rf_notif_log')||'[]');
+  log.unshift({time:timeStr,type,title,content,to:target==='all'?'all':(document.getElementById('notifUser').value)});
+  localStorage.setItem('rf_notif_log',JSON.stringify(log));
+  showToast(`✅ Đã gửi thông báo tới ${target==='all'?'tất cả':'1 user'}`);
+  document.getElementById('notifTitle').value='';
+  document.getElementById('notifContent').value='';
+  renderAdminTabContent();
+}
+
+function openSendNotifToUser(email){
+  adminTab='notif';
+  renderAdminPage();
+  setTimeout(()=>{
+    const sel=document.getElementById('notifTarget');
+    if(sel){sel.value='one';toggleNotifUserSelect('one');}
+    const usel=document.getElementById('notifUser');
+    if(usel){usel.value=email;}
+  },100);
+}
+
+// NOTIFICATION BELL (user side)
+function updateNotifBell(){
+  if(!curUser||curUser.isAdmin)return;
+  const list=JSON.parse(localStorage.getItem('rf_notif_'+curUser.email)||'[]');
+  const unread=list.filter(n=>!n.read).length;
+  const badge=document.getElementById('notifBadge');
+  if(badge){badge.textContent=unread>0?unread:'';badge.style.display=unread>0?'flex':'none';}
+  const bell=document.getElementById('notifBellBtn');
+  if(bell){bell.style.display='flex';}
+}
+
+function toggleNotifDropdown(){
+  if(!curUser||curUser.isAdmin)return;
+  const dp=document.getElementById('notifDropdown');
+  if(!dp)return;
+  const isOpen=dp.style.display==='block';
+  if(!isOpen){
+    renderNotifDropdown();
+    dp.style.display='block';
+    // mark all as read
+    const list=JSON.parse(localStorage.getItem('rf_notif_'+curUser.email)||'[]');
+    list.forEach(n=>n.read=true);
+    localStorage.setItem('rf_notif_'+curUser.email,JSON.stringify(list));
+    updateNotifBell();
+  } else {
+    dp.style.display='none';
+  }
+}
+
+function renderNotifDropdown(){
+  const dp=document.getElementById('notifDropdown');
+  if(!dp||!curUser)return;
+  const list=JSON.parse(localStorage.getItem('rf_notif_'+curUser.email)||'[]');
+  if(!list.length){
+    dp.innerHTML=`<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:.85rem">Không có thông báo nào</div>`;
+    return;
+  }
+  dp.innerHTML=`<div style="padding:10px 14px;font-weight:700;font-size:.85rem;border-bottom:1px solid var(--border)">🔔 Thông Báo (${list.length})</div>`+
+    list.slice(0,10).map(n=>`
+      <div style="padding:10px 14px;border-bottom:1px solid var(--border);${n.read?'':'background:var(--primary-light)'}">
+        <div style="font-weight:600;font-size:.85rem">${n.type} ${n.title}</div>
+        <div style="font-size:.8rem;color:var(--text-muted);margin-top:2px">${n.content}</div>
+        <div style="font-size:.73rem;color:var(--text-muted);margin-top:4px">${n.time}</div>
+      </div>`).join('');
+}
+
+// ===== END ADMIN SYSTEM =====
+
+// FLOWERS
+let flowersOn=true;
+function toggleFlowers(){
+  flowersOn=!flowersOn;
+  const canvas=document.getElementById('flowerCanvas');
+  const btn=document.getElementById('flowerToggle');
+  canvas.style.display=flowersOn?'block':'none';
+  btn.classList.toggle('off',!flowersOn);
+}
+function spawnFlower(){
+  if(!flowersOn)return;
+  const canvas=document.getElementById('flowerCanvas');
+  if(!canvas)return;
+  const emojis=['🌸','🌺','🌼','🌻','🌷','🌹','💐'];
+  const el=document.createElement('div');
+  el.className='flower';
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.cssText=`left:${Math.random()*100}%;animation-duration:${5+Math.random()*5}s;animation-delay:0s;position:absolute;top:-40px;font-size:${1.1+Math.random()*.8}rem;animation-name:flowerFall;animation-timing-function:linear;animation-fill-mode:forwards;opacity:.9;user-select:none`;
+  canvas.appendChild(el);
+  setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},10000);
+}
+setInterval(spawnFlower,700);
+
+// ===== EMOJI FALLBACK cho trình duyệt cũ (Win7...) =====
+(function(){
+  function colorEmojiOK(){
+    try{
+      const c=document.createElement('canvas');c.width=c.height=32;
+      const x=c.getContext('2d');x.textBaseline='top';x.font='24px sans-serif';x.fillText('\uD83D\uDE00',0,0);
+      const d=x.getImageData(0,0,32,32).data;
+      for(let i=0;i<d.length;i+=4){if(d[i+3]>0&&(d[i]!==d[i+1]||d[i+1]!==d[i+2]))return true}
+      return false;
+    }catch(e){return true}
+  }
+  if(colorEmojiOK())return;
+  const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js';
+  s.crossOrigin='anonymous';
+  s.onload=function(){
+    const SKIP={OPTION:1,SELECT:1,TEXTAREA:1,SCRIPT:1,STYLE:1,TITLE:1,INPUT:1};
+    let busy=false;
+    function run(root){
+      if(busy||!root)return;busy=true;
+      try{
+        const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false);
+        const list=[];let n;
+        while(n=w.nextNode()){
+          if(n.parentNode&&!SKIP[n.parentNode.nodeName]&&twemoji.test?twemoji.test(n.nodeValue):false)list.push(n);
+        }
+        list.forEach(t=>{
+          const span=document.createElement('span');
+          span.innerHTML=twemoji.parse(t.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;'),{base:'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/',folder:'72x72',ext:'.png'});
+          t.parentNode.replaceChild(span,t);
+        });
+      }catch(e){}
+      busy=false;
+    }
+    run(document.body);
+    new MutationObserver(ms=>{
+      ms.forEach(m=>m.addedNodes.forEach(nd=>{if(nd.nodeType===1&&nd.nodeName!=='SCRIPT')run(nd);else if(nd.nodeType===3&&nd.parentNode)run(nd.parentNode)}));
+    }).observe(document.body,{childList:true,subtree:true});
+  };
+  document.head.appendChild(s);
+})();
+
+// INIT
+applyBranding();
+renderCards();
+</script>
+</body>
+</html>
