@@ -98,7 +98,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .card-img-ph span{font-size:1.1rem;font-weight:800;color:var(--primary);letter-spacing:2px}
 .card-img-ph{flex-direction:column;gap:8px;font-size:.8rem;font-weight:800;color:var(--primary);letter-spacing:1px}
 img.emoji{height:1.1em;width:1.1em;margin:0 .06em;vertical-align:-.2em;display:inline-block}
-.card-img-ph{width:100%;height:150px;border-radius:10px;background:linear-gradient(135deg,var(--primary-light),var(--bg));display:flex;align-items:center;justify-content:center;font-size:3.4rem}
+.card-img-ph{width:100%;height:150px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:3.4rem}
 .img-prev{width:100%;height:140px;object-fit:cover;border-radius:10px;border:1.5px dashed var(--border);background:var(--bg);display:none;margin-top:8px}
 .img-prev.show{display:block}
 .card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -365,7 +365,7 @@ tbody tr:last-child td{border-bottom:none}
 <!-- ADMIN MODAL: Cộng/Trừ tiền -->
 <div class="modal-overlay-admin" id="adminMoneyModal">
   <div class="admin-modal">
-    <h3 id="adminMoneyTitle">💰 Cộng Tiền</h3>
+    <h3 id="adminMoneyTitle">Cộng Tiền</h3>
     <div class="form-group"><label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:6px">Tài khoản</label><input type="text" id="adminMoneyEmail" readonly style="color:var(--text-muted)"></div>
     <div class="form-group"><label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:6px">Số tiền (VNĐ)</label><input type="number" id="adminMoneyAmt" placeholder="Nhập số tiền..." min="1"></div>
     <div class="form-group"><label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:6px">Ghi chú</label><input type="text" id="adminMoneyNote" placeholder="Lý do cộng/trừ..."></div>
@@ -380,7 +380,7 @@ tbody tr:last-child td{border-bottom:none}
 <div class="overlay" id="checkoutModal">
   <div class="modal" style="max-width:440px">
     <button class="close-btn" onclick="closeModal('checkoutModal')">✕</button>
-    <h2 style="font-size:1.15rem;margin-bottom:4px">🛒 Xác nhận đơn hàng</h2>
+    <h2 style="font-size:1.15rem;margin-bottom:4px">Xác nhận đơn hàng</h2>
     <img id="checkoutImg" class="img-prev" style="margin:0 0 12px;height:120px;border-style:solid">
     <div class="sub" id="checkoutProductName" style="font-size:.9rem;font-weight:600;color:var(--primary);margin-bottom:18px"></div>
 
@@ -401,11 +401,11 @@ tbody tr:last-child td{border-bottom:none}
     </div>
 
     <div id="checkoutBalanceWarn" style="display:none;background:#fef2f2;color:#ef4444;border:1px solid #fecaca;border-radius:8px;padding:9px 12px;font-size:.83rem;margin-bottom:14px">
-      ⚠️ Số dư không đủ! Bạn cần nạp thêm tiền trước khi mua.
+      Số dư không đủ! Bạn cần nạp thêm tiền trước khi mua.
     </div>
 
     <button class="btn-primary" onclick="confirmRent()" id="checkoutBtn">
-      💳 Thanh toán
+      Thanh toán
     </button>
     <button onclick="closeModal('checkoutModal');showPage('wallet')" style="width:100%;margin-top:8px;padding:10px;background:none;border:1.5px solid var(--primary);color:var(--primary);border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer">
       + Nạp tiền ngay
@@ -416,11 +416,11 @@ tbody tr:last-child td{border-bottom:none}
 <!-- ADMIN MODAL: Chỉnh giá VM -->
 <div class="modal-overlay-admin" id="adminPriceModal">
   <div class="admin-modal" style="max-width:500px">
-    <h3>✏️ Chỉnh Giá: <span id="adminPriceVmId"></span></h3>
+    <h3>Chỉnh Giá: <span id="adminPriceVmId"></span></h3>
     <div id="adminPriceRows"></div>
     <div class="admin-modal-btns">
       <button class="btn-cancel" onclick="closeAdminModal('adminPriceModal')">Hủy</button>
-      <button class="btn-primary" onclick="saveAdminPrices()" style="width:auto;padding:9px 22px">💾 Lưu Giá</button>
+      <button class="btn-primary" onclick="saveAdminPrices()" style="width:auto;padding:9px 22px">Lưu Giá</button>
     </div>
   </div>
 </div>
@@ -428,7 +428,7 @@ tbody tr:last-child td{border-bottom:none}
 <!-- ADMIN MODAL: Thêm VM -->
 <div class="modal-overlay-admin" id="adminAddVmModal">
   <div class="admin-modal" style="max-width:520px">
-    <h3>➕ Thêm VM Mới</h3>
+    <h3>Thêm VM Mới</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Mã VM</label><input type="text" id="newVmId" placeholder="VM01****1234"></div>
       <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Tier</label>
@@ -437,20 +437,20 @@ tbody tr:last-child td{border-bottom:none}
         </select>
       </div>
       <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Vị trí</label><input type="text" id="newVmLoc" placeholder="Thái Lan"></div>
-      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Flag emoji</label><input type="text" id="newVmFlag" placeholder="🇹🇭"></div>
+      <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Flag emoji</label><input type="text" id="newVmFlag" placeholder=""></div>
       <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Android</label><input type="text" id="newVmAndroid" placeholder="Android 12.0"></div>
       <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">RAM</label><input type="text" id="newVmRam" placeholder="6GB"></div>
       <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Chip</label><input type="text" id="newVmChip" placeholder="RK3588"></div>
       <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Plan</label><input type="text" id="newVmPlan" placeholder="Gói KVIP (VIP-25)"></div>
     </div>
-    <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">🖼️ Ảnh sản phẩm</label>
+    <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Ảnh sản phẩm</label>
       <input type="file" accept="image/*" onchange="onNewImgFile(this)" style="padding:7px">
       <input type="text" id="newVmImgUrl" placeholder="hoặc dán bất kỳ link ảnh (Drive, Imgur, Dropbox, ...)" oninput="onNewImgUrl(this.value)" style="margin-top:6px">
       <img id="newVmImgPrev" class="img-prev"></div>
     <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Giá (định dạng: 1N:7000,3N:15000,7N:30000)</label><input type="text" id="newVmPrices" placeholder="1N:7000,3N:15000,7N:30000"></div>
     <div class="admin-modal-btns">
       <button class="btn-cancel" onclick="closeAdminModal('adminAddVmModal')">Hủy</button>
-      <button class="btn-primary" onclick="doAddVm()" style="width:auto;padding:9px 22px">➕ Thêm VM</button>
+      <button class="btn-primary" onclick="doAddVm()" style="width:auto;padding:9px 22px">Thêm VM</button>
     </div>
   </div>
 </div>
@@ -461,8 +461,8 @@ tbody tr:last-child td{border-bottom:none}
 
 <!-- ADMIN BAR -->
 <div class="admin-bar" id="adminBar" style="display:none">
-  🛡️ Chế độ Admin: <span id="adminName"></span>
-  <button onclick="showPage('admin')">⚙️ Quản Trị</button>
+  Chế độ Admin: <span id="adminName"></span>
+  <button onclick="showPage('admin')">Quản Trị</button>
   <button onclick="logoutAdmin()" style="background:#ef4444">Thoát Admin</button>
 </div>
 
@@ -470,20 +470,19 @@ tbody tr:last-child td{border-bottom:none}
   <!-- SIDEBAR -->
   <div class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-      <div class="logo-icon">🔴</div>
+      <div class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></div>
       <div class="logo-text">
         <div class="top">Cloud Phone <span style="background:var(--primary);color:#fff;padding:1px 7px;border-radius:4px;font-size:.65rem">SHOP</span></div>
         <div class="bot">Cloud Phone & Fix Lag FF</div>
       </div>
     </div>
     <nav class="sidebar-nav">
-      <a class="nav-item active" onclick="showPage('shop',this)"><span class="ni">🛒</span> Cửa Hàng Cloud</a>
-      <a class="nav-item" onclick="showPage('wallet',this)"><span class="ni">💳</span> Nạp Tiền & Ví</a>
-      <a class="nav-item" onclick="showPage('devices',this)"><span class="ni">📱</span> Thiết Bị Của Tôi</a>
-      <a class="nav-item" onclick="showPage('orders',this)"><span class="ni">🧾</span> Lịch Sử Đơn Hàng</a>
-      <a class="nav-item" onclick="showPage('api',this)"><span class="ni">🧑‍💻</span> Nhà Phát Triển (API) <span class="nav-badge">RESELLER</span></a>
-      <a class="nav-item" onclick="showPage('emulator',this)"><span class="ni">↗</span> Mở CloudEmulator <span class="nav-ext">↗</span></a>
-      <a class="nav-item" id="adminNavItem" style="display:none" onclick="showPage('admin',this)"><span class="ni">🛡️</span> Quản Trị Admin</a>
+      <a class="nav-item active" onclick="showPage('shop',this)"><span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg></span> Cửa Hàng Cloud</a>
+      <a class="nav-item" onclick="showPage('wallet',this)"><span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span> Nạp Tiền & Ví</a>
+      <a class="nav-item" onclick="showPage('devices',this)"><span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span> Thiết Bị Của Tôi</a>
+      <a class="nav-item" onclick="showPage('orders',this)"><span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span> Lịch Sử Đơn Hàng</a>
+      <a class="nav-item" onclick="showPage('api',this)"><span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span> Nhà Phát Triển (API) <span class="nav-badge">RESELLER</span></a>
+      <a class="nav-item" id="adminNavItem" style="display:none" onclick="showPage('admin',this)"><span class="ni"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></svg></span> Quản Trị Admin</a>
     </nav>
   </div>
 
@@ -493,10 +492,10 @@ tbody tr:last-child td{border-bottom:none}
     <div class="topbar">
       <div class="breadcrumb" id="breadcrumb">Trang Chủ / <span>Cửa Hàng Cloud Phone & Fix Lag FF</span></div>
       <div class="topbar-actions" id="topbarActions">
-        <button class="btn-icon" onclick="toggleTheme()">🌙</button>
+        <button class="btn-icon" onclick="toggleTheme()" title="Chế độ sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
         <!-- Bell thông báo user -->
         <div style="position:relative;display:none" id="notifBellBtn">
-          <button class="btn-icon" onclick="toggleNotifDropdown()" title="Thông báo">🔔</button>
+          <button class="btn-icon" onclick="toggleNotifDropdown()" title="Thông báo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
           <span id="notifBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:50%;width:17px;height:17px;font-size:.65rem;font-weight:700;align-items:center;justify-content:center;z-index:1"></span>
           <div id="notifDropdown" style="display:none;position:absolute;right:0;top:38px;width:300px;max-height:360px;overflow-y:auto;background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-md);z-index:999"></div>
         </div>
@@ -517,8 +516,8 @@ tbody tr:last-child td{border-bottom:none}
         <button class="tab" onclick="filterTab('vip',this)">Gói VIP <span class="cnt">0</span></button>
         <button class="tab" onclick="filterTab('kvip',this)">Gói KVIP <span class="cnt">0</span></button>
         <button class="tab" onclick="filterTab('svip',this)">Gói SVIP <span class="cnt">0</span></button>
-        <button class="tab" onclick="filterTab('fixlag',this)">🔧 Fix Lag FF <span class="cnt">0</span></button>
-        <div class="search-box"><span class="search-icon">🔍</span><input type="text" placeholder="Tìm theo khu vực, Android, tên gói..." oninput="searchCards(this.value)"></div>
+        <button class="tab" onclick="filterTab('fixlag',this)">Fix Lag FF <span class="cnt">0</span></button>
+        <div class="search-box"><span class="search-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span><input type="text" placeholder="Tìm theo khu vực, Android, tên gói..." oninput="searchCards(this.value)"></div>
       </div>
       <div class="cards-grid" id="cardsGrid"></div>
     </div>
@@ -526,13 +525,13 @@ tbody tr:last-child td{border-bottom:none}
     <!-- WALLET PAGE -->
     <div class="page" id="page-wallet">
       <div class="page-header">
-        <div class="page-title">💳 Nạp Tiền ACB & Ví Dư</div>
+        <div class="page-title">Nạp Tiền ACB & Ví Dư</div>
       </div>
 
       <div class="wallet-balance-card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start">
           <div>
-            <div class="label">💳 SỐ DƯ TÀI KHOẢN</div>
+            <div class="label">SỐ DƯ TÀI KHOẢN</div>
             <div class="amount" id="walletAmount">0đ</div>
             <div class="sub">Tài khoản: <span id="walletEmail">—</span> • Tự động cộng tiền 24/7</div>
           </div>
@@ -570,17 +569,17 @@ tbody tr:last-child td{border-bottom:none}
           <span class="amt-unit">VND</span>
         </div>
         <div class="amt-note" id="amtNote">Số tiền bằng chữ: <strong>50.000 VNĐ</strong> (Nạp tối thiểu 10.000đ, tối đa 50.000.000đ)</div>
-        <button class="btn-create-qr" onclick="createQR()">⬛ Tạo Hóa Đơn & Lấy Mã VietQR</button>
+        <button class="btn-create-qr" onclick="createQR()">Tạo Hóa Đơn & Lấy Mã VietQR</button>
 
         <div class="qr-result" id="qrResult">
-          <div class="qr-box" id="qrImgWrap"><img id="qrImg" src="" alt="QR Code" style="width:150px;height:150px;border-radius:8px" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'"><div id="qrFallback" style="display:none;font-size:2.5rem">⬛</div></div>
+          <div class="qr-box" id="qrImgWrap"><img id="qrImg" src="" alt="QR Code" style="width:150px;height:150px;border-radius:8px" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'"><div id="qrFallback" style="display:none;font-size:2.5rem"></div></div>
           <div class="qr-info" id="qrInfo"></div>
         </div>
       </div>
 
       <div class="section-card">
         <div class="section-top">
-          <div><h3>💵 Lịch Sử Hóa Đơn Nạp Tiền</h3><div class="sec-sub">3 hóa đơn gần nhất</div></div>
+          <div><h3>Lịch Sử Hóa Đơn Nạp Tiền</h3><div class="sec-sub">3 hóa đơn gần nhất</div></div>
         </div>
         <table>
           <thead><tr><th>Mã Hóa Đơn</th><th>Ngân Hàng</th><th>Số Tiền</th><th>Trạng Thái</th><th>Thời Gian</th></tr></thead>
@@ -590,7 +589,7 @@ tbody tr:last-child td{border-bottom:none}
 
       <div class="section-card">
         <div class="section-top">
-          <div><h3>✦ Biến Động Số Dư Ví</h3><div class="sec-sub">Ghi nhận toàn bộ giao dịch nạp tiền, thuê máy ảo, mua dịch vụ, hoàn tiền vào tài khoản</div></div>
+          <div><h3>Biến Động Số Dư Ví</h3><div class="sec-sub">Ghi nhận toàn bộ giao dịch nạp tiền, thuê máy ảo, mua dịch vụ, hoàn tiền vào tài khoản</div></div>
           <div style="display:flex;align-items:center;gap:10px"><button class="view-all">Xem Đơn Thuê Máy ↗</button><span style="font-size:.8rem;color:var(--text-muted)">6 giao dịch</span></div>
         </div>
         <table>
@@ -602,7 +601,7 @@ tbody tr:last-child td{border-bottom:none}
 
     <!-- DEVICES PAGE -->
     <div class="page" id="page-devices">
-      <div class="page-header"><div class="page-title">📱 Thiết Bị Của Tôi</div></div>
+      <div class="page-header"><div class="page-title">Thiết Bị Của Tôi</div></div>
       <div id="devicesContent"></div>
     </div>
 
@@ -619,16 +618,13 @@ tbody tr:last-child td{border-bottom:none}
     <!-- ADMIN PAGE -->
     <div class="page" id="page-admin">
       <div class="page-header">
-        <div class="page-title">🛡️ Quản Trị Shop</div>
+        <div class="page-title">Quản Trị Shop</div>
         <div class="page-sub">Quản lý toàn bộ hệ thống: tài khoản, số dư, thiết bị, bảng giá.</div>
       </div>
       <div id="adminContent"></div>
     </div>
 
-    <!-- EMULATOR PAGE -->
-    <div class="page" id="page-emulator">
-      <div class="page-header"><div class="page-title">↗ CloudEmulator</div></div>
-      <div class="empty-state"><div class="ei">🖥️</div><div>Đang chuyển hướng đến CloudEmulator...</div></div>
+    </div>
     </div>
   </div>
 </div>
@@ -677,15 +673,15 @@ try{devicesData=JSON.parse(localStorage.getItem('rf_devices')||'null')}catch(e){
 if(localStorage.getItem('rf_devices_ver')!=='cp-ff-1'){devicesData=null;}
 if(!devicesData||!devicesData.length){
   devicesData=[
-    {id:'VM01****0246',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Thái Lan',flag:'🇹🇭',android:'Android 12.0',plan:'Gói KVIP (VIP-25)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'},{l:'15N',p:'55.000đ'}]},
-    {id:'VM01****5116',tier:'svip',tl:'SVIP',badge:'HIỆU NĂNG CAO',loc:'Đài Loan',flag:'🇹🇼',android:'Android 10.0',plan:'Gói SVIP (12983624)',ram:'8GB',chip:'Exynos',prices:[{l:'1N',p:'8.000đ'},{l:'3N',p:'18.000đ'},{l:'7N',p:'38.000đ'}]},
-    {id:'VM01****3047',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Thái Lan',flag:'🇹🇭',android:'Android 10.0',plan:'Gói KVIP (VIP-35)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'},{l:'15N',p:'55.000đ'}]},
-    {id:'VM03****6214',tier:'svip',tl:'SVIP',badge:'HIỆU NĂNG CAO',loc:'Hồng Kông',flag:'🇭🇰',android:'Android 10.0',plan:'Gói SVIP (6628816)',ram:'8GB',chip:'Exynos',prices:[{l:'1N',p:'8.000đ'},{l:'3N',p:'18.000đ'},{l:'7N',p:'38.000đ'}]},
-    {id:'VM01****1120',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Singapore',flag:'🇸🇬',android:'Android 11.0',plan:'Gói KVIP (VIP-12)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'}]},
-    {id:'VM01****4455',tier:'vip',tl:'VIP',badge:'CƠ BẢN',loc:'Việt Nam',flag:'🇻🇳',android:'Android 9.0',plan:'Gói VIP (VIP-05)',ram:'4GB',chip:'MT6762',prices:[{l:'1N',p:'5.000đ'},{l:'3N',p:'12.000đ'},{l:'7N',p:'25.000đ'}]},
-    {id:'FIXLAG-FF-BASIC',tier:'fixlag',tl:'Fix Lag',badge:'GIÁ RẺ',loc:'Free Fire',flag:'🔥',android:'Android / iOS',plan:'Fix Lag FF – Cơ Bản',ram:'Giảm giật lag',chip:'Tối ưu FPS cơ bản',prices:[{l:'1 lần',p:'15.000đ'},{l:'7N',p:'49.000đ'},{l:'30N',p:'149.000đ'}]},
-    {id:'FIXLAG-FF-PRO',tier:'fixlag',tl:'Fix Lag',badge:'BÁN CHẠY',loc:'Free Fire',flag:'🔥',android:'Android / iOS',plan:'Fix Lag FF – Pro',ram:'FPS ổn định + giảm ping',chip:'Tối ưu sâu + hỗ trợ từ xa',prices:[{l:'1 lần',p:'30.000đ'},{l:'7N',p:'89.000đ'},{l:'30N',p:'249.000đ'}]},
-    {id:'FIXLAG-FF-VIP',tier:'fixlag',tl:'Fix Lag',badge:'CAO CẤP',loc:'Free Fire',flag:'🔥',android:'Android / iOS',plan:'Fix Lag FF – VIP',ram:'Tối ưu toàn diện',chip:'Hỗ trợ 24/7 + bảo hành',prices:[{l:'1 lần',p:'50.000đ'},{l:'7N',p:'149.000đ'},{l:'30N',p:'399.000đ'}]}
+    {id:'VM01****0246',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Thái Lan',flag:'',android:'Android 12.0',plan:'Gói KVIP (VIP-25)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'},{l:'15N',p:'55.000đ'}]},
+    {id:'VM01****5116',tier:'svip',tl:'SVIP',badge:'HIỆU NĂNG CAO',loc:'Đài Loan',flag:'',android:'Android 10.0',plan:'Gói SVIP (12983624)',ram:'8GB',chip:'Exynos',prices:[{l:'1N',p:'8.000đ'},{l:'3N',p:'18.000đ'},{l:'7N',p:'38.000đ'}]},
+    {id:'VM01****3047',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Thái Lan',flag:'',android:'Android 10.0',plan:'Gói KVIP (VIP-35)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'},{l:'15N',p:'55.000đ'}]},
+    {id:'VM03****6214',tier:'svip',tl:'SVIP',badge:'HIỆU NĂNG CAO',loc:'Hồng Kông',flag:'',android:'Android 10.0',plan:'Gói SVIP (6628816)',ram:'8GB',chip:'Exynos',prices:[{l:'1N',p:'8.000đ'},{l:'3N',p:'18.000đ'},{l:'7N',p:'38.000đ'}]},
+    {id:'VM01****1120',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Singapore',flag:'',android:'Android 11.0',plan:'Gói KVIP (VIP-12)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'}]},
+    {id:'VM01****4455',tier:'vip',tl:'VIP',badge:'CƠ BẢN',loc:'Việt Nam',flag:'',android:'Android 9.0',plan:'Gói VIP (VIP-05)',ram:'4GB',chip:'MT6762',prices:[{l:'1N',p:'5.000đ'},{l:'3N',p:'12.000đ'},{l:'7N',p:'25.000đ'}]},
+    {id:'FIXLAG-FF-BASIC',tier:'fixlag',tl:'Fix Lag',badge:'GIÁ RẺ',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – Cơ Bản',ram:'Giảm giật lag',chip:'Tối ưu FPS cơ bản',prices:[{l:'1 lần',p:'15.000đ'},{l:'7N',p:'49.000đ'},{l:'30N',p:'149.000đ'}]},
+    {id:'FIXLAG-FF-PRO',tier:'fixlag',tl:'Fix Lag',badge:'BÁN CHẠY',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – Pro',ram:'FPS ổn định + giảm ping',chip:'Tối ưu sâu + hỗ trợ từ xa',prices:[{l:'1 lần',p:'30.000đ'},{l:'7N',p:'89.000đ'},{l:'30N',p:'249.000đ'}]},
+    {id:'FIXLAG-FF-VIP',tier:'fixlag',tl:'Fix Lag',badge:'CAO CẤP',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – VIP',ram:'Tối ưu toàn diện',chip:'Hỗ trợ 24/7 + bảo hành',prices:[{l:'1 lần',p:'50.000đ'},{l:'7N',p:'149.000đ'},{l:'30N',p:'399.000đ'}]}
   ];
   localStorage.setItem('rf_devices',JSON.stringify(devicesData));
   localStorage.setItem('rf_devices_ver','cp-ff-1');
@@ -711,13 +707,13 @@ function doLogin(){
     document.getElementById('adminBar').style.display='flex';
     document.getElementById('adminName').textContent=curUser.name;
     document.getElementById('adminNavItem').style.display='flex';
-    showToast('🛡️ Đăng nhập Admin thành công!');
+    showToast('Đăng nhập Admin thành công!');
     showPage('admin');
     return;
   }
   const u=users.find(x=>x.email===em&&x.pass===pw);
   if(!u)return showMsg('loginMsg','error','Email hoặc mật khẩu không đúng.');
-  curUser=u;closeModal('loginOverlay');updateNav();updateWallet();showToast('Chào '+u.name+' 👋');
+  curUser=u;closeModal('loginOverlay');updateNav();updateWallet();showToast('Chào '+u.name+' ');
 }
 
 function doRegister(){
@@ -737,9 +733,9 @@ function doRegister(){
   curUser=u;
   closeModal('registerOverlay');
   updateNav();updateWallet();
-  showToast('🎉 Tạo tài khoản thành công! Chào '+name);
+  showToast('Tạo tài khoản thành công! Chào '+name);
   // Gửi thông báo chào mừng
-  pushNotifToUser(em,'🎉','Chào mừng bạn đến với Cloud Phone & Fix Lag FF!','Tài khoản của bạn đã được tạo thành công. Hãy nạp tiền để thuê máy hoặc mua fix lag ngay!');
+  pushNotifToUser(em,'','Chào mừng bạn đến với Cloud Phone & Fix Lag FF!','Tài khoản của bạn đã được tạo thành công. Hãy nạp tiền để thuê máy hoặc mua fix lag ngay!');
 }
 
 function logout(){
@@ -761,22 +757,23 @@ function updateNav(){
   const a=document.getElementById('topbarActions');
   const bellWrap=document.getElementById('notifBellBtn');
   if(curUser&&!curUser.isAdmin){
-    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()">🌙</button>
+    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()" title="Chế độ sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
     <div style="position:relative">
-      <button class="btn-icon" onclick="toggleNotifDropdown()" title="Thông báo">🔔</button>
+      <button class="btn-icon" onclick="toggleNotifDropdown()" title="Thông báo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
       <span id="notifBadge" style="display:none;position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:50%;width:17px;height:17px;font-size:.65rem;font-weight:700;align-items:center;justify-content:center;z-index:1"></span>
       <div id="notifDropdown" style="display:none;position:absolute;right:0;top:38px;width:300px;max-height:360px;overflow-y:auto;background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-md);z-index:999"></div>
     </div>
-    <div class="balance-pill">💳 ${curUser.balance.toLocaleString('vi-VN')}đ</div>
+    <div class="balance-pill">${curUser.balance.toLocaleString('vi-VN')}đ</div>
     <button class="btn-nap" onclick="showPage('wallet')">+ Nạp Tiền</button>
     <div class="avatar" onclick="logout()" title="Đăng xuất (${curUser.name})">${curUser.name[0].toUpperCase()}</div>`;
     setTimeout(updateNotifBell,0);
   } else if(curUser&&curUser.isAdmin){
-    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()">🌙</button>
-    <button class="btn-nap" onclick="showPage('admin')">🛡️ Admin</button>
+    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()" title="Chế độ sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    <div class="balance-pill">Số dư: Vô hạn</div>
+    <button class="btn-nap" onclick="showPage('admin')">Admin</button>
     <div class="avatar" onclick="logout()" title="Đăng xuất Admin">A</div>`;
   } else {
-    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()">🌙</button>
+    a.innerHTML=`<button class="btn-icon" onclick="toggleTheme()" title="Chế độ sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
     <button class="btn-nap" onclick="requireAuth(()=>showPage('wallet'))">+ Nạp Tiền</button>
     <button class="avatar-guest" onclick="openModal('loginOverlay')" id="authBtn" title="Đăng nhập / Đăng ký"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#f4a261" stroke="#222" stroke-width="1.5"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" fill="#3b82f6" stroke="#222" stroke-width="1.5" stroke-linecap="round"/></svg></button>`;
   }
@@ -784,7 +781,7 @@ function updateNav(){
 
 function updateWallet(){
   if(curUser){
-    document.getElementById('walletAmount').textContent=curUser.balance.toLocaleString('vi-VN')+'đ';
+    document.getElementById('walletAmount').textContent=curUser.isAdmin?'Vô hạn':curUser.balance.toLocaleString('vi-VN')+'đ';
     document.getElementById('walletEmail').textContent=curUser.email;
   } else {
     document.getElementById('walletAmount').textContent='0đ';
@@ -793,7 +790,7 @@ function updateWallet(){
 }
 
 // PAGES
-const pageNames={shop:'Cửa Hàng Cloud Phone & Fix Lag FF',wallet:'Nạp Tiền & Ví Dư',devices:'Thiết Bị Của Tôi',orders:'Lịch Sử Đơn Hàng',api:'Nhà Phát Triển (API)',emulator:'CloudEmulator',admin:'Quản Trị Shop'};
+const pageNames={shop:'Cửa Hàng Cloud Phone & Fix Lag FF',wallet:'Nạp Tiền & Ví Dư',devices:'Thiết Bị Của Tôi',orders:'Lịch Sử Đơn Hàng',api:'Nhà Phát Triển (API)',admin:'Quản Trị Shop'};
 
 function showPage(name, navEl){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -853,7 +850,7 @@ function renderCards(){
     if(srch&&!(d.id.toLowerCase().includes(srch)||d.android.toLowerCase().includes(srch)||d.chip.toLowerCase().includes(srch)||d.tl.toLowerCase().includes(srch)))return false;
     return true;
   });
-  if(!list.length){g.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="ei">📭</div><div>Không tìm thấy sản phẩm</div></div>`;return}
+  if(!list.length){g.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="ei"></div><div>Không tìm thấy sản phẩm</div></div>`;return}
   g.innerHTML=list.map(d=>{
     const si=selPrices[d.id]??0;
     const pills=d.prices.map((p,i)=>`<button class="ppill ${i===si?'sel':''}" onclick="selP('${d.id}',${i})">${p.l}: ${p.p}</button>`).join('');
@@ -865,15 +862,15 @@ function renderCards(){
         <div class="card-loc">${d.loc}</div>
       </div>
       <div>
-        <div class="card-id">🔒 ${d.id}</div>
+        <div class="card-id">${d.id}</div>
         <div class="card-meta"><span class="sdot"></span> ${d.plan} • ${d.android}</div>
       </div>
-      <div class="card-specs">⚙️ ${d.ram} • ${d.chip}</div>
+      <div class="card-specs">${d.ram} • ${d.chip}</div>
       <div>
         <div class="pricing-label">${d.tier==='fixlag'?'GÓI DỊCH VỤ':'GÓI THUÊ'} CÓ SẴN: <span>${d.prices.length} gói</span></div>
         <div class="pricing-pills">${pills}</div>
       </div>
-      <button class="btn-rent" onclick="rentDevice('${d.id}')">${d.tier==='fixlag'?'🛒 Mua Ngay':'⚡ Thuê Ngay'}</button>
+      <button class="btn-rent" onclick="rentDevice('${d.id}')">${d.tier==='fixlag'?'Mua Ngay':'Thuê Ngay'}</button>
     </div>`;
   }).join('');
 }
@@ -918,7 +915,7 @@ function updateCheckoutTotal(){
   document.getElementById('checkoutTotal').textContent=total.toLocaleString('vi-VN')+'đ';
   const warn=document.getElementById('checkoutBalanceWarn');
   const btn=document.getElementById('checkoutBtn');
-  if(curUser&&curUser.balance<total){
+  if(curUser&&!curUser.isAdmin&&curUser.balance<total){
     warn.style.display='block';
     btn.style.opacity='.6';
   } else {
@@ -969,22 +966,22 @@ function applyVoucher(){
   _appliedVoucher=code;
   updateCheckoutTotal();
   msg.style.color='#16a34a';
-  msg.textContent=`✅ Áp dụng thành công: ${voucherLabel(v)} (−${_voucherDiscount.toLocaleString('vi-VN')}đ)`;
+  msg.textContent=`Áp dụng thành công: ${voucherLabel(v)} (−${_voucherDiscount.toLocaleString('vi-VN')}đ)`;
 }
 
 function confirmRent(){
   if(!_pendingRent||!curUser)return;
   const total=_pendingRent._total||0;
   const qty=_pendingRent._qty||1;
-  if(curUser.balance<total){showToast('Số dư không đủ, vui lòng nạp tiền 💳');return}
+  if(!curUser.isAdmin&&curUser.balance<total){showToast('Số dư không đủ, vui lòng nạp tiền');return}
   const d=devices.find(x=>x.id===_pendingRent.id);
   if(!d)return;
   const p=d.prices[_pendingRent.devIdx];
   const days=parseInt(p.l.replace(/\D/g,''))||1;
   if(_appliedVoucher){const vs=getVouchers();const vv=vs.find(x=>x.code===_appliedVoucher);if(vv){vv.used=(vv.used||0)+1;saveVouchers(vs);}}
   const before=curUser.balance;
-  curUser.balance-=total;
-  const idx=users.findIndex(u=>u.email===curUser.email);
+  if(!curUser.isAdmin)curUser.balance-=total;
+  const idx=curUser.isAdmin?-1:users.findIndex(u=>u.email===curUser.email);
   if(idx>-1){users[idx].balance=curUser.balance;try{localStorage.setItem('rf_users',JSON.stringify(users))}catch(e){}}
   const now=new Date();
   const timeStr=now.toISOString().replace('T',' ').slice(0,19);
@@ -1002,10 +999,10 @@ function confirmRent(){
   ords.unshift({id:'ORD'+Math.random().toString(36).slice(2,12).toUpperCase(),type:'rent',tier:d.tl,vmId:d.id,qty,days,cost:total.toLocaleString('vi-VN')+'đ',costRaw:total,rfAccount:devEntry.rfAccount,time:timeStr});
   saveUserOrders(ords);
   // Thông báo cho user
-  pushNotifToUser(curUser.email,'📦','Đơn hàng thành công!',`Bạn vừa đặt ${qty}x ${d.tl} [${d.id}] (${p.l}). Tổng tiền: ${total.toLocaleString('vi-VN')}đ. Vào "Máy Ảo Của Tôi" để xem thông tin.`);
+  pushNotifToUser(curUser.email,'','Đơn hàng thành công!',`Bạn vừa đặt ${qty}x ${d.tl} [${d.id}] (${p.l}). Tổng tiền: ${total.toLocaleString('vi-VN')}đ. Vào "Máy Ảo Của Tôi" để xem thông tin.`);
   closeModal('checkoutModal');
   updateNav();
-  showToast(`✅ Đặt thành công ${qty}x ${d.id} — ${total.toLocaleString('vi-VN')}đ`);
+  showToast(`Đặt thành công ${qty}x ${d.id} — ${total.toLocaleString('vi-VN')}đ`);
   setTimeout(()=>showPage('devices'),800);
 }
 
@@ -1070,7 +1067,7 @@ function createQR(){
   <strong>Số tiền:</strong> ${amtDisplay}<br>
   <strong>Nội dung:</strong> <span style="color:var(--primary);font-weight:700">${invId} ${curUser.email}</span><br>
   <div style="margin-top:12px;background:#fffbeb;border:1.5px solid #fbbf24;border-radius:10px;padding:11px 14px;font-size:.84rem;line-height:1.6">
-    ⚠️ <strong>Lưu ý:</strong> Nếu bạn đã chuyển khoản, vui lòng liên hệ Admin để được cộng tiền nhanh nhất:<br>
+    <strong>Lưu ý:</strong> Nếu bạn đã chuyển khoản, vui lòng liên hệ Admin để được cộng tiền nhanh nhất:<br>
     <a href="https://www.facebook.com/profile.php?id=61596250979075" target="_blank" rel="noopener" style="color:#1877f2;font-weight:700;display:inline-flex;align-items:center;gap:5px;margin-top:6px;text-decoration:none;font-size:.88rem">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
       Facebook Admin – Cloud Phone SHOP
@@ -1078,7 +1075,7 @@ function createQR(){
   </div>`;
   r.classList.add('show');
   renderInvoices();
-  showToast('Đã tạo hóa đơn '+invId+' ✅');
+  showToast('Đã tạo hóa đơn '+invId+' ');
 }
 
 function renderInvoices(){
@@ -1124,7 +1121,7 @@ function renderDevicesPage(){
   const rentedDevices=getUserRentedDevices();
 
   if(!rentedDevices.length){
-    container.innerHTML=`<div class="empty-state"><div class="ei">📭</div><div>Bạn chưa thuê thiết bị nào. <a onclick="showPage('shop')" style="color:var(--primary);cursor:pointer;font-weight:600">Thuê ngay →</a></div></div>`;
+    container.innerHTML=`<div class="empty-state"><div class="ei"></div><div>Bạn chưa thuê thiết bị nào. <a onclick="showPage('shop')" style="color:var(--primary);cursor:pointer;font-weight:600">Thuê ngay →</a></div></div>`;
     return;
   }
 
@@ -1135,11 +1132,11 @@ function renderDevicesPage(){
     <div class="dev-active-card">
       <div class="dev-active-header">
         <div>
-          <div class="dev-active-title">📱 Thiết Bị Cloud Phone Đang Hoạt Động (${rentedDevices.length})</div>
+          <div class="dev-active-title">Thiết Bị Cloud Phone Đang Hoạt Động (${rentedDevices.length})</div>
           <div class="dev-active-sub">Quản lý, điều khiển từ xa, chụp màn hình, đổi IP và khởi động lại các máy ảo bạn đã thuê.</div>
         </div>
         <div class="dev-active-actions">
-          <button class="btn-nap" onclick="showPage('shop')">🛒 Thuê Thêm Máy Mới</button>
+          <button class="btn-nap" onclick="showPage('shop')">Thuê Thêm Máy Mới</button>
           <button class="btn-outline" onclick="renderDevicesPage()">↻ Làm Mới</button>
         </div>
       </div>
@@ -1151,23 +1148,14 @@ function renderDevicesPage(){
             <span class="dev-status-dot">● Đang Hoạt Động</span>
           </div>
           <div style="font-size:.78rem;color:var(--text-muted);margin-top:3px">Gói ${dev.tier} • ${dev.plan} • ${dev.android}</div>
-          <div class="dev-remain">⏱ Còn lại: <span id="remain-${dev.id}">...</span></div>
+          <div class="dev-remain">Còn lại: <span id="remain-${dev.id}">...</span></div>
         </div>`).join('')}
-    </div>
-
-    <div class="emulator-banner">
-      <div class="eb-left">
-        <div class="eb-label">🌐 Màn Hình Máy Ảo & Thao Tác Trực Tiếp</div>
-        <h3>Muốn sử dụng và điều khiển màn hình máy ảo?</h3>
-        <p>Đăng nhập vào Web Client của hãng CloudEmulator bằng tài khoản bạn vừa nhận quyền để xem trực tiếp màn hình, cài game, chạy bot và điều khiển cảm ứng.</p>
-      </div>
-      <button class="btn-emulator" onclick="showToast('Đang mở CloudEmulator...')">↗ Truy Cập Web CloudEmulator (cloudemulator.net)</button>
     </div>
 
     <div class="manage-card">
       <div class="manage-header">
         <div>
-          <h3 style="font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px">📱 Quản Lý Thiết Bị Của Bạn</h3>
+          <h3 style="font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px">Quản Lý Thiết Bị Của Bạn</h3>
           <div style="font-size:.82rem;color:var(--text-muted);margin-top:3px">Tra cứu theo mã VM để xem hạn dùng thực tế từng giây, khởi động lại, đặt lại dữ liệu gốc hoặc đổi máy</div>
         </div>
         <div class="manage-search">
@@ -1189,7 +1177,7 @@ function renderDevicesPage(){
         <div class="dev-detail-row">
           <div>
             <div style="font-size:.75rem;color:var(--text-muted);font-weight:600;margin-bottom:4px">Mã Máy Ảo VM:</div>
-            <div class="dev-detail-id">${d.id} <button class="copy-btn" onclick="navigator.clipboard.writeText('${d.id}');showToast('Đã copy mã VM ✓')">📋</button></div>
+            <div class="dev-detail-id">${d.id} <button class="copy-btn" onclick="navigator.clipboard.writeText('${d.id}');showToast('Đã copy mã VM ✓')"></button></div>
           </div>
           <div class="dev-status-dot" style="font-size:.88rem">● Đang Hoạt Động</div>
         </div>
@@ -1202,7 +1190,7 @@ function renderDevicesPage(){
 
         <div class="countdown-section">
           <div class="countdown-label">
-            <span>⏱ Thời Gian Bản Quyền Còn Lại (Đếm Ngược Thời Gian Thực):</span>
+            <span>Thời Gian Bản Quyền Còn Lại (Đếm Ngược Thời Gian Thực):</span>
             <span>Hết hạn: ${expireDate.toLocaleString('vi-VN')}</span>
           </div>
           <div class="countdown-boxes">
@@ -1276,7 +1264,7 @@ function renderOrdersPage(){
   container.innerHTML=`
     <div class="orders-hero">
       <div class="orders-hero-left">
-        <div class="oh-label">📅 TRUNG TÂM LỊCH SỬ & GIAO DỊCH</div>
+        <div class="oh-label">TRUNG TÂM LỊCH SỬ & GIAO DỊCH</div>
         <h2>Quản Lý Lịch Sử Đơn Thuê & Biến Động Ví</h2>
         <p>Minh bạch 100% giữa lịch sử đơn thuê máy ảo Cloud Phone và toàn bộ biến động cộng/trừ số dư nạp tiền.</p>
       </div>
@@ -1288,11 +1276,11 @@ function renderOrdersPage(){
     </div>
 
     <div class="orders-tabs-row">
-      <button class="otab ${ordersTab==='rent'?'active':''}" onclick="switchOrderTab('rent')">📱 Đơn Thuê Máy Ảo <span class="ocnt">${rentOrders.length}</span></button>
-      <button class="otab-plain ${ordersTab==='tx'?'active':''}" onclick="switchOrderTab('tx')" style="${ordersTab==='tx'?'background:var(--primary);border-color:var(--primary);color:#fff':''}">💵 Biến Động Số Dư & Nạp Tiền <span class="opcnt" style="${ordersTab==='tx'?'background:rgba(255,255,255,.25);color:#fff':''}">${txs.length}</span></button>
+      <button class="otab ${ordersTab==='rent'?'active':''}" onclick="switchOrderTab('rent')">Đơn Thuê Máy Ảo <span class="ocnt">${rentOrders.length}</span></button>
+      <button class="otab-plain ${ordersTab==='tx'?'active':''}" onclick="switchOrderTab('tx')" style="${ordersTab==='tx'?'background:var(--primary);border-color:var(--primary);color:#fff':''}">Biến Động Số Dư & Nạp Tiền <span class="opcnt" style="${ordersTab==='tx'?'background:rgba(255,255,255,.25);color:#fff':''}">${txs.length}</span></button>
       <div class="orders-actions">
         <button class="btn-refresh" onclick="renderOrdersPage()">↻ Làm mới</button>
-        <button class="btn-nap-more" onclick="showPage('wallet')">💳 Nạp Thêm Tiền</button>
+        <button class="btn-nap-more" onclick="showPage('wallet')">Nạp Thêm Tiền</button>
       </div>
     </div>
 
@@ -1318,7 +1306,7 @@ function renderOrdersTabContent(){
 
     el.innerHTML=`
       <div class="orders-filter-row">
-        <div class="filter-search"><span class="fi">🔍</span><input type="text" placeholder="Tìm mã đơn, mã VM, email/ID tài khoản nhận..." oninput="filterOrders(this.value)"></div>
+        <div class="filter-search"><span class="fi"></span><input type="text" placeholder="Tìm mã đơn, mã VM, email/ID tài khoản nhận..." oninput="filterOrders(this.value)"></div>
         <div class="filter-tags">
           ${['ALL','VIP','KVIP','SVIP','XVIP'].map(t=>`<button class="ftag ${ordersFilter===t?'active':''}" onclick="setOrderFilter('${t}')">${t}</button>`).join('')}
         </div>
@@ -1333,15 +1321,15 @@ function renderOrdersTabContent(){
           </tr></thead>
           <tbody>
             ${filtered.length?filtered.map(o=>`<tr>
-              <td><div class="ord-id">${o.id}<button class="ord-copy" onclick="navigator.clipboard.writeText('${o.id}');showToast('Đã copy ✓')">📋</button></div></td>
+              <td><div class="ord-id">${o.id}<button class="ord-copy" onclick="navigator.clipboard.writeText('${o.id}');showToast('Đã copy ✓')"></button></div></td>
               <td><span class="tag ${o.tier==='KVIP'?'tag-kvip':o.tier==='SVIP'?'tag-svip':'tag-vip'}">${o.tier}</span></td>
-              <td><div class="ord-vm">${o.vmId}<button class="ord-copy" onclick="navigator.clipboard.writeText('${o.vmId}');showToast('Đã copy ✓')">📋</button></div></td>
+              <td><div class="ord-vm">${o.vmId}<button class="ord-copy" onclick="navigator.clipboard.writeText('${o.vmId}');showToast('Đã copy ✓')"></button></div></td>
               <td>${o.days} Ngày</td>
               <td class="ord-price">${o.cost}</td>
               <td style="color:var(--text-muted)">${o.rfAccount}</td>
-              <td><div class="ord-status-ok">✅ Thành Công</div></td>
+              <td><div class="ord-status-ok">Thành Công</div></td>
               <td style="color:var(--text-muted);font-size:.78rem;white-space:nowrap">${o.time}</td>
-              <td><div class="ord-manage" onclick="showPage('devices')">📱 Quản Lý Máy</div></td>
+              <td><div class="ord-manage" onclick="showPage('devices')">Quản Lý Máy</div></td>
             </tr>`).join(''):`<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--text-muted)">Chưa có đơn thuê nào.</td></tr>`}
           </tbody>
         </table>
@@ -1411,18 +1399,18 @@ function renderAdminPage(){
 
   container.innerHTML=`
     <div class="admin-stat-row">
-      <div class="admin-stat"><div class="as-label">👤 THÀNH VIÊN</div><div class="as-val blue">${users.length}</div></div>
-      <div class="admin-stat"><div class="as-label">💰 TỔNG SỐ DƯ</div><div class="as-val green">${totalBalance.toLocaleString('vi-VN')}đ</div></div>
-      <div class="admin-stat"><div class="as-label">📦 TỔNG ĐƠN HÀNG</div><div class="as-val orange">${totalOrders}</div></div>
-      <div class="admin-stat"><div class="as-label">🖥️ VM HỆ THỐNG</div><div class="as-val">${devicesData.length}</div></div>
-      <div class="admin-stat"><div class="as-label">🔔 THÔNG BÁO ĐÃ GỬI</div><div class="as-val">${unreadNotifs}</div></div>
+      <div class="admin-stat"><div class="as-label">THÀNH VIÊN</div><div class="as-val blue">${users.length}</div></div>
+      <div class="admin-stat"><div class="as-label">TỔNG SỐ DƯ</div><div class="as-val green">${totalBalance.toLocaleString('vi-VN')}đ</div></div>
+      <div class="admin-stat"><div class="as-label">TỔNG ĐƠN HÀNG</div><div class="as-val orange">${totalOrders}</div></div>
+      <div class="admin-stat"><div class="as-label">VM HỆ THỐNG</div><div class="as-val">${devicesData.length}</div></div>
+      <div class="admin-stat"><div class="as-label">THÔNG BÁO ĐÃ GỬI</div><div class="as-val">${unreadNotifs}</div></div>
     </div>
     <div class="admin-tabs">
-      <button class="admin-tab ${adminTab==='users'?'active':''}" onclick="switchAdminTab('users')">👤 Tài Khoản</button>
-      <button class="admin-tab ${adminTab==='devices'?'active':''}" onclick="switchAdminTab('devices')">📦 Sản Phẩm & Giá</button>
-      <button class="admin-tab ${adminTab==='vouchers'?'active':''}" onclick="switchAdminTab('vouchers')">🎟️ Mã Giảm Giá</button>
-      <button class="admin-tab ${adminTab==='notif'?'active':''}" onclick="switchAdminTab('notif')">🔔 Thông Báo</button>
-      <button class="admin-tab ${adminTab==='settings'?'active':''}" onclick="switchAdminTab('settings')">⚙️ Cài Đặt</button>
+      <button class="admin-tab ${adminTab==='users'?'active':''}" onclick="switchAdminTab('users')">Tài Khoản</button>
+      <button class="admin-tab ${adminTab==='devices'?'active':''}" onclick="switchAdminTab('devices')">Sản Phẩm & Giá</button>
+      <button class="admin-tab ${adminTab==='vouchers'?'active':''}" onclick="switchAdminTab('vouchers')">Mã Giảm Giá</button>
+      <button class="admin-tab ${adminTab==='notif'?'active':''}" onclick="switchAdminTab('notif')">Thông Báo</button>
+      <button class="admin-tab ${adminTab==='settings'?'active':''}" onclick="switchAdminTab('settings')">Cài Đặt</button>
     </div>
     <div id="adminTabContent"></div>`;
   renderAdminTabContent();
@@ -1442,8 +1430,8 @@ function renderAdminTabContent(){
 function renderAdminUsers(){
   return`
   <div class="admin-search-bar" style="margin-top:4px">
-    <input type="text" placeholder="🔍 Tìm email, tên..." oninput="adminFilterUsers(this.value)" id="adminUserSearch">
-    <button class="price-save-btn" onclick="openAddUserModal()" style="white-space:nowrap;background:#16a34a">➕ Thêm Tài Khoản</button>
+    <input type="text" placeholder="Tìm email, tên..." oninput="adminFilterUsers(this.value)" id="adminUserSearch">
+    <button class="price-save-btn" onclick="openAddUserModal()" style="white-space:nowrap;background:#16a34a">Thêm Tài Khoản</button>
     <button class="price-save-btn" onclick="renderAdminPage()" style="white-space:nowrap">↻ Làm Mới</button>
   </div>
   <div class="user-table-wrap">
@@ -1465,11 +1453,11 @@ function renderUserRows(list){
       <td><strong style="color:var(--primary)">${u.balance.toLocaleString('vi-VN')}đ</strong></td>
       <td style="color:var(--text-muted)">${ords.length} đơn</td>
       <td style="display:flex;gap:4px;flex-wrap:wrap">
-        <button class="admin-action-btn green" onclick="openAdminMoney('${u.email}','add')">💰 Cộng</button>
-        <button class="admin-action-btn orange" onclick="openAdminMoney('${u.email}','sub')">💸 Trừ</button>
-        <button class="admin-action-btn" onclick="viewUserDetail('${u.email}')">👁 Chi Tiết</button>
-        <button class="admin-action-btn" style="background:#7c3aed" onclick="openSendNotifToUser('${u.email}')">🔔 Thông Báo</button>
-        <button class="admin-action-btn red" onclick="deleteUser('${u.email}')">🗑</button>
+        <button class="admin-action-btn green" onclick="openAdminMoney('${u.email}','add')">Cộng</button>
+        <button class="admin-action-btn orange" onclick="openAdminMoney('${u.email}','sub')">Trừ</button>
+        <button class="admin-action-btn" onclick="viewUserDetail('${u.email}')">Chi Tiết</button>
+        <button class="admin-action-btn" style="background:#7c3aed" onclick="openSendNotifToUser('${u.email}')">Thông Báo</button>
+        <button class="admin-action-btn red" onclick="deleteUser('${u.email}')"></button>
       </td>
     </tr>`;
   }).join('');
@@ -1481,7 +1469,7 @@ function renderAdminVouchers(){
   const inp='padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none;width:100%';
   return`
   <div class="price-editor" style="margin-top:4px">
-    <h4>➕ Tạo Mã Giảm Giá Mới</h4>
+    <h4>Tạo Mã Giảm Giá Mới</h4>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">
       <div><label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:4px">Mã (VD: SALE30)</label><input id="vcCode" style="${inp};text-transform:uppercase" placeholder="SALE30"></div>
       <div><label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:4px">Loại giảm</label>
@@ -1489,10 +1477,10 @@ function renderAdminVouchers(){
       <div><label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:4px">Giá trị</label><input id="vcValue" type="number" min="1" style="${inp}" placeholder="10 hoặc 50000"></div>
       <div><label style="font-size:.78rem;font-weight:600;display:block;margin-bottom:4px">Giới hạn lượt (0 = vô hạn)</label><input id="vcLimit" type="number" min="0" value="0" style="${inp}"></div>
     </div>
-    <button class="price-save-btn" style="background:#16a34a" onclick="addVoucher()">➕ Thêm Mã</button>
+    <button class="price-save-btn" style="background:#16a34a" onclick="addVoucher()">Thêm Mã</button>
   </div>
   <div class="price-editor">
-    <h4>🎟️ Danh Sách Mã (${vs.length})</h4>
+    <h4>Danh Sách Mã (${vs.length})</h4>
     ${!vs.length?'<div style="color:var(--text-muted);text-align:center;padding:18px;font-size:.85rem">Chưa có mã nào.</div>':`
     <div class="user-table-wrap" style="margin-top:0"><table class="user-table">
       <thead><tr><th>MÃ</th><th>GIẢM</th><th>ĐÃ DÙNG</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead>
@@ -1502,9 +1490,9 @@ function renderAdminVouchers(){
         <td>${v.used||0}${v.limit>0?' / '+v.limit:' / ∞'}</td>
         <td><span style="color:${v.active?'#16a34a':'#ef4444'};font-weight:600">${v.active?'● Đang bật':'○ Đã tắt'}</span></td>
         <td style="display:flex;gap:4px;flex-wrap:wrap">
-          <button class="admin-action-btn ${v.active?'orange':'green'}" onclick="toggleVoucher(${i})">${v.active?'⏸ Tắt':'▶ Bật'}</button>
-          <button class="admin-action-btn" onclick="editVoucher(${i})">✏️ Sửa</button>
-          <button class="admin-action-btn red" onclick="deleteVoucher(${i})">🗑</button>
+          <button class="admin-action-btn ${v.active?'orange':'green'}" onclick="toggleVoucher(${i})">${v.active?'Tắt':'▶ Bật'}</button>
+          <button class="admin-action-btn" onclick="editVoucher(${i})">Sửa</button>
+          <button class="admin-action-btn red" onclick="deleteVoucher(${i})"></button>
         </td></tr>`).join('')}</tbody></table></div>`}
   </div>`;
 }
@@ -1520,7 +1508,7 @@ function addVoucher(){
   if(vs.find(v=>v.code===code)){showToast('Mã này đã tồn tại');return}
   vs.unshift({code,type,value,limit,used:0,active:true});
   saveVouchers(vs);
-  showToast('✅ Đã thêm mã '+code);
+  showToast('Đã thêm mã '+code);
   renderAdminTabContent();
 }
 function toggleVoucher(i){const vs=getVouchers();if(!vs[i])return;vs[i].active=!vs[i].active;saveVouchers(vs);renderAdminTabContent();}
@@ -1538,7 +1526,7 @@ function editVoucher(i){
   const nl=prompt('Giới hạn lượt dùng (0 = vô hạn):',v.limit||0);
   if(nl===null)return;
   v.value=n;v.limit=Math.max(0,parseInt(nl)||0);
-  saveVouchers(vs);showToast('✅ Đã cập nhật '+v.code);renderAdminTabContent();
+  saveVouchers(vs);showToast('Đã cập nhật '+v.code);renderAdminTabContent();
 }
 
 // ---- TAB DEVICES ----
@@ -1546,7 +1534,7 @@ function renderAdminDevices(){
   return`
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;margin-top:4px">
     <div style="font-size:.9rem;font-weight:700">Danh sách <strong>${devicesData.length}</strong> VM trong hệ thống</div>
-    <button class="price-save-btn" onclick="openAddVmModal()" style="background:#16a34a">➕ Thêm VM Mới</button>
+    <button class="price-save-btn" onclick="openAddVmModal()" style="background:#16a34a">Thêm VM Mới</button>
   </div>
   ${devicesData.map((d,idx)=>`
     <div class="price-editor" id="vmcard_${idx}">
@@ -1556,9 +1544,9 @@ function renderAdminDevices(){
         <span style="font-size:.88rem">${d.id}</span>
         <span style="font-size:.78rem;font-weight:400;color:var(--text-muted)">${d.flag} ${d.android} • ${d.chip}</span>
         <div style="margin-left:auto;display:flex;gap:6px">
-          <button class="admin-action-btn" style="background:#7c3aed" onclick="openImgModal(${idx})">🖼️ Ảnh</button>
-          <button class="admin-action-btn" onclick="openEditVmModal(${idx})">✏️ Sửa Info</button>
-          <button class="admin-action-btn red" onclick="deleteVm('${d.id}')">🗑 Xóa</button>
+          <button class="admin-action-btn" style="background:#7c3aed" onclick="openImgModal(${idx})">Ảnh</button>
+          <button class="admin-action-btn" onclick="openEditVmModal(${idx})">Sửa Info</button>
+          <button class="admin-action-btn red" onclick="deleteVm('${d.id}')">Xóa</button>
         </div>
       </h4>
       <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:12px">Chip: <b>${d.chip}</b> • RAM: <b>${d.ram}</b> • ${d.plan} • Badge: <b>${d.badge}</b></div>
@@ -1574,7 +1562,7 @@ function renderAdminDevices(){
       </div>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
         <button class="admin-action-btn" style="background:#16a34a" onclick="addPriceRow(${idx})">+ Thêm Gói Giá</button>
-        <button class="price-save-btn" onclick="savePricesInline(${idx})">💾 Lưu Giá VM Này</button>
+        <button class="price-save-btn" onclick="savePricesInline(${idx})">Lưu Giá VM Này</button>
       </div>
     </div>`).join('')}`;
 }
@@ -1617,12 +1605,12 @@ function renderAdminNotif(){
   const userOpts=users.map(u=>`<option value="${u.email}">${u.name} (${u.email})</option>`).join('');
   return`
   <div class="price-editor" style="margin-top:4px">
-    <h4>📢 Gửi Thông Báo Cho Khách</h4>
+    <h4>Gửi Thông Báo Cho Khách</h4>
     <div class="form-group" style="margin-bottom:12px">
       <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:5px">Đối tượng nhận</label>
       <select id="notifTarget" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none" onchange="toggleNotifUserSelect(this.value)">
-        <option value="all">📢 Tất Cả Thành Viên (${users.length} người)</option>
-        <option value="one">👤 Chọn Từng User</option>
+        <option value="all">Tất Cả Thành Viên (${users.length} người)</option>
+        <option value="one">Chọn Từng User</option>
       </select>
     </div>
     <div id="notifUserWrap" style="display:none;margin-bottom:12px">
@@ -1632,11 +1620,11 @@ function renderAdminNotif(){
     <div class="form-group" style="margin-bottom:12px">
       <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:5px">Loại thông báo</label>
       <select id="notifType" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">
-        <option value="📢">📢 Thông báo chung</option>
-        <option value="💰">💰 Nạp tiền / Số dư</option>
-        <option value="🎉">🎉 Chúc mừng</option>
-        <option value="⚠️">⚠️ Cảnh báo</option>
-        <option value="🔧">🔧 Bảo trì hệ thống</option>
+        <option value="">Thông báo chung</option>
+        <option value="">Nạp tiền / Số dư</option>
+        <option value="">Chúc mừng</option>
+        <option value="">Cảnh báo</option>
+        <option value="">Bảo trì hệ thống</option>
       </select>
     </div>
     <div class="form-group" style="margin-bottom:12px">
@@ -1647,11 +1635,11 @@ function renderAdminNotif(){
       <label style="font-size:.82rem;font-weight:600;display:block;margin-bottom:5px">Nội dung</label>
       <textarea id="notifContent" rows="3" placeholder="Nội dung thông báo..." style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none;resize:vertical;font-family:inherit"></textarea>
     </div>
-    <button class="price-save-btn" style="font-size:.92rem;padding:10px 24px" onclick="sendAdminNotif()">📤 Gửi Thông Báo</button>
+    <button class="price-save-btn" style="font-size:.92rem;padding:10px 24px" onclick="sendAdminNotif()">Gửi Thông Báo</button>
   </div>
 
   <div class="price-editor">
-    <h4>📋 Lịch Sử Thông Báo Đã Gửi (${log.length})</h4>
+    <h4>Lịch Sử Thông Báo Đã Gửi (${log.length})</h4>
     ${!log.length?`<div style="color:var(--text-muted);font-size:.85rem;text-align:center;padding:20px">Chưa có thông báo nào.</div>`:`
     <div class="user-table-wrap" style="margin-top:0">
       <table class="user-table">
@@ -1674,34 +1662,34 @@ function renderAdminSettings(){
   const shopName=localStorage.getItem('rf_shop_name')||'Redfinger SHOP';
   return`
   <div class="price-editor" style="margin-top:4px">
-    <h4>🔑 Thông Tin Tài Khoản Admin</h4>
+    <h4>Thông Tin Tài Khoản Admin</h4>
     <div style="background:var(--bg);border-radius:8px;padding:12px 16px;font-family:monospace;font-size:.82rem;margin-bottom:0">
       Email: <strong>${ADMIN_EMAIL}</strong><br>Pass: <strong>${ADMIN_PASS}</strong><br>
       <span style="font-size:.75rem;color:var(--text-muted)">Đổi pass: mở file HTML, sửa hằng số ADMIN_PASS</span>
     </div>
   </div>
   <div class="price-editor">
-    <h4>🏪 Tên Shop</h4>
+    <h4>Tên Shop</h4>
     <div style="display:flex;gap:8px;align-items:center">
       <input type="text" id="shopNameInput" value="${shopName}" style="flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.88rem;outline:none">
-      <button class="price-save-btn" onclick="saveShopName()">💾 Lưu</button>
+      <button class="price-save-btn" onclick="saveShopName()">Lưu</button>
     </div>
   </div>
   <div class="price-editor">
-    <h4>🖼️ Hình Ảnh Shop</h4>
+    <h4>Hình Ảnh Shop</h4>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
       <div><div style="font-size:.82rem;font-weight:600;margin-bottom:6px">Banner đầu trang shop</div>
         <input type="file" accept="image/*" onchange="setShopImage('rf_banner',this)" style="padding:7px;width:100%">
         <img class="img-prev ${localStorage.getItem('rf_banner')?'show':''}" ${localStorage.getItem('rf_banner')?`src="${localStorage.getItem('rf_banner')}"`:''}>
-        <button class="admin-action-btn red" style="margin-top:6px" onclick="clearShopImage('rf_banner')">🗑 Xóa banner</button></div>
+        <button class="admin-action-btn red" style="margin-top:6px" onclick="clearShopImage('rf_banner')">Xóa banner</button></div>
       <div><div style="font-size:.82rem;font-weight:600;margin-bottom:6px">Logo shop (vuông)</div>
         <input type="file" accept="image/*" onchange="setShopImage('rf_logo',this)" style="padding:7px;width:100%">
         <img class="img-prev ${localStorage.getItem('rf_logo')?'show':''}" style="height:90px;object-fit:contain" ${localStorage.getItem('rf_logo')?`src="${localStorage.getItem('rf_logo')}"`:''}>
-        <button class="admin-action-btn red" style="margin-top:6px" onclick="clearShopImage('rf_logo')">🗑 Xóa logo</button></div>
+        <button class="admin-action-btn red" style="margin-top:6px" onclick="clearShopImage('rf_logo')">Xóa logo</button></div>
     </div>
   </div>
   <div class="price-editor">
-    <h4>🏦 Số Tài Khoản Ngân Hàng</h4>
+    <h4>Số Tài Khoản Ngân Hàng</h4>
     <div class="price-row">
       <label style="min-width:80px">MBBank</label>
       <input type="text" id="bankMb" value="${bankCfg.mb}" placeholder="STK MBBank" style="flex:1;padding:8px 11px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">
@@ -1710,13 +1698,13 @@ function renderAdminSettings(){
       <label style="min-width:80px">ACB</label>
       <input type="text" id="bankAcb" value="${bankCfg.acb}" placeholder="STK ACB" style="flex:1;padding:8px 11px;border:1.5px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-size:.85rem;outline:none">
     </div>
-    <button class="price-save-btn" style="margin-top:12px" onclick="saveBankConfig()">💾 Lưu Số Tài Khoản</button>
+    <button class="price-save-btn" style="margin-top:12px" onclick="saveBankConfig()">Lưu Số Tài Khoản</button>
   </div>
   <div class="price-editor">
-    <h4>🗑️ Xóa Dữ Liệu</h4>
+    <h4>Xóa Dữ Liệu</h4>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="admin-action-btn red" onclick="if(confirm('Xóa TẤT CẢ users?')){localStorage.removeItem('rf_users');users=[];renderAdminPage();showToast('Đã xóa tất cả users');}">🗑 Xóa Tất Cả Users</button>
-      <button class="admin-action-btn orange" onclick="if(confirm('Xóa log thông báo?')){localStorage.removeItem('rf_notif_log');renderAdminPage();showToast('Đã xóa log thông báo');}">🗑 Xóa Log Thông Báo</button>
+      <button class="admin-action-btn red" onclick="if(confirm('Xóa TẤT CẢ users?')){localStorage.removeItem('rf_users');users=[];renderAdminPage();showToast('Đã xóa tất cả users');}">Xóa Tất Cả Users</button>
+      <button class="admin-action-btn orange" onclick="if(confirm('Xóa log thông báo?')){localStorage.removeItem('rf_notif_log');renderAdminPage();showToast('Đã xóa log thông báo');}">Xóa Log Thông Báo</button>
       <button class="admin-action-btn" style="background:#475569" onclick="if(confirm('Reset VM về mặc định?')){localStorage.removeItem('rf_devices');location.reload();}">↺ Reset VM Mặc Định</button>
     </div>
   </div>`;
@@ -1740,8 +1728,8 @@ function openAdminMoney(email,mode){
   document.getElementById('adminMoneyEmail').value=email;
   document.getElementById('adminMoneyAmt').value='';
   document.getElementById('adminMoneyNote').value='';
-  document.getElementById('adminMoneyTitle').textContent=mode==='add'?'💰 Cộng Tiền Cho: '+email:'💸 Trừ Tiền Của: '+email;
-  document.getElementById('adminMoneyBtn').textContent=mode==='add'?'✅ Cộng Tiền':'⚠️ Trừ Tiền';
+  document.getElementById('adminMoneyTitle').textContent=mode==='add'?'Cộng Tiền Cho: '+email:'Trừ Tiền Của: '+email;
+  document.getElementById('adminMoneyBtn').textContent=mode==='add'?'Cộng Tiền':'Trừ Tiền';
   document.getElementById('adminMoneyBtn').style.background=mode==='add'?'#16a34a':'#ef4444';
   document.getElementById('adminMoneyModal').classList.add('active');
 }
@@ -1777,14 +1765,14 @@ function doAdminMoney(){
   });
   localStorage.setItem(txKey,JSON.stringify(txs));
   // Gửi thông báo tự động cho user
-  const notifType=adminMoneyMode==='add'?'💰':'💸';
+  const notifType=adminMoneyMode==='add'?'':'';
   const notifTitle=adminMoneyMode==='add'?'Tài khoản được cộng tiền':'Tài khoản bị trừ tiền';
   const notifContent=adminMoneyMode==='add'
     ?`Admin đã cộng ${amt.toLocaleString('vi-VN')}đ vào tài khoản của bạn. Số dư hiện tại: ${u.balance.toLocaleString('vi-VN')}đ. Lý do: ${note}`
     :`Admin đã trừ ${amt.toLocaleString('vi-VN')}đ khỏi tài khoản của bạn. Số dư hiện tại: ${u.balance.toLocaleString('vi-VN')}đ. Lý do: ${note}`;
   pushNotifToUser(adminTargetEmail,notifType,notifTitle,notifContent);
   closeAdminModal('adminMoneyModal');
-  showToast(`✅ Đã ${adminMoneyMode==='add'?'cộng':'trừ'} ${amt.toLocaleString('vi-VN')}đ cho ${adminTargetEmail}`);
+  showToast(`Đã ${adminMoneyMode==='add'?'cộng':'trừ'} ${amt.toLocaleString('vi-VN')}đ cho ${adminTargetEmail}`);
   renderAdminPage();
 }
 
@@ -1795,7 +1783,7 @@ function viewUserDetail(email){
   const ords=JSON.parse(localStorage.getItem('rf_orders_'+email)||'[]');
   const devs=JSON.parse(localStorage.getItem('rf_dev_'+email)||'[]');
   const txs=JSON.parse(localStorage.getItem('rf_tx_'+email)||'[]');
-  alert(`👤 ${u.name} (${email})\n💰 Số dư: ${u.balance.toLocaleString('vi-VN')}đ\n📦 Đơn thuê: ${ords.length}\n📱 VM đang thuê: ${devs.length}\n💵 Giao dịch: ${txs.length}`);
+  alert(`${u.name} (${email})\nSố dư: ${u.balance.toLocaleString('vi-VN')}đ\nĐơn thuê: ${ords.length}\nVM đang thuê: ${devs.length}\nGiao dịch: ${txs.length}`);
 }
 
 // XÓA USER
@@ -1814,7 +1802,7 @@ function savePricesInline(devIdx){
   _collectPrices(devIdx);
   const d=devicesData[devIdx];
   localStorage.setItem('rf_devices',JSON.stringify(devicesData));
-  showToast(`✅ Đã lưu giá cho ${d.id}`);
+  showToast(`Đã lưu giá cho ${d.id}`);
   renderCards();
   renderAdminTabContent();
 }
@@ -1855,13 +1843,13 @@ function doAddVm(){
     return{l:l.trim(),p:parseInt(val||0).toLocaleString('vi-VN')+'đ'};
   }).filter(p=>p.l&&p.p);
   if(!prices.length){showToast('Định dạng giá không đúng. VD: 1N:7000,3N:15000');return}
-  const newVm={id,tier:tierVal,tl,badge:tierVal==='svip'?'HIỆU NĂNG CAO':'PHỔ BIẾN',loc,flag:flag||'🏳️',android,plan:plan||`Gói ${tl}`,ram:ram||'4GB',chip:chip||'Unknown',prices};
+  const newVm={id,tier:tierVal,tl,badge:tierVal==='svip'?'HIỆU NĂNG CAO':'PHỔ BIẾN',loc,flag:flag||'',android,plan:plan||`Gói ${tl}`,ram:ram||'4GB',chip:chip||'Unknown',prices};
   newVm.img=_newImg||'';
   _newImg='';
   devicesData.push(newVm);
   localStorage.setItem('rf_devices',JSON.stringify(devicesData));
   closeAdminModal('adminAddVmModal');
-  showToast('✅ Đã thêm VM '+id);
+  showToast('Đã thêm VM '+id);
   renderAdminPage();
   renderCards();
 }
@@ -1933,7 +1921,7 @@ function setImgPreview(id,src){
       const cur=el.getAttribute('src')||'';
       if(!el.dataset.tried&&!cur.startsWith('data:')){el.dataset.tried='1';el.src=imgProxy(cur);return}
       el.onerror=null;el.classList.remove('show');
-      showToast('⚠️ Không lấy được ảnh từ link này (có thể là link trang web, không phải ảnh). Hãy mở ảnh ra, chuột phải > Sao chép địa chỉ hình ảnh, hoặc tải ảnh lên từ máy.');
+      showToast('Không lấy được ảnh từ link này (có thể là link trang web, không phải ảnh). Hãy mở ảnh ra, chuột phải > Sao chép địa chỉ hình ảnh, hoặc tải ảnh lên từ máy.');
     };
     el.src=src;el.classList.add('show');
   }else{el.removeAttribute('src');el.classList.remove('show')}
@@ -1950,13 +1938,13 @@ function openImgModal(devIdx){
   const m=document.createElement('div');m.className='overlay active';m.id='adminImgModal';
   m.innerHTML=`<div class="modal" style="max-width:420px">
     <button class="close-btn" onclick="document.getElementById('adminImgModal').remove()">✕</button>
-    <h2 style="font-size:1.1rem">🖼️ Ảnh: ${d.plan}</h2><div class="sub">Thêm, đổi hoặc xóa ảnh sản phẩm</div>
+    <h2 style="font-size:1.1rem">Ảnh: ${d.plan}</h2><div class="sub">Thêm, đổi hoặc xóa ảnh sản phẩm</div>
     <div class="form-group"><label>Chọn ảnh từ máy</label><input type="file" accept="image/*" onchange="onEditImgFile(this)" style="padding:7px"></div>
     <div class="form-group"><label>Hoặc dán link ảnh</label><input type="text" id="evmImgUrl" placeholder="Dán link ảnh bất kỳ (Drive, Imgur, ...)" value="${d.img&&!d.img.startsWith('data:')?d.img:''}" oninput="onEditImgUrl(this.value)"></div>
     <img id="evmImgPrev" class="img-prev ${d.img?'show':''}" ${d.img?`src="${d.img}"`:''}>
     <div style="display:flex;gap:8px;margin-top:14px">
-      <button class="btn-primary" onclick="saveQuickImg(${devIdx})">💾 Lưu ảnh</button>
-      <button class="btn-primary" style="background:var(--red)" onclick="_editImg='';saveQuickImg(${devIdx})">🗑 Xóa ảnh</button>
+      <button class="btn-primary" onclick="saveQuickImg(${devIdx})">Lưu ảnh</button>
+      <button class="btn-primary" style="background:var(--red)" onclick="_editImg='';saveQuickImg(${devIdx})">Xóa ảnh</button>
     </div></div>`;
   document.body.appendChild(m);
 }
@@ -1964,12 +1952,12 @@ function saveQuickImg(devIdx){
   devicesData[devIdx].img=_editImg||'';
   try{localStorage.setItem('rf_devices',JSON.stringify(devicesData))}catch(e){showToast('Ảnh quá lớn, thử ảnh nhỏ hơn');return}
   document.getElementById('adminImgModal').remove();
-  showToast('✅ Đã cập nhật ảnh');renderAdminTabContent();renderCards();
+  showToast('Đã cập nhật ảnh');renderAdminTabContent();renderCards();
 }
 function setShopImage(key,inp){
   readImageFile(inp.files[0],d=>{
     try{localStorage.setItem(key,d)}catch(e){showToast('Ảnh quá lớn');return}
-    applyBranding();renderAdminTabContent();showToast('✅ Đã lưu ảnh');
+    applyBranding();renderAdminTabContent();showToast('Đã lưu ảnh');
   });
 }
 function clearShopImage(key){localStorage.removeItem(key);applyBranding();renderAdminTabContent();showToast('Đã xóa ảnh')}
@@ -1992,13 +1980,13 @@ function openEditVmModal(devIdx){
   m.id='adminEditVmModal';
   m.innerHTML=`<div class="modal" style="max-width:480px;max-height:90vh;overflow-y:auto">
     <button class="close-btn" onclick="document.getElementById('adminEditVmModal').remove()">✕</button>
-    <h2 style="font-size:1.1rem">✏️ Sửa VM: ${d.id}</h2>
+    <h2 style="font-size:1.1rem">Sửa VM: ${d.id}</h2>
     <div class="sub">Chỉnh thông tin VM</div>
-    <div class="form-group"><label>🖼️ Ảnh sản phẩm</label>
+    <div class="form-group"><label>Ảnh sản phẩm</label>
       <input type="file" id="evmImgFile" accept="image/*" onchange="onEditImgFile(this)" style="padding:7px">
       <input type="text" id="evmImgUrl" placeholder="hoặc dán bất kỳ link ảnh (Drive, Imgur, Dropbox, ...)" value="${d.img&&!d.img.startsWith('data:')?d.img:''}" oninput="onEditImgUrl(this.value)" style="margin-top:6px">
       <img id="evmImgPrev" class="img-prev ${d.img?'show':''}" ${d.img?`src="${d.img}"`:''}>
-      <button type="button" onclick="_editImg='';document.getElementById('evmImgUrl').value='';document.getElementById('evmImgFile').value='';setImgPreview('evmImgPrev','')" style="margin-top:6px;background:none;border:none;color:var(--red);cursor:pointer;font-size:.8rem">🗑 Xóa ảnh</button>
+      <button type="button" onclick="_editImg='';document.getElementById('evmImgUrl').value='';document.getElementById('evmImgFile').value='';setImgPreview('evmImgPrev','')" style="margin-top:6px;background:none;border:none;color:var(--red);cursor:pointer;font-size:.8rem">Xóa ảnh</button>
     </div>
     <div class="form-group"><label>ID / Tên mã</label><input id="evmId" value="${d.id}" placeholder="VD: BF-LEOPARD"></div>
     <div class="form-group"><label>Tier</label>
@@ -2010,12 +1998,12 @@ function openEditVmModal(devIdx){
       </select>
     </div>
     <div class="form-group"><label>Vị Trí</label><input id="evmLoc" value="${d.loc}" placeholder="VD: Việt Nam"></div>
-    <div class="form-group"><label>Cờ Emoji</label><input id="evmFlag" value="${d.flag}" placeholder="VD: 🇻🇳"></div>
+    <div class="form-group"><label>Cờ Emoji</label><input id="evmFlag" value="${d.flag}" placeholder="VD: "></div>
     <div class="form-group"><label>Android</label><input id="evmAndroid" value="${d.android}" placeholder="VD: Android 12"></div>
     <div class="form-group"><label>RAM</label><input id="evmRam" value="${d.ram}" placeholder="VD: 4GB"></div>
     <div class="form-group"><label>Chip</label><input id="evmChip" value="${d.chip}" placeholder="VD: Snapdragon 865"></div>
     <div class="form-group"><label>Badge</label><input id="evmBadge" value="${d.badge}" placeholder="VD: PHỔ BIẾN"></div>
-    <button class="btn-primary" onclick="doEditVm(${devIdx})">💾 Lưu Thay Đổi</button>
+    <button class="btn-primary" onclick="doEditVm(${devIdx})">Lưu Thay Đổi</button>
   </div>`;
   document.body.appendChild(m);
 }
@@ -2034,9 +2022,9 @@ function doEditVm(devIdx){
   d.badge=document.getElementById('evmBadge').value.trim()||d.badge;
   d.img=_editImg||'';
   devicesData[devIdx]=d;
-  try{localStorage.setItem('rf_devices',JSON.stringify(devicesData))}catch(e){showToast('⚠️ Bộ nhớ trình duyệt đầy, hãy dùng ảnh nhỏ hơn');return}
+  try{localStorage.setItem('rf_devices',JSON.stringify(devicesData))}catch(e){showToast('Bộ nhớ trình duyệt đầy, hãy dùng ảnh nhỏ hơn');return}
   document.getElementById('adminEditVmModal').remove();
-  showToast('✅ Đã cập nhật VM '+d.id);
+  showToast('Đã cập nhật VM '+d.id);
   renderAdminPage();renderCards();
 }
 
@@ -2045,7 +2033,7 @@ function saveShopName(){
   const v=document.getElementById('shopNameInput').value.trim();
   if(!v){showToast('Tên shop không được trống');return}
   localStorage.setItem('rf_shop_name',v);
-  showToast('✅ Đã lưu tên shop: '+v);
+  showToast('Đã lưu tên shop: '+v);
 }
 
 function saveBankConfig(){
@@ -2055,7 +2043,7 @@ function saveBankConfig(){
   const cfg=JSON.parse(localStorage.getItem('rf_bank_config')||'{"mb":"1000100609","acb":"2098123456"}');
   if(mb)cfg.mb=mb;if(acb)cfg.acb=acb;
   localStorage.setItem('rf_bank_config',JSON.stringify(cfg));
-  showToast('✅ Đã lưu số tài khoản ngân hàng');
+  showToast('Đã lưu số tài khoản ngân hàng');
 }
 
 // THÔNG BÁO
@@ -2090,7 +2078,7 @@ function sendAdminNotif(){
   const log=JSON.parse(localStorage.getItem('rf_notif_log')||'[]');
   log.unshift({time:timeStr,type,title,content,to:target==='all'?'all':(document.getElementById('notifUser').value)});
   localStorage.setItem('rf_notif_log',JSON.stringify(log));
-  showToast(`✅ Đã gửi thông báo tới ${target==='all'?'tất cả':'1 user'}`);
+  showToast(`Đã gửi thông báo tới ${target==='all'?'tất cả':'1 user'}`);
   document.getElementById('notifTitle').value='';
   document.getElementById('notifContent').value='';
   renderAdminTabContent();
@@ -2144,7 +2132,7 @@ function renderNotifDropdown(){
     dp.innerHTML=`<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:.85rem">Không có thông báo nào</div>`;
     return;
   }
-  dp.innerHTML=`<div style="padding:10px 14px;font-weight:700;font-size:.85rem;border-bottom:1px solid var(--border)">🔔 Thông Báo (${list.length})</div>`+
+  dp.innerHTML=`<div style="padding:10px 14px;font-weight:700;font-size:.85rem;border-bottom:1px solid var(--border)">Thông Báo (${list.length})</div>`+
     list.slice(0,10).map(n=>`
       <div style="padding:10px 14px;border-bottom:1px solid var(--border);${n.read?'':'background:var(--primary-light)'}">
         <div style="font-weight:600;font-size:.85rem">${n.type} ${n.title}</div>
