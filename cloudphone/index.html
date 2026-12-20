@@ -376,6 +376,19 @@ tbody tr:last-child td{border-bottom:none}
   </div>
 </div>
 
+<!-- MODAL: Giao hàng Fix Lag -->
+<div class="overlay" id="deliveryModal">
+  <div class="modal" style="max-width:460px">
+    <button class="close-btn" onclick="closeModal('deliveryModal')">&#10005;</button>
+    <h2 style="font-size:1.15rem;margin-bottom:4px">Đơn hàng thành công</h2>
+    <div class="sub" id="dlTitle" style="font-weight:600;color:var(--primary);margin-bottom:14px"></div>
+    <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px">MÔ TẢ / HƯỚNG DẪN</div>
+    <div id="dlDesc" style="white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:.88rem;line-height:1.55;margin-bottom:16px;max-height:220px;overflow-y:auto"></div>
+    <div id="dlLinkBox"></div>
+    <div style="font-size:.76rem;color:var(--text-muted);margin-top:12px">Bạn có thể xem lại link này bất cứ lúc nào ở mục Lịch Sử Đơn Hàng.</div>
+  </div>
+</div>
+
 <!-- MODAL: Thanh toán đơn hàng -->
 <div class="overlay" id="checkoutModal">
   <div class="modal" style="max-width:440px">
@@ -447,6 +460,8 @@ tbody tr:last-child td{border-bottom:none}
       <input type="file" accept="image/*" onchange="onNewImgFile(this)" style="padding:7px">
       <input type="text" id="newVmImgUrl" placeholder="hoặc dán bất kỳ link ảnh (Drive, Imgur, Dropbox, ...)" oninput="onNewImgUrl(this.value)" style="margin-top:6px">
       <img id="newVmImgPrev" class="img-prev"></div>
+    <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Mô tả / hướng dẫn (khách thấy sau khi mua)</label><textarea id="newVmDesc" rows="3" style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.9rem;outline:none;resize:vertical;font-family:inherit"></textarea></div>
+    <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Link tải (khách thấy sau khi mua)</label><input type="text" id="newVmLink" placeholder="https://drive.google.com/..."></div>
     <div class="form-group"><label style="font-size:.8rem;font-weight:600;display:block;margin-bottom:5px">Giá (định dạng: 1N:7000,3N:15000,7N:30000)</label><input type="text" id="newVmPrices" placeholder="1N:7000,3N:15000,7N:30000"></div>
     <div class="admin-modal-btns">
       <button class="btn-cancel" onclick="closeAdminModal('adminAddVmModal')">Hủy</button>
@@ -679,9 +694,9 @@ if(!devicesData||!devicesData.length){
     {id:'VM03****6214',tier:'svip',tl:'SVIP',badge:'HIỆU NĂNG CAO',loc:'Hồng Kông',flag:'',android:'Android 10.0',plan:'Gói SVIP (6628816)',ram:'8GB',chip:'Exynos',prices:[{l:'1N',p:'8.000đ'},{l:'3N',p:'18.000đ'},{l:'7N',p:'38.000đ'}]},
     {id:'VM01****1120',tier:'kvip',tl:'KVIP',badge:'PHỔ BIẾN',loc:'Singapore',flag:'',android:'Android 11.0',plan:'Gói KVIP (VIP-12)',ram:'6GB',chip:'RK3588',prices:[{l:'1N',p:'7.000đ'},{l:'3N',p:'15.000đ'},{l:'7N',p:'30.000đ'},{l:'10N',p:'40.000đ'}]},
     {id:'VM01****4455',tier:'vip',tl:'VIP',badge:'CƠ BẢN',loc:'Việt Nam',flag:'',android:'Android 9.0',plan:'Gói VIP (VIP-05)',ram:'4GB',chip:'MT6762',prices:[{l:'1N',p:'5.000đ'},{l:'3N',p:'12.000đ'},{l:'7N',p:'25.000đ'}]},
-    {id:'FIXLAG-FF-BASIC',tier:'fixlag',tl:'Fix Lag',badge:'GIÁ RẺ',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – Cơ Bản',ram:'Giảm giật lag',chip:'Tối ưu FPS cơ bản',prices:[{l:'1 lần',p:'15.000đ'},{l:'7N',p:'49.000đ'},{l:'30N',p:'149.000đ'}]},
-    {id:'FIXLAG-FF-PRO',tier:'fixlag',tl:'Fix Lag',badge:'BÁN CHẠY',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – Pro',ram:'FPS ổn định + giảm ping',chip:'Tối ưu sâu + hỗ trợ từ xa',prices:[{l:'1 lần',p:'30.000đ'},{l:'7N',p:'89.000đ'},{l:'30N',p:'249.000đ'}]},
-    {id:'FIXLAG-FF-VIP',tier:'fixlag',tl:'Fix Lag',badge:'CAO CẤP',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – VIP',ram:'Tối ưu toàn diện',chip:'Hỗ trợ 24/7 + bảo hành',prices:[{l:'1 lần',p:'50.000đ'},{l:'7N',p:'149.000đ'},{l:'30N',p:'399.000đ'}]}
+    {id:'FIXLAG-FF-BASIC',tier:'fixlag',tl:'Fix Lag',badge:'GIÁ RẺ',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – Cơ Bản',ram:'Giảm giật lag',chip:'Tối ưu FPS cơ bản',desc:'Gói giảm giật lag cơ bản cho Free Fire.\nBước 1: Tải file ở link bên dưới.\nBước 2: Làm theo hướng dẫn trong file.',link:'',prices:[{l:'1 lần',p:'15.000đ'},{l:'7N',p:'49.000đ'},{l:'30N',p:'149.000đ'}]},
+    {id:'FIXLAG-FF-PRO',tier:'fixlag',tl:'Fix Lag',badge:'BÁN CHẠY',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – Pro',ram:'FPS ổn định + giảm ping',chip:'Tối ưu sâu + hỗ trợ từ xa',desc:'Gói tối ưu FPS và giảm ping, có hỗ trợ từ xa.\nTải file ở link bên dưới và làm theo hướng dẫn.',link:'',prices:[{l:'1 lần',p:'30.000đ'},{l:'7N',p:'89.000đ'},{l:'30N',p:'249.000đ'}]},
+    {id:'FIXLAG-FF-VIP',tier:'fixlag',tl:'Fix Lag',badge:'CAO CẤP',loc:'Free Fire',flag:'',android:'Android / iOS',plan:'Fix Lag FF – VIP',ram:'Tối ưu toàn diện',chip:'Hỗ trợ 24/7 + bảo hành',desc:'Gói tối ưu toàn diện, bảo hành và hỗ trợ 24/7.\nTải file ở link bên dưới, cần hỗ trợ liên hệ admin.',link:'',prices:[{l:'1 lần',p:'50.000đ'},{l:'7N',p:'149.000đ'},{l:'30N',p:'399.000đ'}]}
   ];
   localStorage.setItem('rf_devices',JSON.stringify(devicesData));
   localStorage.setItem('rf_devices_ver','cp-ff-1');
@@ -865,7 +880,7 @@ function renderCards(){
         <div class="card-id">${d.id}</div>
         <div class="card-meta"><span class="sdot"></span> ${d.plan} • ${d.android}</div>
       </div>
-      <div class="card-specs">${d.ram} • ${d.chip}</div>
+      <div class="card-specs">${d.ram} • ${d.chip}</div>${d.tier==='fixlag'&&d.desc?`<div style="font-size:.8rem;color:var(--text-muted);line-height:1.45">${esc(d.desc.length>110?d.desc.slice(0,110)+'...':d.desc)}</div>`:''}
       <div>
         <div class="pricing-label">${d.tier==='fixlag'?'GÓI DỊCH VỤ':'GÓI THUÊ'} CÓ SẴN: <span>${d.prices.length} gói</span></div>
         <div class="pricing-pills">${pills}</div>
@@ -988,6 +1003,18 @@ function confirmRent(){
   const txs=getUserTx();
   txs.unshift({time:timeStr,type:'out',label:'Thuê / Mua dịch vụ',amount:'-'+total.toLocaleString('vi-VN')+'đ',before:before.toLocaleString('vi-VN')+'đ',after:curUser.balance.toLocaleString('vi-VN')+'đ',note:`Mua ${qty}x ${d.tl} [${d.id}]`});
   saveUserTx(txs);
+  const isFix=d.tier==='fixlag';
+  const orderId='ORD'+Math.random().toString(36).slice(2,12).toUpperCase();
+  if(isFix){
+    const fo=getUserOrders();
+    fo.unshift({id:orderId,type:'rent',fix:true,tier:d.tl,vmId:d.id,planName:d.plan,plabel:p.l,qty,days,cost:total.toLocaleString('vi-VN')+'đ',costRaw:total,rfAccount:'-',time:timeStr,link:d.link||'',desc:d.desc||''});
+    saveUserOrders(fo);
+    pushNotifToUser(curUser.email,'','Mua Fix Lag thành công',`Bạn đã mua ${qty}x ${d.plan} (${p.l}). Vào "Lịch Sử Đơn Hàng" để lấy link tải.`);
+    closeModal('checkoutModal');updateNav();
+    showToast('Đặt thành công '+d.plan);
+    showDelivery(orderId);
+    return;
+  }
   const expireDate=new Date(now.getTime()+days*qty*86400000);
   const rentedDevs=getUserRentedDevices();
   const existing=rentedDevs.findIndex(x=>x.id===d.id);
@@ -1004,6 +1031,30 @@ function confirmRent(){
   updateNav();
   showToast(`Đặt thành công ${qty}x ${d.id} — ${total.toLocaleString('vi-VN')}đ`);
   setTimeout(()=>showPage('devices'),800);
+}
+
+// ===== NỘI DUNG GIAO HÀNG (Fix Lag: mô tả + link tải) =====
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function safeUrl(u){
+  u=(u||'').trim();if(!u)return '';
+  if(!/^https?:\/\//i.test(u))u='https://'+u;
+  try{const x=new URL(u);return (x.protocol==='http:'||x.protocol==='https:')?x.href:''}catch(e){return ''}
+}
+function showDelivery(orderId){
+  const o=getUserOrders().find(x=>x.id===orderId);
+  if(!o)return;
+  const link=safeUrl(o.link);
+  document.getElementById('dlTitle').textContent=o.planName||o.vmId;
+  document.getElementById('dlDesc').textContent=o.desc||'Admin chưa thêm mô tả cho sản phẩm này.';
+  const box=document.getElementById('dlLinkBox');
+  if(link){
+    box.innerHTML='<a class="btn-primary" style="display:block;text-align:center;text-decoration:none" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Tải về / Mở link</a>'
+      +'<div style="display:flex;gap:6px;margin-top:8px"><input id="dlLinkInput" readonly value="'+esc(link)+'" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.8rem">'
+      +'<button class="admin-action-btn" onclick="const i=document.getElementById(\'dlLinkInput\');i.select();try{document.execCommand(\'copy\')}catch(e){};showToast(\'Đã copy link\')">Copy</button></div>';
+  }else{
+    box.innerHTML='<div style="background:var(--bg);border:1px dashed var(--border);border-radius:8px;padding:12px;font-size:.85rem;color:var(--text-muted)">Chưa có link tải. Vui lòng liên hệ admin để nhận.</div>';
+  }
+  openModal('deliveryModal');
 }
 
 // WALLET
@@ -1308,7 +1359,7 @@ function renderOrdersTabContent(){
       <div class="orders-filter-row">
         <div class="filter-search"><span class="fi"></span><input type="text" placeholder="Tìm mã đơn, mã VM, email/ID tài khoản nhận..." oninput="filterOrders(this.value)"></div>
         <div class="filter-tags">
-          ${['ALL','VIP','KVIP','SVIP','XVIP'].map(t=>`<button class="ftag ${ordersFilter===t?'active':''}" onclick="setOrderFilter('${t}')">${t}</button>`).join('')}
+          ${['ALL','VIP','KVIP','SVIP','Fix Lag'].map(t=>`<button class="ftag ${ordersFilter===t?'active':''}" onclick="setOrderFilter('${t}')">${t}</button>`).join('')}
         </div>
         <select class="filter-select"><option>Tất cả trạng thái</option><option>Thành Công</option></select>
       </div>
@@ -1324,12 +1375,12 @@ function renderOrdersTabContent(){
               <td><div class="ord-id">${o.id}<button class="ord-copy" onclick="navigator.clipboard.writeText('${o.id}');showToast('Đã copy ✓')"></button></div></td>
               <td><span class="tag ${o.tier==='KVIP'?'tag-kvip':o.tier==='SVIP'?'tag-svip':'tag-vip'}">${o.tier}</span></td>
               <td><div class="ord-vm">${o.vmId}<button class="ord-copy" onclick="navigator.clipboard.writeText('${o.vmId}');showToast('Đã copy ✓')"></button></div></td>
-              <td>${o.days} Ngày</td>
+              <td>${o.fix?esc(o.plabel||''):o.days+' Ngày'}</td>
               <td class="ord-price">${o.cost}</td>
               <td style="color:var(--text-muted)">${o.rfAccount}</td>
               <td><div class="ord-status-ok">Thành Công</div></td>
               <td style="color:var(--text-muted);font-size:.78rem;white-space:nowrap">${o.time}</td>
-              <td><div class="ord-manage" onclick="showPage('devices')">Quản Lý Máy</div></td>
+              <td>${o.fix?`<div class="ord-manage" onclick="showDelivery('${o.id}')">Xem link tải</div>`:`<div class="ord-manage" onclick="showPage('devices')">Quản Lý Máy</div>`}</td>
             </tr>`).join(''):`<tr><td colspan="9" style="text-align:center;padding:32px;color:var(--text-muted)">Chưa có đơn thuê nào.</td></tr>`}
           </tbody>
         </table>
@@ -1549,6 +1600,7 @@ function renderAdminDevices(){
           <button class="admin-action-btn red" onclick="deleteVm('${d.id}')">Xóa</button>
         </div>
       </h4>
+      ${d.tier==='fixlag'?`<div style="font-size:.78rem;margin-bottom:8px;color:${d.link?'#16a34a':'#ef4444'}">${d.link?'Đã có link tải':'Chưa có link tải. Bấm Sửa Info để thêm.'}</div>`:''}
       <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:12px">Chip: <b>${d.chip}</b> • RAM: <b>${d.ram}</b> • ${d.plan} • Badge: <b>${d.badge}</b></div>
       <div style="font-size:.78rem;font-weight:700;color:var(--text-muted);letter-spacing:.5px;margin-bottom:8px">BẢNG GIÁ THUÊ:</div>
       <div id="priceRows_${idx}">
@@ -1821,6 +1873,7 @@ function deleteVm(vmId){
 
 // THÊM VM MỚI
 function openAddVmModal(){
+  ['newVmDesc','newVmLink'].forEach(i=>{const e=document.getElementById(i);if(e)e.value=''});
   _newImg='';setImgPreview('newVmImgPrev','');const _u=document.getElementById('newVmImgUrl');if(_u)_u.value='';
   document.getElementById('adminAddVmModal').classList.add('active');
 }
@@ -1845,6 +1898,8 @@ function doAddVm(){
   if(!prices.length){showToast('Định dạng giá không đúng. VD: 1N:7000,3N:15000');return}
   const newVm={id,tier:tierVal,tl,badge:tierVal==='svip'?'HIỆU NĂNG CAO':'PHỔ BIẾN',loc,flag:flag||'',android,plan:plan||`Gói ${tl}`,ram:ram||'4GB',chip:chip||'Unknown',prices};
   newVm.img=_newImg||'';
+  newVm.desc=document.getElementById('newVmDesc').value.trim();
+  newVm.link=safeUrl(document.getElementById('newVmLink').value);
   _newImg='';
   devicesData.push(newVm);
   localStorage.setItem('rf_devices',JSON.stringify(devicesData));
@@ -2003,6 +2058,8 @@ function openEditVmModal(devIdx){
     <div class="form-group"><label>RAM</label><input id="evmRam" value="${d.ram}" placeholder="VD: 4GB"></div>
     <div class="form-group"><label>Chip</label><input id="evmChip" value="${d.chip}" placeholder="VD: Snapdragon 865"></div>
     <div class="form-group"><label>Badge</label><input id="evmBadge" value="${d.badge}" placeholder="VD: PHỔ BIẾN"></div>
+    <div class="form-group"><label>Mô tả / hướng dẫn (khách thấy sau khi mua)</label><textarea id="evmDesc" rows="4" placeholder="VD: Tải file, giải nén, làm theo hướng dẫn..." style="width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:.9rem;outline:none;resize:vertical;font-family:inherit">${esc(d.desc||'')}</textarea></div>
+    <div class="form-group"><label>Link tải (khách thấy sau khi mua)</label><input id="evmLink" value="${esc(d.link||'')}" placeholder="https://drive.google.com/..."></div>
     <button class="btn-primary" onclick="doEditVm(${devIdx})">Lưu Thay Đổi</button>
   </div>`;
   document.body.appendChild(m);
@@ -2021,6 +2078,8 @@ function doEditVm(devIdx){
   d.chip=document.getElementById('evmChip').value.trim()||d.chip;
   d.badge=document.getElementById('evmBadge').value.trim()||d.badge;
   d.img=_editImg||'';
+  d.desc=document.getElementById('evmDesc').value.trim();
+  d.link=safeUrl(document.getElementById('evmLink').value);
   devicesData[devIdx]=d;
   try{localStorage.setItem('rf_devices',JSON.stringify(devicesData))}catch(e){showToast('Bộ nhớ trình duyệt đầy, hãy dùng ảnh nhỏ hơn');return}
   document.getElementById('adminEditVmModal').remove();
